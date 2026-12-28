@@ -837,5 +837,769 @@ window.RECIPES = [
     <path d="M240 62 q-8 -12 0 -22 q8 -10 0 -20"/>
   </g>
 </svg>`
+  },
+  {
+    id: "tomato-tofu-soup",
+    name: "番茄豆腐汤",
+    tool: "汤锅",
+    time: 10,
+    active: 10,
+    scene: ["下饭", "一人食"],
+    main: "番茄",
+    ingredients: [
+      { name: "番茄", amount: "2 个" },
+      { name: "嫩豆腐", amount: "1 块" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["盐", "生抽", "油"],
+    steps: [
+      "番茄切块，豆腐切小块，小葱切花。",
+      "热锅倒油，下番茄炒出汁。",
+      "加两碗水烧开，放豆腐煮 3 分钟。",
+      "加盐和半勺生抽，撒葱花。"
+    ],
+    pitfall: "豆腐最后放，煮久了会碎。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="番茄豆腐汤手绘插画">
+  <defs>
+    <filter id="rough-tofu" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="51" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-tofu)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M90 190 q4 76 110 76 q106 0 110 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M108 204 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="190" rx="110" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="188" rx="98" ry="27" fill="#F0B48A" stroke="#D9986C" stroke-width="2.5"/>
+    <path d="M132 184 q22 -14 50 -14" fill="none" stroke="#FBD9BC" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <rect x="148" y="168" width="32" height="26" rx="5" fill="#FFFDF4" stroke="#D8CAA8" stroke-width="2.5" transform="rotate(-6 164 181)"/>
+    <rect x="214" y="180" width="32" height="26" rx="5" fill="#FFFDF4" stroke="#D8CAA8" stroke-width="2.5" transform="rotate(5 230 193)"/>
+    <rect x="176" y="192" width="30" height="24" rx="5" fill="#FFFDF4" stroke="#D8CAA8" stroke-width="2.5" transform="rotate(-3 191 204)"/>
+    <path d="M154 176 q8 -3 16 -2" fill="none" stroke="#EDE4CC" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <path d="M220 186 q8 -2 15 0" fill="none" stroke="#EDE4CC" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <path d="M128 194 q-12 -10 0 -18 q12 -8 18 4 q4 12 -8 14 q-6 2 -10 0 z" fill="#E8553E" stroke="#C43D2A" stroke-width="2"/>
+    <path d="M256 198 q-10 -10 2 -18 q12 -6 18 6 q4 12 -8 14 q-8 2 -12 -2 z" fill="#E8553E" stroke="#C43D2A" stroke-width="2"/>
+    <g fill="#6FA84B"><circle cx="176" cy="188" r="4"/><circle cx="206" cy="198" r="4"/><circle cx="246" cy="184" r="3.5"/><circle cx="162" cy="204" r="3.5"/><circle cx="192" cy="178" r="3"/></g>
+    <g fill="none" stroke="#F7D3A8" stroke-width="2"><circle cx="140" cy="202" r="4"/><circle cx="262" cy="192" r="3.5"/></g>
+  </g>
+  <g filter="url(#rough-tofu)">
+    <path d="M272 196 q26 -32 52 -54" fill="none" stroke="#C4B89E" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="262" cy="204" rx="15" ry="10" transform="rotate(-40 262 204)" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "seaweed-egg-soup",
+    name: "紫菜蛋花汤",
+    tool: "汤锅",
+    time: 8,
+    active: 8,
+    scene: ["下饭", "一人食"],
+    main: "鸡蛋",
+    ingredients: [
+      { name: "紫菜", amount: "一小把" },
+      { name: "鸡蛋", amount: "2 个" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["盐", "香油"],
+    steps: [
+      "鸡蛋打散，小葱切花。",
+      "锅里烧两碗水，水开后撕入紫菜。",
+      "转小火，淋入蛋液，等 5 秒再轻推。",
+      "加盐、几滴香油，撒葱花。"
+    ],
+    pitfall: "蛋液细流慢倒，蛋花才散。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="紫菜蛋花汤手绘插画">
+  <defs>
+    <filter id="rough-eggdrop" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="53" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-eggdrop)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M90 190 q4 76 110 76 q106 0 110 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M108 204 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="190" rx="110" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="188" rx="98" ry="27" fill="#F6EFDC" stroke="#DDD2B8" stroke-width="2.5"/>
+    <path d="M132 184 q22 -14 50 -14" fill="none" stroke="#FFF8E4" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <path d="M136 186 q10 -14 30 -10 q16 4 12 18 q-14 8 -30 4 q-12 -4 -12 -12 z" fill="#3F5A3A" stroke="#2F4430" stroke-width="2"/>
+    <path d="M228 180 q8 -12 26 -8 q14 4 10 16 q-12 8 -26 4 q-10 -4 -10 -12 z" fill="#4E6B45" stroke="#354E33" stroke-width="2"/>
+    <path d="M180 200 q10 -10 24 -6 q12 4 8 14 q-12 6 -24 2 q-8 -4 -8 -10 z" fill="#3F5A3A" stroke="#2F4430" stroke-width="2"/>
+    <path d="M160 170 q12 -10 26 -2 q10 6 4 14 q-12 6 -24 0 q-8 -6 -6 -12 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <path d="M210 174 q10 -8 22 -2 q8 4 2 12 q-10 6 -20 0 q-6 -4 -4 -10 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <path d="M236 196 q10 -8 20 -2 q6 4 2 10 q-10 6 -18 0 q-6 -4 -4 -8 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <g fill="#6FA84B"><circle cx="176" cy="190" r="3.5"/><circle cx="204" cy="196" r="3.5"/><circle cx="250" cy="186" r="3.5"/><circle cx="158" cy="200" r="3.5"/></g>
+    <g fill="none" stroke="#FFF8E4" stroke-width="2"><circle cx="142" cy="200" r="4"/><circle cx="266" cy="194" r="3.5"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "tomato-beef-pot",
+    name: "番茄肥牛锅",
+    tool: "汤锅",
+    time: 15,
+    active: 10,
+    scene: ["下饭", "一人食"],
+    main: "肥牛",
+    ingredients: [
+      { name: "番茄", amount: "2 个" },
+      { name: "肥牛卷", amount: "200 克" },
+      { name: "金针菇", amount: "1 把" },
+      { name: "青菜", amount: "1 把" }
+    ],
+    seasoning: ["盐", "生抽", "油"],
+    steps: [
+      "番茄切块，金针菇去根撕散，青菜洗净。",
+      "锅里少油，下番茄炒软出汁。",
+      "加两碗水烧开，放金针菇和肥牛卷。",
+      "牛肉变色后放青菜，加盐、一勺生抽，煮 1 分钟。"
+    ],
+    pitfall: "肥牛变色就关火，久煮会老。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="番茄肥牛锅手绘插画">
+  <defs>
+    <filter id="rough-beefpot" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="57" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-beefpot)">
+    <ellipse cx="200" cy="250" rx="112" ry="15" fill="#E3D9C4"/>
+    <path d="M78 178 q-18 2 -18 14 q0 12 18 14" fill="none" stroke="#B9AC90" stroke-width="7"/>
+    <path d="M322 178 q18 2 18 14 q0 12 -18 14" fill="none" stroke="#B9AC90" stroke-width="7"/>
+    <path d="M86 186 q0 62 114 62 q114 0 114 -62 z" fill="#F2EBDC" stroke="#B9AC90" stroke-width="3"/>
+    <path d="M104 202 q10 26 38 38" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="186" rx="114" ry="32" fill="#FFFDF8" stroke="#B9AC90" stroke-width="3"/>
+    <ellipse cx="200" cy="184" rx="102" ry="25" fill="#F0B48A" stroke="#D9986C" stroke-width="2.5"/>
+    <path d="M128 180 q22 -12 50 -12" fill="none" stroke="#FBD9BC" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <g stroke="#F7F0DC" stroke-width="4" stroke-linecap="round">
+      <path d="M130 180 l-4 -14"/><path d="M138 176 l0 -16"/><path d="M146 180 l4 -14"/>
+    </g>
+    <g fill="#F7F0DC" stroke="#D8CAA8" stroke-width="1.5">
+      <circle cx="125" cy="163" r="4"/><circle cx="138" cy="157" r="4"/><circle cx="151" cy="163" r="4"/>
+    </g>
+    <path d="M176 176 q-4 -18 16 -20 q20 -2 20 12 q0 14 -16 16 q-16 2 -20 -8 z" fill="#C06A4E" stroke="#9A4A32" stroke-width="2"/>
+    <path d="M182 172 q8 -8 20 -6" fill="none" stroke="#F2C6B0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M236 180 q-2 -16 14 -18 q16 -2 18 10 q2 14 -12 16 q-14 2 -20 -8 z" fill="#C06A4E" stroke="#9A4A32" stroke-width="2"/>
+    <path d="M242 176 q8 -6 18 -4" fill="none" stroke="#F2C6B0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M206 190 q-2 -14 12 -16 q14 -2 16 10 q0 12 -12 14 q-12 2 -16 -8 z" fill="#C06A4E" stroke="#9A4A32" stroke-width="2"/>
+    <path d="M154 194 q-10 -8 0 -14 q10 -6 16 2 q4 8 -4 12 q-8 4 -12 0 z" fill="#E8553E" stroke="#C43D2A" stroke-width="2"/>
+    <path d="M256 194 q6 -14 24 -12 q18 2 14 16 q-8 12 -24 8 q-14 -4 -14 -12 z" fill="#6FA84B" stroke="#4F7E2F" stroke-width="2"/>
+    <path d="M264 190 q10 -6 22 -4" fill="none" stroke="#4F7E2F" stroke-width="2" opacity=".6"/>
+    <g fill="#6FA84B"><circle cx="196" cy="176" r="3"/><circle cx="222" cy="168" r="3"/></g>
+    <g fill="none" stroke="#F7D3A8" stroke-width="2"><circle cx="170" cy="196" r="3.5"/><circle cx="232" cy="196" r="3.5"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 84 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 74 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 84 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "pan-fried-dumplings",
+    name: "煎饺",
+    tool: "平底锅",
+    time: 10,
+    active: 6,
+    scene: ["早餐", "夜宵"],
+    main: "饺子",
+    ingredients: [
+      { name: "速冻饺子", amount: "12 个" }
+    ],
+    seasoning: ["油", "水"],
+    steps: [
+      "平底锅刷一层油，饺子摆进去。",
+      "中火煎 2 分钟，底部微黄。",
+      "倒小半碗水，盖盖焖 5 分钟。",
+      "开盖收干，底部金黄出锅。"
+    ],
+    pitfall: "水别多，收干才脆。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="煎饺手绘插画">
+  <defs>
+    <filter id="rough-dumpling" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="59" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-dumpling)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <path d="M108 190 q0 -32 42 -32 q42 0 42 32 q-42 14 -84 0 z" fill="#F6E4BC" stroke="#C99C5A" stroke-width="2.5"/>
+    <path d="M118 184 q32 -14 64 0" fill="none" stroke="#E0C48E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M116 196 q42 12 84 0" fill="none" stroke="#B8823E" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <path d="M196 188 q0 -32 42 -32 q42 0 42 32 q-42 14 -84 0 z" fill="#F6E4BC" stroke="#C99C5A" stroke-width="2.5"/>
+    <path d="M206 182 q32 -14 64 0" fill="none" stroke="#E0C48E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M204 194 q42 12 84 0" fill="none" stroke="#B8823E" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <path d="M150 214 q0 -30 40 -30 q40 0 40 30 q-40 14 -80 0 z" fill="#F6E4BC" stroke="#C99C5A" stroke-width="2.5"/>
+    <path d="M160 208 q30 -12 60 0" fill="none" stroke="#E0C48E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M158 220 q40 12 80 0" fill="none" stroke="#B8823E" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    <g fill="#C99C5A" opacity=".7">
+      <circle cx="150" cy="182" r="2.5"/><circle cx="238" cy="180" r="2.5"/><circle cx="192" cy="206" r="2.5"/>
+    </g>
+  </g>
+  <g filter="url(#rough-dumpling)">
+    <ellipse cx="330" cy="232" rx="30" ry="13" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="330" cy="232" rx="20" ry="8" fill="#6B3A2A" stroke="#4E2A1E" stroke-width="2"/>
+    <path d="M348 226 q20 -8 34 -24" fill="none" stroke="#C4B89E" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="326" cy="234" rx="10" ry="6" transform="rotate(-42 326 234)" fill="#FFFDF8" stroke="#C4B89E" stroke-width="2.5"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M160 118 q-8 -10 0 -18 q8 -8 0 -16"/>
+    <path d="M220 112 q-8 -10 0 -18 q8 -8 0 -16"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "scallion-egg-pancake",
+    name: "葱香蛋饼",
+    tool: "平底锅",
+    time: 10,
+    active: 10,
+    scene: ["早餐", "一人食"],
+    main: "鸡蛋",
+    ingredients: [
+      { name: "面粉", amount: "50 克" },
+      { name: "鸡蛋", amount: "2 个" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["盐", "油"],
+    steps: [
+      "面粉加鸡蛋、半碗清水调成稀糊。",
+      "加盐和葱花拌匀。",
+      "平底锅刷油，倒一勺面糊转圆。",
+      "小火煎到两面金黄，卷起切段。"
+    ],
+    pitfall: "面糊要稀，摊得开才薄。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="葱香蛋饼手绘插画">
+  <defs>
+    <filter id="rough-eggcake" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="61" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-eggcake)">
+    <ellipse cx="200" cy="240" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="196" cy="202" rx="96" ry="38" fill="#F2C97A" stroke="#C99C4A" stroke-width="3"/>
+    <ellipse cx="204" cy="192" rx="98" ry="38" fill="#F7D98C" stroke="#C99C4A" stroke-width="3"/>
+    <path d="M140 180 q60 -24 128 -6" fill="none" stroke="#E8C070" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M150 204 q56 16 112 -2" fill="none" stroke="#E8C070" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <path d="M170 170 q40 -8 80 2" fill="none" stroke="#E8C070" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <g fill="none" stroke="#B8823E" stroke-width="2.5" stroke-linecap="round" opacity=".55">
+      <path d="M160 176 q6 4 12 2"/><path d="M230 170 q6 4 12 2"/><path d="M198 198 q6 4 12 2"/>
+    </g>
+    <g fill="#C99C4A" opacity=".6">
+      <ellipse cx="176" cy="188" rx="4" ry="2.5"/><ellipse cx="228" cy="196" rx="4" ry="2.5"/><ellipse cx="206" cy="176" rx="4" ry="2.5"/>
+    </g>
+    <g fill="#6FA84B">
+      <circle cx="158" cy="190" r="3"/><circle cx="182" cy="172" r="3.2"/><circle cx="214" cy="184" r="3"/>
+      <circle cx="238" cy="172" r="3"/><circle cx="256" cy="192" r="3"/><circle cx="198" cy="210" r="3"/>
+      <circle cx="232" cy="208" r="2.8"/><circle cx="168" cy="206" r="2.8"/>
+    </g>
+  </g>
+  <g filter="url(#rough-eggcake)" stroke="#B08A5A" stroke-width="5" stroke-linecap="round">
+    <path d="M300 246 L370 200"/>
+    <path d="M306 258 L376 212"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M200 120 q-8 -10 0 -18 q8 -8 0 -16"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "pan-seared-chicken",
+    name: "香煎鸡胸",
+    tool: "平底锅",
+    time: 12,
+    active: 12,
+    scene: ["下饭", "带饭"],
+    main: "鸡胸",
+    ingredients: [
+      { name: "鸡胸肉", amount: "1 块" }
+    ],
+    seasoning: ["盐", "黑胡椒", "油"],
+    steps: [
+      "鸡胸横刀片成两片，用刀背拍松。",
+      "两面抹盐和黑胡椒，腌 5 分钟。",
+      "平底锅热油，中火每面煎 4 分钟。",
+      "切开看没有粉色就熟了。"
+    ],
+    pitfall: "厚薄要均匀，不然外焦里生。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="香煎鸡胸手绘插画">
+  <defs>
+    <filter id="rough-chicken" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="63" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-chicken)">
+    <ellipse cx="200" cy="240" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-8 176 190)">
+      <ellipse cx="176" cy="190" rx="64" ry="34" fill="#E2B36A" stroke="#B5833C" stroke-width="3"/>
+      <path d="M130 178 q24 -14 52 -12" fill="none" stroke="#F0CC8E" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M136 194 q40 8 80 -2" fill="none" stroke="#B5833C" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <g stroke="#9A6A2E" stroke-width="3" stroke-linecap="round" opacity=".75">
+        <path d="M142 174 q10 18 8 34"/><path d="M162 168 q10 20 8 40"/><path d="M184 166 q10 20 8 40"/>
+      </g>
+    </g>
+    <g transform="rotate(8 236 196)">
+      <ellipse cx="236" cy="196" rx="60" ry="32" fill="#E2B36A" stroke="#B5833C" stroke-width="3"/>
+      <path d="M196 186 q22 -12 46 -10" fill="none" stroke="#F0CC8E" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <g stroke="#9A6A2E" stroke-width="3" stroke-linecap="round" opacity=".75">
+        <path d="M204 180 q8 16 6 30"/><path d="M226 176 q8 18 6 34"/>
+      </g>
+    </g>
+    <g fill="#4A3A2A">
+      <circle cx="152" cy="170" r="2.4"/><circle cx="186" cy="180" r="2.4"/><circle cx="166" cy="206" r="2.4"/>
+      <circle cx="218" cy="176" r="2.4"/><circle cx="250" cy="186" r="2.4"/><circle cx="236" cy="212" r="2.4"/>
+      <circle cx="280" cy="200" r="2.2"/>
+    </g>
+  </g>
+  <g filter="url(#rough-chicken)" stroke="#B08A5A" stroke-width="5" stroke-linecap="round">
+    <path d="M300 246 L370 200"/>
+    <path d="M306 258 L376 212"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M200 118 q-8 -10 0 -18 q8 -8 0 -16"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "smashed-cucumber",
+    name: "凉拌黄瓜",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["下饭", "配菜"],
+    main: "黄瓜",
+    ingredients: [
+      { name: "黄瓜", amount: "2 根" },
+      { name: "大蒜", amount: "3 瓣" }
+    ],
+    seasoning: ["醋", "生抽", "糖", "香油", "盐"],
+    steps: [
+      "黄瓜洗净，用刀背拍裂，切段。",
+      "加盐抓匀，腌 2 分钟倒掉水。",
+      "加蒜末、醋、生抽、糖、香油拌匀。"
+    ],
+    pitfall: "拍裂比切片入味。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="凉拌黄瓜手绘插画">
+  <defs>
+    <filter id="rough-cucumber" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="67" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-cucumber)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="200" cy="206" rx="80" ry="26" fill="#E8D8B8" opacity=".6"/>
+    <path d="M120 186 q-6 -16 12 -22 q22 -8 34 8 q8 14 -8 22 q-24 8 -38 -8 z" fill="#C8E0A0" stroke="#4E8A3E" stroke-width="3"/>
+    <path d="M142 172 q8 8 6 22" fill="none" stroke="#6FA84B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M184 174 q-4 -16 14 -20 q22 -6 32 10 q8 14 -6 22 q-24 6 -40 -12 z" fill="#C8E0A0" stroke="#4E8A3E" stroke-width="3"/>
+    <path d="M206 164 q8 8 4 20" fill="none" stroke="#6FA84B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M252 184 q0 -14 18 -18 q20 -4 26 10 q4 14 -10 20 q-20 6 -34 -12 z" fill="#C8E0A0" stroke="#4E8A3E" stroke-width="3"/>
+    <path d="M270 176 q6 6 4 16" fill="none" stroke="#6FA84B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M150 208 q-4 -14 14 -18 q20 -4 30 10 q6 12 -8 20 q-22 6 -36 -12 z" fill="#B8D690" stroke="#4E8A3E" stroke-width="3"/>
+    <path d="M206 218 q-2 -14 14 -18 q18 -4 26 10 q4 12 -8 18 q-18 6 -32 -10 z" fill="#B8D690" stroke="#4E8A3E" stroke-width="3"/>
+    <path d="M128 208 q-2 -12 10 -16 q14 -4 20 8 q4 10 -6 16 q-14 4 -24 -8 z" fill="#B8D690" stroke="#4E8A3E" stroke-width="3"/>
+    <g fill="#EDF7DC">
+      <circle cx="150" cy="186" r="3"/><circle cx="168" cy="190" r="2.8"/><circle cx="206" cy="188" r="3"/>
+      <circle cx="224" cy="192" r="2.8"/><circle cx="180" cy="204" r="2.8"/><circle cx="240" cy="198" r="2.8"/>
+    </g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="164" cy="168" r="3.5"/><circle cx="230" cy="172" r="3.5"/><circle cx="198" cy="212" r="3"/>
+      <circle cx="286" cy="200" r="3"/><circle cx="132" cy="200" r="3"/>
+    </g>
+    <g fill="#B88A5A" opacity=".5">
+      <ellipse cx="196" cy="222" rx="10" ry="3"/><ellipse cx="262" cy="212" rx="8" ry="2.5"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "ham-cheese-sandwich",
+    name: "火腿芝士三明治",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["早餐"],
+    main: "吐司",
+    ingredients: [
+      { name: "吐司", amount: "2 片" },
+      { name: "火腿", amount: "2 片" },
+      { name: "芝士片", amount: "1 片" },
+      { name: "生菜", amount: "1 片" }
+    ],
+    seasoning: [],
+    steps: [
+      "吐司放平，依次铺生菜、火腿、芝士。",
+      "盖上另一片吐司，压一下。",
+      "对角切开，装盘。"
+    ],
+    pitfall: "生菜擦干，不然面包会湿。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="火腿芝士三明治手绘插画">
+  <defs>
+    <filter id="rough-sandwich" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="71" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-sandwich)">
+    <ellipse cx="200" cy="238" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="216" rx="136" ry="44" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M120 196 q-10 -18 6 -26 q14 -6 18 8 q6 18 -4 30 q-18 26 -34 12 q-12 -10 4 -24 z" fill="#7DB352" stroke="#4F7E2F" stroke-width="2.5"/>
+    <path d="M118 208 q12 -16 34 -18" fill="none" stroke="#4F7E2F" stroke-width="2" opacity=".6"/>
+    <rect x="132" y="168" width="140" height="34" rx="10" fill="#F2DCA8" stroke="#B57A3C" stroke-width="5"/>
+    <g fill="#E3C688">
+      <circle cx="158" cy="184" r="3"/><circle cx="196" cy="178" r="3"/><circle cx="232" cy="188" r="3"/><circle cx="252" cy="180" r="3"/>
+    </g>
+    <rect x="124" y="156" width="152" height="20" rx="6" fill="#F0A8A0" stroke="#C97A72" stroke-width="2.5"/>
+    <rect x="128" y="134" width="146" height="24" rx="5" fill="#F5C542" stroke="#D9A72E" stroke-width="2.5"/>
+    <path d="M266 156 q10 8 6 18 q-4 8 -12 0 q-4 -10 6 -18 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <rect x="132" y="104" width="140" height="34" rx="10" fill="#F2DCA8" stroke="#B57A3C" stroke-width="5"/>
+    <g fill="#E3C688">
+      <circle cx="162" cy="118" r="3"/><circle cx="204" cy="126" r="3"/><circle cx="242" cy="116" r="3"/><circle cx="180" cy="112" r="2.5"/>
+    </g>
+    <path d="M148 104 q26 -8 52 -2" fill="none" stroke="#F7E8C4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <g filter="url(#rough-sandwich)">
+    <path d="M300 250 q-10 -10 0 -18" fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    <g fill="#E8D8B8">
+      <circle cx="126" cy="232" r="3"/><circle cx="286" cy="230" r="2.5"/><circle cx="170" cy="240" r="2"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M200 84 q-8 -10 0 -18 q8 -8 0 -16"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "yogurt-bowl",
+    name: "酸奶水果碗",
+    tool: "免开火",
+    time: 3,
+    active: 3,
+    scene: ["早餐"],
+    main: "酸奶",
+    ingredients: [
+      { name: "酸奶", amount: "1 杯" },
+      { name: "香蕉", amount: "1 根" },
+      { name: "燕麦片", amount: "2 勺" },
+      { name: "蓝莓", amount: "几颗，可省" }
+    ],
+    seasoning: [],
+    steps: [
+      "酸奶倒进碗里。",
+      "香蕉切片，铺在上面。",
+      "撒燕麦片和蓝莓。"
+    ],
+    pitfall: "吃之前再撒燕麦，不然会软。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="酸奶水果碗手绘插画">
+  <defs>
+    <filter id="rough-yogurt" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="73" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-yogurt)">
+    <ellipse cx="200" cy="248" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M88 194 q4 76 112 76 q108 0 112 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M106 208 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="194" rx="112" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="192" rx="100" ry="28" fill="#FFFDF8" stroke="#E8DFC8" stroke-width="2.5"/>
+    <path d="M132 184 q22 -12 50 -12" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <g fill="#F7E8B0" stroke="#D9C27A" stroke-width="2">
+      <circle cx="158" cy="184" r="13"/><circle cx="214" cy="178" r="13"/><circle cx="250" cy="196" r="12"/>
+    </g>
+    <g fill="#FFF3C4" opacity=".85">
+      <circle cx="153" cy="179" r="3.5"/><circle cx="209" cy="173" r="3.5"/><circle cx="245" cy="191" r="3"/>
+    </g>
+    <g fill="#D9C27A"><circle cx="158" cy="184" r="2.5"/><circle cx="214" cy="178" r="2.5"/><circle cx="250" cy="196" r="2.5"/></g>
+    <g fill="#6B6FA8" stroke="#4A4E82" stroke-width="2">
+      <circle cx="182" cy="192" r="8"/><circle cx="236" cy="184" r="8"/><circle cx="204" cy="206" r="7"/>
+    </g>
+    <g fill="#A9ADDA" opacity=".8">
+      <circle cx="179" cy="189" r="2"/><circle cx="233" cy="181" r="2"/><circle cx="201" cy="203" r="2"/>
+    </g>
+    <g fill="#E8D5A8" stroke="#C9B480" stroke-width="1.5">
+      <ellipse cx="140" cy="200" rx="5" ry="2.5" transform="rotate(-18 140 200)"/>
+      <ellipse cx="168" cy="208" rx="5" ry="2.5" transform="rotate(12 168 208)"/>
+      <ellipse cx="196" cy="176" rx="5" ry="2.5" transform="rotate(-8 196 176)"/>
+      <ellipse cx="228" cy="204" rx="5" ry="2.5" transform="rotate(16 228 204)"/>
+      <ellipse cx="262" cy="182" rx="5" ry="2.5" transform="rotate(-20 262 182)"/>
+    </g>
+  </g>
+  <g filter="url(#rough-yogurt)">
+    <path d="M286 210 q26 -24 54 -42" fill="none" stroke="#C4B89E" stroke-width="7" stroke-linecap="round"/>
+    <ellipse cx="278" cy="216" rx="15" ry="10" transform="rotate(-42 278 216)" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-enoki",
+    name: "微波金针菇",
+    tool: "微波炉",
+    time: 6,
+    active: 4,
+    scene: ["下饭", "夜宵"],
+    main: "金针菇",
+    ingredients: [
+      { name: "金针菇", amount: "1 把" },
+      { name: "大蒜", amount: "3 瓣" }
+    ],
+    seasoning: ["生抽", "盐", "油"],
+    steps: [
+      "金针菇去根撕散，铺在盘子里。",
+      "蒜末加生抽、一点油拌匀，淋上去。",
+      "盖保鲜膜扎孔，微波高火 3 分钟。"
+    ],
+    pitfall: "会出水，别加太多。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波金针菇手绘插画">
+  <defs>
+    <filter id="rough-enoki" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="79" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-enoki)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="200" cy="208" rx="72" ry="20" fill="#C99C6A" opacity=".3"/>
+    <ellipse cx="200" cy="180" rx="58" ry="34" fill="#F7F0DC" stroke="#D8CAA8" stroke-width="2" opacity=".9"/>
+    <g stroke="#F7F0DC" stroke-width="4.5" stroke-linecap="round">
+      <path d="M200 204 q-14 -26 -34 -52"/>
+      <path d="M200 204 q-8 -30 -20 -64"/>
+      <path d="M200 204 q-2 -34 -6 -72"/>
+      <path d="M200 204 q4 -34 8 -70"/>
+      <path d="M200 204 q12 -30 26 -62"/>
+      <path d="M200 204 q16 -24 36 -46"/>
+      <path d="M190 206 q-10 -18 -24 -38"/>
+      <path d="M210 206 q12 -18 28 -34"/>
+    </g>
+    <g fill="#FFF8E8" stroke="#D8CAA8" stroke-width="1.5">
+      <circle cx="166" cy="152" r="5"/><circle cx="180" cy="140" r="5"/><circle cx="194" cy="132" r="5"/>
+      <circle cx="208" cy="134" r="5"/><circle cx="226" cy="142" r="5"/><circle cx="236" cy="158" r="5"/>
+      <circle cx="168" cy="168" r="4.5"/><circle cx="238" cy="172" r="4.5"/>
+    </g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="186" cy="176" r="3.5"/><circle cx="216" cy="170" r="3.5"/><circle cx="200" cy="188" r="3.5"/>
+      <circle cx="230" cy="190" r="3"/><circle cx="172" cy="190" r="3"/>
+    </g>
+    <g fill="#6FA84B">
+      <circle cx="192" cy="164" r="3"/><circle cx="220" cy="182" r="3"/><circle cx="206" cy="198" r="3"/>
+    </g>
+    <g fill="none" stroke="#C99C6A" stroke-width="2" opacity=".55">
+      <path d="M152 208 q22 8 48 6"/><path d="M214 214 q18 0 36 -6"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 116 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 106 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 116 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "baked-potato-wedges",
+    name: "烤薯角",
+    tool: "空气炸锅",
+    time: 20,
+    active: 5,
+    scene: ["配菜", "夜宵"],
+    main: "土豆",
+    ingredients: [
+      { name: "土豆", amount: "2 个" }
+    ],
+    seasoning: ["盐", "黑胡椒", "油"],
+    steps: [
+      "土豆洗净带皮切船形块。",
+      "加盐、黑胡椒、一勺油拌匀。",
+      "空气炸锅 200℃ 烤 18 分钟，中途翻面。"
+    ],
+    pitfall: "切得差不多大才熟得匀。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤薯角手绘插画">
+  <defs>
+    <filter id="rough-potato" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="81" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-potato)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="54" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="40" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-18 140 188)">
+      <path d="M100 196 q-4 -24 22 -30 q26 -6 42 14 q-8 16 -28 20 q-24 4 -36 -4 z" fill="#F2C97A" stroke="#C99C4A" stroke-width="2.5"/>
+      <path d="M100 196 q22 12 64 0" fill="none" stroke="#B5833C" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="126" cy="180" rx="4" ry="2.5" fill="#B5833C" opacity=".6"/>
+    </g>
+    <g transform="rotate(6 236 182)">
+      <path d="M196 190 q-4 -24 22 -30 q26 -6 42 14 q-8 16 -28 20 q-24 4 -36 -4 z" fill="#F2C97A" stroke="#C99C4A" stroke-width="2.5"/>
+      <path d="M196 190 q22 12 64 0" fill="none" stroke="#B5833C" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="222" cy="174" rx="4" ry="2.5" fill="#B5833C" opacity=".6"/>
+    </g>
+    <g transform="rotate(-4 170 214)">
+      <path d="M130 218 q-4 -22 20 -28 q24 -6 38 12 q-8 14 -26 18 q-22 4 -32 -2 z" fill="#F2C97A" stroke="#C99C4A" stroke-width="2.5"/>
+      <path d="M130 218 q20 10 58 0" fill="none" stroke="#B5833C" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="152" cy="204" rx="3.5" ry="2" fill="#B5833C" opacity=".6"/>
+    </g>
+    <g transform="rotate(16 252 212)">
+      <path d="M212 214 q-4 -22 20 -28 q24 -6 38 12 q-8 14 -26 18 q-22 4 -32 -2 z" fill="#F2C97A" stroke="#C99C4A" stroke-width="2.5"/>
+      <path d="M212 214 q20 10 58 0" fill="none" stroke="#B5833C" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="234" cy="200" rx="3.5" ry="2" fill="#B5833C" opacity=".6"/>
+    </g>
+    <g fill="#4A3A2A">
+      <circle cx="134" cy="186" r="2"/><circle cx="164" cy="196" r="2"/><circle cx="224" cy="176" r="2"/>
+      <circle cx="252" cy="186" r="2"/><circle cx="158" cy="212" r="2"/><circle cx="240" cy="208" r="2"/>
+    </g>
+    <g fill="#FFF6DC">
+      <circle cx="144" cy="176" r="1.8"/><circle cx="174" cy="188" r="1.8"/><circle cx="236" cy="168" r="1.8"/>
+      <circle cx="262" cy="178" r="1.8"/><circle cx="180" cy="212" r="1.8"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "tomato-egg-noodles",
+    name: "西红柿鸡蛋面",
+    tool: "炒锅",
+    time: 10,
+    active: 10,
+    scene: ["一人食", "早餐"],
+    main: "面条",
+    ingredients: [
+      { name: "面条", amount: "1 人份" },
+      { name: "番茄", amount: "1 个" },
+      { name: "鸡蛋", amount: "2 个" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["盐", "生抽", "油"],
+    steps: [
+      "鸡蛋打散，番茄切块。",
+      "热锅倒油，蛋液炒散盛出；下番茄炒出汁。",
+      "加两碗水烧开，下面条煮 3 分钟。",
+      "倒回鸡蛋，加盐、一勺生抽，撒葱花。"
+    ],
+    pitfall: "面别煮久，断生就关火。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="西红柿鸡蛋面手绘插画">
+  <defs>
+    <filter id="rough-noodle" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="83" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-noodle)">
+    <ellipse cx="200" cy="250" rx="108" ry="14" fill="#E3D9C4"/>
+    <path d="M84 194 q4 80 116 80 q112 0 116 -80 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M104 208 q10 28 40 42" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="194" rx="116" ry="36" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="192" rx="104" ry="29" fill="#F0B48A" stroke="#D9986C" stroke-width="2.5"/>
+    <g fill="none" stroke="#F7E8C0" stroke-width="5.5" stroke-linecap="round">
+      <path d="M124 190 q22 -16 46 -2 q22 14 44 0 q20 -12 40 2"/>
+      <path d="M118 200 q26 12 52 -2 q24 -12 46 2 q18 12 40 2"/>
+      <path d="M136 178 q22 -12 44 0 q24 12 46 -2 q16 -10 34 2"/>
+      <path d="M150 210 q22 8 44 -2 q22 -10 42 2"/>
+      <path d="M170 168 q16 -8 32 2 q18 10 34 0"/>
+    </g>
+    <path d="M130 184 q10 -10 22 -6" fill="none" stroke="#FBD9BC" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <path d="M140 176 q-8 -12 4 -18 q14 -6 20 6 q4 12 -8 16 q-10 2 -16 -4 z" fill="#E8553E" stroke="#C43D2A" stroke-width="2"/>
+    <path d="M248 198 q-8 -10 4 -16 q14 -6 20 6 q4 12 -8 14 q-10 2 -16 -4 z" fill="#E8553E" stroke="#C43D2A" stroke-width="2"/>
+    <path d="M200 178 q-10 -10 2 -16 q14 -6 18 6 q4 10 -8 14 q-8 0 -12 -4 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <path d="M164 198 q-8 -8 2 -14 q12 -4 16 4 q4 10 -6 12 q-8 2 -12 -2 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <g fill="#6FA84B">
+      <circle cx="146" cy="170" r="3.5"/><circle cx="188" cy="164" r="3.5"/><circle cx="224" cy="174" r="3.5"/>
+      <circle cx="262" cy="192" r="3.5"/><circle cx="178" cy="212" r="3.5"/><circle cx="232" cy="206" r="3"/>
+    </g>
+    <g fill="#FFF6DC" opacity=".9"><circle cx="208" cy="198" r="2.2"/><circle cx="150" cy="192" r="2.2"/></g>
+  </g>
+  <g filter="url(#rough-noodle)" stroke="#B08A5A" stroke-width="5" stroke-linecap="round">
+    <path d="M286 206 L372 150"/>
+    <path d="M294 216 L380 160"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 80 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
   }
 ];
