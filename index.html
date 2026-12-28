@@ -178,13 +178,41 @@
   .pantry summary::before{content:"+ ";color:var(--tomato)}
   .pantry[open] summary::before{content:"− "}
   .pantry-chips{padding:4px 14px 14px}
-  .count{
-    text-align:center;
+  .count-line{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px 12px;
+    margin:0 0 22px;
     color:var(--ink-soft);
     font-size:13px;
-    margin:0 0 22px;
     min-height:1.2em;
   }
+  .text-btn{
+    border:none;
+    background:none;
+    padding:0;
+    font-family:var(--sans);
+    font-size:13px;
+    color:var(--tomato);
+    cursor:pointer;
+    text-decoration:underline;
+  }
+  .text-btn:hover{opacity:.8}
+  .more-wrap{text-align:center;margin-top:26px}
+  .more{
+    padding:11px 26px;
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    background:var(--card);
+    color:var(--ink-soft);
+    font-size:14px;
+    font-family:var(--sans);
+    cursor:pointer;
+    transition:border-color .15s, color .15s;
+  }
+  .more:hover{border-color:var(--tomato);color:var(--tomato)}
 
   .grid{
     display:grid;
@@ -336,7 +364,10 @@
     font-family:var(--sans);
     cursor:pointer;
   }
-  .act:hover{border-color:var(--tomato);color:var(--tomato)}
+  .act:not(:disabled):hover{border-color:var(--tomato);color:var(--tomato)}
+  .act:disabled{opacity:.4;cursor:default}
+  .detail-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line-soft)}
+  .nav-pos{font-size:12.5px;color:var(--ink-soft);letter-spacing:1px}
   .detail-inner h4{
     margin:22px 0 10px;
     font-size:14px;
@@ -397,7 +428,7 @@
 
   @media print{
     body{background:#fff}
-    .controls,.filters,.count,.empty,.fav,.close,.detail-actions{display:none!important}
+    .controls,.filters,.count-line,.empty,.fav,.close,.detail-actions,.detail-nav,.more-wrap{display:none!important}
     .grid{grid-template-columns:repeat(3,1fr);gap:12px}
     .card{box-shadow:none;transform:none!important;break-inside:avoid;content-visibility:visible}
     body.lock header, body.lock main{display:none}
@@ -430,9 +461,14 @@
   </details>
 
   <div class="filters" id="filters"></div>
-  <p class="count" id="count"></p>
+  <p class="count-line">
+    <span id="count"></span>
+    <button class="text-btn" id="sort-btn" type="button" aria-pressed="false">按耗时排序</button>
+    <button class="text-btn" id="clear" type="button" hidden>清除筛选</button>
+  </p>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>没有匹配的菜。少选一个条件，或换个食材试试。</p>
+  <div class="more-wrap"><button class="more" id="more" type="button" hidden></button></div>
 </main>
 
 <div class="modal" id="modal" hidden>
@@ -445,7 +481,10 @@
 <script src="data/recipes.js"></script>
 <script>
 (function(){
-  var state = { q: "", tool: "全部", scene: "全部", time: "全部", favOnly: false, pantry: [] };
+  var PAGE = 12;
+  var state = { q: "", tools: [], scenes: [], time: "全部", favOnly: false, pantry: [], sort: "default" };
+  var limit = PAGE;
+  var currentDetail = { list: [], idx: -1 };
   var grid = document.getElementById("grid");
   var filtersEl = document.getElementById("filters");
   var emptyEl = document.getElementById("empty");
@@ -454,6 +493,9 @@
   var modalBody = document.getElementById("modal-body");
   var searchEl = document.getElementById("search");
   var randomBtn = document.getElementById("random");
+  var moreBtn = document.getElementById("more");
+  var clearBtn = document.getElementById("clear");
+  var sortBtn = document.getElementById("sort-btn");
   var lastFocus = null;
   var rolling = false;
 
@@ -502,16 +544,16 @@
   function renderFilters(){
     var html = "";
     html += '<div class="filter-group"><span class="filter-label">厨具</span>';
-    html += chipHTML(state.tool === "全部", 'data-tool="全部"', "全部");
+    html += chipHTML(state.tools.length === 0, 'data-all="tool"', "全部");
     TOOLS.forEach(function(t){
-      html += chipHTML(state.tool === t, 'data-tool="' + t + '"', t);
+      html += chipHTML(state.tools.indexOf(t) !== -1, 'data-tool="' + t + '"', t);
     });
     html += '</div>';
 
     html += '<div class="filter-group"><span class="filter-label">场景</span>';
-    html += chipHTML(state.scene === "全部", 'data-scene="全部"', "全部");
+    html += chipHTML(state.scenes.length === 0, 'data-all="scene"', "全部");
     SCENES.forEach(function(s){
-      html += chipHTML(state.scene === s, 'data-scene="' + s + '"', s);
+      html += chipHTML(state.scenes.indexOf(s) !== -1, 'data-scene="' + s + '"', s);
     });
     html += '</div>';
 
@@ -528,12 +570,70 @@
     filtersEl.innerHTML = html;
   }
 
+  function toggleArr(arr, v){
+    var i = arr.indexOf(v);
+    if (i === -1) arr.push(v); else arr.splice(i, 1);
+  }
+
+  function buildQS(){
+    var p = [];
+    if (state.q) p.push("q=" + encodeURIComponent(state.q));
+    if (state.tools.length) p.push("tool=" + encodeURIComponent(state.tools.join(",")));
+    if (state.scenes.length) p.push("scene=" + encodeURIComponent(state.scenes.join(",")));
+    if (state.time !== "全部") p.push("time=" + encodeURIComponent(state.time));
+    if (state.favOnly) p.push("fav=1");
+    if (state.pantry.length) p.push("pantry=" + encodeURIComponent(state.pantry.join(",")));
+    if (state.sort !== "default") p.push("sort=" + encodeURIComponent(state.sort));
+    return p.join("&");
+  }
+
+  function syncURL(){
+    var qs = buildQS();
+    var url = location.pathname + (qs ? "?" + qs : "");
+    if (!modal.hidden) url += location.hash;
+    try { history.replaceState(history.state, "", url); } catch (e) {}
+  }
+
+  function readURL(){
+    try {
+      var p = new URLSearchParams(location.search);
+      state.q = p.get("q") || "";
+      state.tools = (p.get("tool") || "").split(",").filter(function(x){ return !!x; });
+      state.scenes = (p.get("scene") || "").split(",").filter(function(x){ return !!x; });
+      state.time = p.get("time") || "全部";
+      state.favOnly = p.get("fav") === "1";
+      state.pantry = (p.get("pantry") || "").split(",").filter(function(x){ return !!x; });
+      state.sort = p.get("sort") || "default";
+      if (state.q) searchEl.value = state.q;
+    } catch (e) {}
+  }
+
+  function hasFilter(){
+    return !!(state.q || state.tools.length || state.scenes.length || state.time !== "全部" || state.favOnly || state.pantry.length || state.sort !== "default");
+  }
+
+  function clearAll(){
+    state.q = "";
+    state.tools = [];
+    state.scenes = [];
+    state.time = "全部";
+    state.favOnly = false;
+    state.pantry = [];
+    state.sort = "default";
+    searchEl.value = "";
+    limit = PAGE;
+    syncURL();
+    renderFilters();
+    renderPantry();
+    renderGrid();
+  }
+
   function getList(){
     var q = state.q.trim().toLowerCase();
     var terms = q ? q.split(/[\s,，、]+/).filter(function(x){ return !!x; }) : [];
-    return RECIPES.filter(function(r){
-      if (state.tool !== "全部" && r.tool !== state.tool) return false;
-      if (state.scene !== "全部" && r.scene.indexOf(state.scene) === -1) return false;
+    var list = RECIPES.filter(function(r){
+      if (state.tools.length && state.tools.indexOf(r.tool) === -1) return false;
+      if (state.scenes.length && !state.scenes.some(function(s){ return r.scene.indexOf(s) !== -1; })) return false;
       if (state.time !== "全部" && r.time > Number(state.time)) return false;
       if (state.favOnly && !favs.has(r.id)) return false;
       if (state.pantry.length) {
@@ -546,6 +646,10 @@
         .join(" ").toLowerCase();
       return terms.every(function(t){ return hay.indexOf(t) !== -1; });
     });
+    if (state.sort === "time") {
+      list = list.slice().sort(function(a, b){ return a.time - b.time; });
+    }
+    return list;
   }
 
   function cardHTML(r){
@@ -555,7 +659,7 @@
         '<span class="art">' + r.svg + '</span>' +
         '<span class="body">' +
           '<span class="card-title">' + esc(r.name) + '</span>' +
-          '<span class="meta"><span>' + r.time + ' 分钟</span><span>' + esc(r.tool) + '</span><span>' + r.ingredients.length + ' 种食材</span></span>' +
+          '<span class="meta"><span>' + r.time + ' 分钟</span><span>' + esc(r.tool) + '</span><span>' + r.ingredients.length + ' 种食材</span><span>' + esc(r.scene[0]) + '</span></span>' +
         '</span>' +
       '</button>' +
       '<button class="fav' + (on ? " on" : "") + '" type="button" data-fav-id="' + r.id + '" aria-label="' + (on ? "取消收藏" : "收藏") + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "★" : "☆") + '</button>' +
@@ -564,16 +668,35 @@
 
   function renderGrid(){
     var list = getList();
-    grid.innerHTML = list.map(cardHTML).join("");
+    var shown = list.slice(0, limit);
+    grid.innerHTML = shown.map(cardHTML).join("");
     emptyEl.hidden = list.length > 0;
     countEl.textContent = list.length === RECIPES.length
       ? "共 " + RECIPES.length + " 道"
       : "筛出 " + list.length + " 道 / 共 " + RECIPES.length + " 道";
+    var rest = list.length - shown.length;
+    moreBtn.hidden = rest <= 0;
+    moreBtn.textContent = "显示更多（还有 " + rest + " 道）";
+    clearBtn.hidden = !hasFilter();
+    sortBtn.textContent = state.sort === "time" ? "排序：耗时短→长" : "按耗时排序";
+    sortBtn.setAttribute("aria-pressed", state.sort === "time" ? "true" : "false");
   }
 
-  function openDetail(id, fromHistory){
+  function openDetail(id, mode, focusTarget){
+    if (!mode) mode = "push";
     var r = RECIPES.filter(function(x){ return x.id === id; })[0];
     if (!r) return;
+
+    var list = getList();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { idx = i; break; } }
+    if (idx === -1) {
+      list = RECIPES.slice();
+      for (var j = 0; j < list.length; j++) { if (list[j].id === id) { idx = j; break; } }
+    }
+    currentDetail.list = list;
+    currentDetail.idx = idx;
+
     var ing = r.ingredients.map(function(i){
       return '<li><span>' + esc(i.name) + '</span><span>' + esc(i.amount) + '</span></li>';
     }).join("");
@@ -585,6 +708,12 @@
     var meta = "动手 " + r.active + " 分钟 · 共 " + r.time + " 分钟";
     if (r.servings) meta += " · " + r.servings;
     meta += " · " + esc(r.tool) + " · " + r.ingredients.length + " 种食材";
+    var nav =
+      '<div class="detail-nav">' +
+        '<button class="act" type="button" id="prev-dish"' + (idx > 0 ? "" : " disabled") + '>← 上一道</button>' +
+        '<span class="nav-pos">' + (idx >= 0 ? (idx + 1) + " / " + list.length : "") + '</span>' +
+        '<button class="act" type="button" id="next-dish"' + (idx >= 0 && idx < list.length - 1 ? "" : " disabled") + '>下一道 →</button>' +
+      '</div>';
     modalBody.innerHTML =
       '<div class="detail-art">' + modalSvg + '</div>' +
       '<div class="detail-inner">' +
@@ -597,13 +726,21 @@
         '<h4>食材</h4><ul class="ing">' + ing + '</ul>' +
         '<h4>步骤</h4><ol class="steps">' + steps + '</ol>' +
         '<div class="pitfall"><strong>易错点</strong><p>' + esc(r.pitfall) + '</p></div>' +
+        nav +
       '</div>';
-    lastFocus = document.activeElement;
+
+    if (modal.hidden) lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("lock");
-    if (!fromHistory) {
-      try { history.pushState({ id: id }, "", "#" + id); } catch (e) {}
+    if (mode === "push" || mode === "replace") {
+      var url = location.pathname + (location.search || "") + "#" + id;
+      try {
+        if (mode === "push") history.pushState({ id: id }, "", url);
+        else history.replaceState({ id: id }, "", url);
+      } catch (e) {}
     }
+    var target = focusTarget ? document.getElementById(focusTarget) : null;
+    if (target && !target.disabled) { target.focus(); return; }
     var closeBtn = document.getElementById("close");
     if (closeBtn) closeBtn.focus();
   }
@@ -634,17 +771,28 @@
   filtersEl.addEventListener("click", function(e){
     var btn = e.target.closest(".chip");
     if (!btn) return;
-    if (btn.dataset.tool) state.tool = btn.dataset.tool;
-    if (btn.dataset.scene) state.scene = btn.dataset.scene;
-    if (btn.dataset.time) state.time = btn.dataset.time;
-    if (btn.dataset.fav) state.favOnly = !state.favOnly;
+    var d = btn.dataset;
+    if (d.all === "tool") state.tools = [];
+    else if (d.all === "scene") state.scenes = [];
+    else if (d.tool !== undefined) toggleArr(state.tools, d.tool);
+    else if (d.scene !== undefined) toggleArr(state.scenes, d.scene);
+    else if (d.time !== undefined) state.time = d.time;
+    else if (d.fav !== undefined) state.favOnly = !state.favOnly;
+    limit = PAGE;
+    syncURL();
     renderFilters();
     renderGrid();
   });
 
+  var searchTimer = null;
   searchEl.addEventListener("input", function(){
-    state.q = searchEl.value;
-    renderGrid();
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(function(){
+      state.q = searchEl.value;
+      limit = PAGE;
+      syncURL();
+      renderGrid();
+    }, 120);
   });
 
   grid.addEventListener("click", function(e){
@@ -662,10 +810,24 @@
       var name = btn.dataset.pantry;
       var i = state.pantry.indexOf(name);
       if (i === -1) state.pantry.push(name); else state.pantry.splice(i, 1);
+      limit = PAGE;
+      syncURL();
       renderPantry();
       renderGrid();
     });
   }
+
+  moreBtn.addEventListener("click", function(){
+    limit += PAGE;
+    renderGrid();
+  });
+  sortBtn.addEventListener("click", function(){
+    state.sort = state.sort === "time" ? "default" : "time";
+    limit = PAGE;
+    syncURL();
+    renderGrid();
+  });
+  clearBtn.addEventListener("click", clearAll);
 
   randomBtn.addEventListener("click", function(){
     if (rolling) return;
@@ -699,6 +861,14 @@
   });
 
   modalBody.addEventListener("click", function(e){
+    if (e.target.id === "prev-dish") {
+      if (currentDetail.idx > 0) openDetail(currentDetail.list[currentDetail.idx - 1].id, "replace", "prev-dish");
+      return;
+    }
+    if (e.target.id === "next-dish") {
+      if (currentDetail.idx >= 0 && currentDetail.idx < currentDetail.list.length - 1) openDetail(currentDetail.list[currentDetail.idx + 1].id, "replace", "next-dish");
+      return;
+    }
     if (e.target.id === "copy-link") {
       var btn = e.target;
       var url = location.href;
@@ -733,16 +903,17 @@
 
   window.addEventListener("popstate", function(){
     var id = decodeURIComponent(location.hash.slice(1));
-    if (id) openDetail(id, true);
+    if (id) openDetail(id, "none");
     else closeDetail(true);
   });
 
+  readURL();
   renderFilters();
   renderPantry();
   renderGrid();
 
   if (location.hash.length > 1) {
-    openDetail(decodeURIComponent(location.hash.slice(1)), true);
+    openDetail(decodeURIComponent(location.hash.slice(1)), "none");
   }
 })();
 </script>

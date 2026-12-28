@@ -17,7 +17,7 @@ function need(cond, msg) {
   if (!cond) errors.push(msg);
 }
 
-["id=\"grid\"", "id=\"modal\"", "id=\"empty\"", "id=\"count\"", "id=\"random\"", "id=\"search\"", "src=\"data/recipes.js\""]
+["id=\"grid\"", "id=\"modal\"", "id=\"empty\"", "id=\"count\"", "id=\"random\"", "id=\"search\"", "id=\"more\"", "id=\"sort-btn\"", "id=\"clear\"", "src=\"data/recipes.js\""]
   .forEach(function (s) {
     need(html.indexOf(s) !== -1, "index.html 缺少 " + s);
   });
