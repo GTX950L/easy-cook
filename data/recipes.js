@@ -1986,5 +1986,488 @@ window.RECIPES = [
     <g fill="#FFF6DC" opacity=".85"><circle cx="140" cy="174" r="2.5"/><circle cx="266" cy="196" r="2.5"/><circle cx="180" cy="216" r="2.5"/></g>
   </g>
 </svg>`
+  },
+  {
+    id: "sausage-rice",
+    name: "腊肠焖饭",
+    servings: "1 人份",
+    tool: "电饭煲",
+    time: 40,
+    active: 5,
+    scene: ["一人食", "带饭"],
+    main: "大米",
+    ingredients: [
+      { name: "大米", amount: "1 杯" },
+      { name: "腊肠", amount: "2 根" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["生抽", "油"],
+    steps: [
+      "腊肠斜切片，小葱切花。",
+      "大米淘洗，加水比平时少一点，铺上腊肠。",
+      "淋一勺生抽、几滴油。",
+      "煮饭键；跳闸后撒葱花，焖 5 分钟拌匀。"
+    ],
+    pitfall: "腊肠本身有咸味，生抽别多。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="腊肠焖饭手绘插画">
+  <defs>
+    <filter id="rough-sausage-rice" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="111" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="40" cy="50" r="1.5"/><circle cx="360" cy="60" r="1.3"/><circle cx="48" cy="250" r="1.2"/>
+    <circle cx="352" cy="236" r="1.4"/><circle cx="300" cy="26" r="1.2"/>
+  </g>
+  <g filter="url(#rough-sausage-rice)">
+    <ellipse cx="200" cy="248" rx="104" ry="14" fill="#E3D9C4"/>
+    <path d="M86 196 q4 78 114 78 q110 0 114 -78 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M108 208 q10 30 40 44" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="196" rx="114" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M92 194 q0 -68 108 -68 q108 0 108 68 q-26 20 -108 20 q-82 0 -108 -20 z" fill="#FFF9EC" stroke="#DDD2B8" stroke-width="2.5"/>
+    <g fill="none" stroke="#E3D4AE" stroke-width="2.5" stroke-linecap="round">
+      <path d="M118 168 q6 -3 11 0"/><path d="M132 180 q6 3 11 0"/><path d="M150 158 q6 -3 11 0"/>
+      <path d="M170 172 q6 3 11 0"/><path d="M188 154 q6 -3 11 0"/><path d="M212 166 q6 3 11 0"/>
+      <path d="M232 150 q6 -3 11 0"/><path d="M252 168 q6 3 11 0"/><path d="M272 156 q6 -3 11 0"/>
+      <path d="M140 196 q6 3 11 0"/><path d="M166 202 q6 -3 11 0"/><path d="M240 196 q6 3 11 0"/>
+    </g>
+    <g fill="#B5533C" stroke="#8E3F2A" stroke-width="2">
+      <ellipse cx="158" cy="168" rx="17" ry="8" transform="rotate(-18 158 168)"/>
+      <ellipse cx="214" cy="176" rx="17" ry="8" transform="rotate(12 214 176)"/>
+      <ellipse cx="182" cy="192" rx="17" ry="8" transform="rotate(-8 182 192)"/>
+      <ellipse cx="248" cy="198" rx="16" ry="8" transform="rotate(20 248 198)"/>
+      <ellipse cx="128" cy="190" rx="14" ry="7" transform="rotate(24 128 190)"/>
+    </g>
+    <g fill="#F7E8D0">
+      <circle cx="152" cy="166" r="2.5"/><circle cx="164" cy="170" r="2.5"/>
+      <circle cx="208" cy="174" r="2.5"/><circle cx="220" cy="178" r="2.5"/>
+      <circle cx="176" cy="190" r="2.5"/><circle cx="188" cy="194" r="2.5"/>
+      <circle cx="242" cy="196" r="2.5"/><circle cx="254" cy="200" r="2.5"/>
+    </g>
+    <g fill="#6FA84B"><circle cx="190" cy="158" r="3.5"/><circle cx="232" cy="166" r="3.5"/><circle cx="140" cy="178" r="3"/><circle cx="206" cy="204" r="3"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M160 62 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 52 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M240 62 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "cola-wings",
+    name: "电饭煲可乐鸡翅",
+    servings: "1-2 人份",
+    tool: "电饭煲",
+    time: 35,
+    active: 5,
+    scene: ["下饭", "带饭"],
+    main: "鸡翅",
+    ingredients: [
+      { name: "鸡翅中", amount: "8 个" },
+      { name: "可乐", amount: "1 罐" },
+      { name: "姜", amount: "3 片" }
+    ],
+    seasoning: ["生抽", "料酒"],
+    steps: [
+      "鸡翅两面划两刀，加姜片、一勺生抽、一勺料酒抓匀。",
+      "放进电饭煲，倒可乐没过鸡翅。",
+      "按煮饭键；跳闸后翻面，再按一次收汁。",
+      "汤汁变浓裹住鸡翅即可。"
+    ],
+    pitfall: "可乐用原味的，无糖的会发苦。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="电饭煲可乐鸡翅手绘插画">
+  <defs>
+    <filter id="rough-cola-wings" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="113" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-cola-wings)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="130" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="104" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="200" cy="206" rx="80" ry="24" fill="#8E5A2C" opacity=".3"/>
+    <path d="M128 186 q-12 -28 20 -40 q34 -12 42 10 q8 22 -10 36 q-24 16 -52 -6 z" fill="#A8643A" stroke="#7E4522" stroke-width="2.5"/>
+    <circle cx="188" cy="156" r="6" fill="#F3E3C4" stroke="#7E4522" stroke-width="2"/>
+    <circle cx="198" cy="164" r="6" fill="#F3E3C4" stroke="#7E4522" stroke-width="2"/>
+    <path d="M148 164 q14 -12 32 -10" fill="none" stroke="#E0B080" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M226 190 q-8 -28 24 -36 q32 -8 42 12 q8 22 -12 34 q-28 14 -54 -10 z" fill="#A8643A" stroke="#7E4522" stroke-width="2.5"/>
+    <circle cx="292" cy="172" r="6" fill="#F3E3C4" stroke="#7E4522" stroke-width="2"/>
+    <circle cx="290" cy="184" r="6" fill="#F3E3C4" stroke="#7E4522" stroke-width="2"/>
+    <path d="M244 164 q14 -8 28 -4" fill="none" stroke="#E0B080" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M170 212 q-6 -24 24 -28 q28 -4 36 18 q4 20 -16 26 q-26 8 -44 -16 z" fill="#A8643A" stroke="#7E4522" stroke-width="2.5"/>
+    <path d="M188 194 q12 -8 26 -4" fill="none" stroke="#E0B080" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <g fill="#6FA84B"><circle cx="176" cy="170" r="3.5"/><circle cx="244" cy="184" r="3.5"/><circle cx="210" cy="212" r="3"/></g>
+    <g fill="#FFF6DC"><circle cx="150" cy="172" r="1.8"/><circle cx="196" cy="198" r="1.8"/><circle cx="262" cy="160" r="1.8"/><circle cx="288" cy="188" r="1.8"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 76 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "steamed-pumpkin",
+    name: "蒸南瓜",
+    servings: "1-2 人份",
+    tool: "电饭煲",
+    time: 30,
+    active: 3,
+    scene: ["配菜", "早餐"],
+    main: "南瓜",
+    ingredients: [
+      { name: "南瓜", amount: "1 块" }
+    ],
+    seasoning: [],
+    steps: [
+      "南瓜洗净，去瓤切大块，不用去皮。",
+      "放进电饭煲蒸架，内胆加少量水。",
+      "按煮饭键，跳闸后焖 2 分钟。"
+    ],
+    pitfall: "带皮蒸更粉，切大块不烂。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="蒸南瓜手绘插画">
+  <defs>
+    <filter id="rough-pumpkin" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="115" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-pumpkin)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="54" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="40" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-8 150 190)">
+      <path d="M116 196 q-4 -30 34 -36 q38 -6 44 24 q-34 18 -78 12 z" fill="#F09A3C" stroke="#C97A22" stroke-width="3"/>
+      <path d="M116 196 q-4 -30 34 -36" fill="none" stroke="#6FA84B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M136 178 q14 -6 30 -4" fill="none" stroke="#FFC27A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g transform="rotate(6 246 184)">
+      <path d="M212 190 q-4 -28 32 -34 q36 -6 42 22 q-32 18 -74 12 z" fill="#F09A3C" stroke="#C97A22" stroke-width="3"/>
+      <path d="M212 190 q-4 -28 32 -34" fill="none" stroke="#6FA84B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M230 172 q14 -6 28 -4" fill="none" stroke="#FFC27A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g transform="rotate(-3 200 214)">
+      <path d="M162 218 q-4 -26 28 -32 q32 -6 38 20 q-28 16 -66 12 z" fill="#F09A3C" stroke="#C97A22" stroke-width="3"/>
+      <path d="M162 218 q-4 -26 28 -32" fill="none" stroke="#6FA84B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M178 202 q14 -6 26 -4" fill="none" stroke="#FFC27A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g fill="#C97A22" opacity=".4"><ellipse cx="150" cy="180" rx="3.5" ry="2"/><ellipse cx="252" cy="174" rx="3.5" ry="2"/></g>
+    <g fill="#FFF3C4" opacity=".8"><circle cx="170" cy="186" r="2.5"/><circle cx="226" cy="188" r="2.5"/><circle cx="204" cy="206" r="2.5"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 80 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "braised-eggs",
+    name: "卤蛋",
+    servings: "1-2 人份",
+    tool: "电饭煲",
+    time: 40,
+    active: 5,
+    scene: ["早餐", "夜宵"],
+    main: "鸡蛋",
+    ingredients: [
+      { name: "鸡蛋", amount: "6 个" }
+    ],
+    seasoning: ["生抽", "糖", "盐"],
+    steps: [
+      "鸡蛋洗净，放进电饭煲，加水没过。",
+      "按煮饭键；跳闸后捞出，敲裂蛋壳。",
+      "倒掉一半水，加三勺生抽、一勺糖、一点盐，再按一次煮饭键。",
+      "跳闸后泡半小时，更入味。"
+    ],
+    pitfall: "蛋壳敲裂再卤，颜色和味道才进去。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="卤蛋手绘插画">
+  <defs>
+    <filter id="rough-braised-eggs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="117" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-braised-eggs)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M88 194 q4 76 112 76 q108 0 112 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M106 206 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="194" rx="112" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="96" ry="26" fill="#C98A5A" opacity=".45"/>
+    <ellipse cx="158" cy="186" rx="30" ry="38" fill="#B5763F" stroke="#7E4522" stroke-width="3" transform="rotate(-10 158 186)"/>
+    <ellipse cx="232" cy="180" rx="30" ry="38" fill="#B5763F" stroke="#7E4522" stroke-width="3" transform="rotate(8 232 180)"/>
+    <ellipse cx="196" cy="202" rx="30" ry="38" fill="#B5763F" stroke="#7E4522" stroke-width="3" transform="rotate(-4 196 202)"/>
+    <g fill="none" stroke="#7E4522" stroke-width="2" stroke-linecap="round" opacity=".65">
+      <path d="M142 172 q8 10 4 22"/><path d="M164 190 q10 4 14 14"/>
+      <path d="M220 164 q8 8 6 20"/><path d="M240 182 q8 6 8 16"/>
+      <path d="M184 190 q8 8 6 18"/><path d="M204 210 q8 4 12 12"/>
+    </g>
+    <g fill="none" stroke="#E0B080" stroke-width="4" stroke-linecap="round" opacity=".7">
+      <path d="M144 164 q8 -8 20 -8"/><path d="M220 158 q8 -8 18 -6"/><path d="M186 180 q8 -8 18 -6"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "braised-ribs",
+    name: "焖排骨",
+    servings: "1-2 人份",
+    tool: "电饭煲",
+    time: 40,
+    active: 8,
+    scene: ["下饭", "带饭"],
+    main: "排骨",
+    ingredients: [
+      { name: "排骨", amount: "300 克" },
+      { name: "姜", amount: "4 片" }
+    ],
+    seasoning: ["生抽", "糖", "料酒", "盐"],
+    steps: [
+      "排骨泡水 10 分钟去血水，冲净。",
+      "放进电饭煲，加姜片、两勺生抽、一勺糖、一勺料酒、半碗水。",
+      "按煮饭键；跳闸后翻拌，再按一次收汁。"
+    ],
+    pitfall: "排骨先泡水，不然汤腥。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="焖排骨手绘插画">
+  <defs>
+    <filter id="rough-ribs" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="119" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-ribs)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="54" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="40" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="200" cy="206" rx="84" ry="26" fill="#B5763F" opacity=".3"/>
+    <path d="M126 184 q-8 -30 24 -38 q30 -8 38 12 q6 22 -10 32 q-24 14 -52 -6 z" fill="#A85A3C" stroke="#7E3A22" stroke-width="2.5"/>
+    <circle cx="190" cy="152" r="6" fill="#F7EDD8" stroke="#7E3A22" stroke-width="2"/>
+    <circle cx="200" cy="162" r="6" fill="#F7EDD8" stroke="#7E3A22" stroke-width="2"/>
+    <path d="M146 164 q14 -10 30 -8" fill="none" stroke="#D4956A" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M224 186 q-8 -28 24 -36 q32 -8 42 12 q8 22 -12 34 q-28 14 -54 -10 z" fill="#A85A3C" stroke="#7E3A22" stroke-width="2.5"/>
+    <path d="M242 164 q14 -8 28 -4" fill="none" stroke="#D4956A" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M166 214 q-6 -24 24 -28 q28 -4 36 18 q4 20 -16 26 q-26 8 -44 -16 z" fill="#A85A3C" stroke="#7E3A22" stroke-width="2.5"/>
+    <path d="M184 196 q12 -8 26 -4" fill="none" stroke="#D4956A" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    <g fill="#6FA84B"><circle cx="172" cy="172" r="3.5"/><circle cx="236" cy="192" r="3.5"/><circle cx="206" cy="210" r="3"/></g>
+    <g fill="#D4956A" opacity=".8"><circle cx="140" cy="168" r="2.8"/><circle cx="206" cy="176" r="2.8"/><circle cx="268" cy="172" r="2.8"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "century-egg-pork-congee",
+    name: "皮蛋瘦肉粥",
+    servings: "1-2 人份",
+    tool: "电饭煲",
+    time: 45,
+    active: 8,
+    scene: ["早餐", "夜宵"],
+    main: "大米",
+    ingredients: [
+      { name: "大米", amount: "半杯" },
+      { name: "皮蛋", amount: "1 个" },
+      { name: "瘦肉", amount: "50 克" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["盐", "油", "料酒"],
+    steps: [
+      "大米淘洗，加少许油和一点盐拌匀，腌 10 分钟。",
+      "瘦肉切丝，加料酒抓匀；皮蛋切丁。",
+      "大米加 6 倍水，按煮粥键。",
+      "煮到一半下肉丝和皮蛋，跳闸后加盐、撒葱花。"
+    ],
+    pitfall: "肉丝最后放，煮久会柴。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="皮蛋瘦肉粥手绘插画">
+  <defs>
+    <filter id="rough-congee" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="121" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-congee)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M88 194 q4 76 112 76 q108 0 112 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M106 206 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="194" rx="112" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="192" rx="100" ry="28" fill="#FBF6E4" stroke="#E0D2B0" stroke-width="2.5"/>
+    <g fill="none" stroke="#E0D2A8" stroke-width="2.5" stroke-linecap="round">
+      <path d="M134 186 q8 -4 14 0"/><path d="M162 198 q8 4 14 0"/><path d="M190 184 q8 -4 14 0"/>
+      <path d="M218 196 q8 4 14 0"/><path d="M246 186 q8 -4 14 0"/><path d="M176 206 q8 4 14 0"/>
+    </g>
+    <g fill="#4A3A32" stroke="#2E2420" stroke-width="1.5">
+      <path d="M142 178 l14 3 l-3 13 l-14 -2 z"/>
+      <path d="M200 200 l13 -2 l2 12 l-13 3 z"/>
+      <path d="M244 180 l12 2 l-3 12 l-12 -2 z"/>
+    </g>
+    <g fill="none" stroke="#C98A6A" stroke-width="4" stroke-linecap="round">
+      <path d="M168 190 q10 4 20 2"/><path d="M224 190 q10 -2 20 2"/><path d="M196 178 q8 3 16 2"/>
+    </g>
+    <g fill="#6FA84B"><circle cx="184" cy="194" r="3.5"/><circle cx="236" cy="202" r="3.5"/><circle cx="262" cy="192" r="3"/><circle cx="154" cy="200" r="3"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "steamed-taro",
+    name: "蒸芋头",
+    servings: "1 人份",
+    tool: "电饭煲",
+    time: 30,
+    active: 3,
+    scene: ["早餐", "配菜"],
+    main: "芋头",
+    ingredients: [
+      { name: "芋头", amount: "4 个" }
+    ],
+    seasoning: [],
+    steps: [
+      "芋头洗净，不用去皮。",
+      "放进电饭煲蒸架，内胆加少量水。",
+      "按煮饭键，跳闸后再焖 3 分钟。"
+    ],
+    pitfall: "带皮蒸，手不痒。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="蒸芋头手绘插画">
+  <defs>
+    <filter id="rough-taro" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="123" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-taro)">
+    <ellipse cx="200" cy="240" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="130" ry="54" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="104" ry="40" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="142" cy="190" rx="34" ry="26" fill="#9A8272" stroke="#6E5A4A" stroke-width="3" transform="rotate(-14 142 190)"/>
+    <ellipse cx="230" cy="180" rx="34" ry="26" fill="#9A8272" stroke="#6E5A4A" stroke-width="3" transform="rotate(10 230 180)"/>
+    <ellipse cx="196" cy="208" rx="32" ry="24" fill="#9A8272" stroke="#6E5A4A" stroke-width="3" transform="rotate(-4 196 208)"/>
+    <ellipse cx="272" cy="206" rx="28" ry="22" fill="#9A8272" stroke="#6E5A4A" stroke-width="3" transform="rotate(8 272 206)"/>
+    <g fill="none" stroke="#6E5A4A" stroke-width="2" stroke-linecap="round" opacity=".55">
+      <path d="M126 184 q8 6 16 4"/><path d="M146 198 q8 2 14 -2"/>
+      <path d="M216 174 q8 6 16 4"/><path d="M236 190 q8 2 12 -4"/>
+      <path d="M182 204 q8 4 14 2"/>
+    </g>
+    <path d="M258 200 q0 -16 16 -18 q18 -2 20 12 q2 14 -12 16 q-16 2 -24 -10 z" fill="#F7F2E0" stroke="#D8CCB0" stroke-width="2.5"/>
+    <g fill="#FFFDF4" opacity=".85"><circle cx="132" cy="182" r="3"/><circle cx="222" cy="168" r="3"/><circle cx="188" cy="198" r="2.5"/></g>
+    <g fill="#6E5A4A" opacity=".5"><circle cx="150" cy="198" r="2"/><circle cx="240" cy="190" r="2"/><circle cx="204" cy="216" r="2"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 80 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "braised-pork-belly",
+    name: "红烧肉",
+    servings: "2 人份",
+    tool: "电饭煲",
+    time: 45,
+    active: 8,
+    scene: ["下饭", "带饭"],
+    main: "五花肉",
+    ingredients: [
+      { name: "五花肉", amount: "300 克" },
+      { name: "姜", amount: "3 片" }
+    ],
+    seasoning: ["生抽", "糖", "料酒", "盐"],
+    steps: [
+      "五花肉切块，冷水冲洗，沥干。",
+      "放进电饭煲，加姜片、两勺生抽、一勺糖、一勺料酒、半碗水。",
+      "按煮饭键；跳闸后翻拌，再按一次收汁。",
+      "汁变浓裹住肉即可。"
+    ],
+    pitfall: "糖别多，五花肉本身出油。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="红烧肉手绘插画">
+  <defs>
+    <filter id="rough-pork-belly" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="127" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-pork-belly)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="54" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="40" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="200" cy="206" rx="84" ry="26" fill="#A85A3C" opacity=".3"/>
+    <g transform="rotate(-6 150 184)">
+      <rect x="112" y="160" width="72" height="46" rx="8" fill="#A85A3C" stroke="#7E3A22" stroke-width="2.5"/>
+      <rect x="112" y="186" width="72" height="14" rx="4" fill="#F2D8B8" opacity=".9"/>
+      <path d="M124 168 q14 -4 28 -2" fill="none" stroke="#D4956A" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <g transform="rotate(5 250 180)">
+      <rect x="214" y="156" width="70" height="44" rx="8" fill="#A85A3C" stroke="#7E3A22" stroke-width="2.5"/>
+      <rect x="214" y="180" width="70" height="14" rx="4" fill="#F2D8B8" opacity=".9"/>
+      <path d="M224 164 q14 -4 28 -2" fill="none" stroke="#D4956A" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <g transform="rotate(-3 196 212)">
+      <rect x="158" y="190" width="74" height="46" rx="8" fill="#A85A3C" stroke="#7E3A22" stroke-width="2.5"/>
+      <rect x="158" y="216" width="74" height="14" rx="4" fill="#F2D8B8" opacity=".9"/>
+      <path d="M168 198 q14 -4 28 -2" fill="none" stroke="#D4956A" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+    </g>
+    <g transform="rotate(12 266 210)">
+      <rect x="238" y="190" width="56" height="40" rx="8" fill="#A85A3C" stroke="#7E3A22" stroke-width="2.5"/>
+      <rect x="238" y="212" width="56" height="12" rx="4" fill="#F2D8B8" opacity=".9"/>
+    </g>
+    <g fill="#6FA84B"><circle cx="176" cy="182" r="3.5"/><circle cx="236" cy="196" r="3.5"/><circle cx="208" cy="204" r="3"/></g>
+    <g fill="#FFF3C4" opacity=".8"><circle cx="136" cy="166" r="2.5"/><circle cx="252" cy="162" r="2.5"/><circle cx="190" cy="196" r="2.5"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
   }
 ];
