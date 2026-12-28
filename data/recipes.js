@@ -5428,5 +5428,546 @@ window.RECIPES = [
     </g>
   </g>
 </svg>`
+  },
+  {
+    id: "sugar-tomato",
+    name: "糖拌西红柿",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 3,
+    active: 3,
+    scene: ["夜宵", "配菜"],
+    main: "番茄",
+    ingredients: [
+      { name: "番茄", amount: "2 个" }
+    ],
+    seasoning: ["糖"],
+    steps: [
+      "番茄洗净切块。",
+      "撒两勺糖，拌匀。",
+      "腌 2 分钟，出汁了更好吃。"
+    ],
+    pitfall: "糖多一点，汁才出得快。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="糖拌西红柿手绘插画">
+  <defs>
+    <filter id="rough-sugar-tomato" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="419" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-sugar-tomato)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <ellipse cx="200" cy="206" rx="84" ry="26" fill="#F2B49A" opacity=".55"/>
+    <g fill="#E8553E" stroke="#C43D2A" stroke-width="2.5">
+      <path d="M132 186 q-10 -24 14 -28 q24 -4 26 16 q2 18 -14 22 q-22 4 -26 -10 z"/>
+      <path d="M206 174 q-4 -22 18 -24 q22 0 22 18 q0 18 -16 20 q-20 0 -24 -14 z"/>
+      <path d="M150 210 q-6 -20 14 -22 q20 -2 22 14 q0 16 -14 18 q-18 2 -22 -10 z"/>
+      <path d="M226 204 q-2 -18 16 -20 q18 -2 20 14 q0 16 -14 18 q-18 2 -22 -12 z"/>
+    </g>
+    <g fill="#FFB3A0" opacity=".8">
+      <path d="M136 168 q8 -6 16 -4" fill="none" stroke="#FFB3A0" stroke-width="4" stroke-linecap="round"/>
+      <path d="M212 160 q8 -4 14 -2" fill="none" stroke="#FFB3A0" stroke-width="4" stroke-linecap="round"/>
+      <path d="M156 196 q8 -4 14 -2" fill="none" stroke="#FFB3A0" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g fill="#FFFDF8" opacity=".95">
+      <circle cx="150" cy="180" r="2.5"/><circle cx="170" cy="174" r="2"/><circle cx="220" cy="170" r="2.5"/>
+      <circle cx="236" cy="180" r="2"/><circle cx="180" cy="206" r="2.5"/><circle cx="250" cy="200" r="2"/>
+      <circle cx="160" cy="196" r="2"/><circle cx="232" cy="192" r="2"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "cold-kelp",
+    name: "凉拌海带丝",
+    servings: "1-2 人份",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["下饭", "配菜"],
+    main: "海带",
+    ingredients: [
+      { name: "即食海带丝", amount: "1 袋" },
+      { name: "大蒜", amount: "3 瓣" }
+    ],
+    seasoning: ["生抽", "醋", "糖", "香油"],
+    steps: [
+      "即食海带丝冲一下，沥干。",
+      "蒜末加生抽、醋、糖、香油调成汁。",
+      "淋在海带丝上拌匀。"
+    ],
+    pitfall: "用即食海带丝，不用焯水。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="凉拌海带丝手绘插画">
+  <defs>
+    <filter id="rough-kelp" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="421" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-kelp)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g fill="none" stroke="#2F5A3A" stroke-width="7" stroke-linecap="round">
+      <path d="M124 190 q26 -12 54 -6"/><path d="M148 174 q28 -6 56 6"/><path d="M204 170 q26 4 44 14"/>
+      <path d="M160 200 q28 8 56 0"/><path d="M228 200 q22 4 40 -4"/><path d="M134 208 q26 8 52 2"/>
+      <path d="M188 216 q22 -4 44 2"/><path d="M250 186 q16 -6 32 0"/><path d="M172 184 q22 -6 44 0"/>
+    </g>
+    <g fill="none" stroke="#4E8A5E" stroke-width="3.5" stroke-linecap="round">
+      <path d="M124 190 q26 -12 54 -6"/><path d="M148 174 q28 -6 56 6"/><path d="M204 170 q26 4 44 14"/>
+      <path d="M160 200 q28 8 56 0"/><path d="M228 200 q22 4 40 -4"/><path d="M134 208 q26 8 52 2"/>
+    </g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="158" cy="168" r="3.5"/><circle cx="232" cy="176" r="3.5"/><circle cx="196" cy="206" r="3"/>
+      <circle cx="268" cy="196" r="3"/><circle cx="140" cy="198" r="3"/>
+    </g>
+    <g fill="none" stroke="#C99C6A" stroke-width="2" opacity=".55">
+      <path d="M150 216 q22 6 46 2"/><path d="M214 214 q18 -2 34 -6"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "cold-tofu-skin",
+    name: "凉拌豆腐皮",
+    servings: "1-2 人份",
+    tool: "免开火",
+    time: 8,
+    active: 8,
+    scene: ["下饭", "带饭"],
+    main: "豆皮",
+    ingredients: [
+      { name: "豆腐皮", amount: "2 张" },
+      { name: "黄瓜", amount: "半根" },
+      { name: "大蒜", amount: "2 瓣" }
+    ],
+    seasoning: ["生抽", "醋", "香油", "盐"],
+    steps: [
+      "豆腐皮切细丝，黄瓜切丝。",
+      "蒜末加生抽、醋、香油、盐调成汁。",
+      "淋上拌匀。"
+    ],
+    pitfall: "豆皮切细点，更入味。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="凉拌豆腐皮手绘插画">
+  <defs>
+    <filter id="rough-tofu-skin" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="431" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-tofu-skin)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g fill="none" stroke="#E8C878" stroke-width="6" stroke-linecap="round">
+      <path d="M130 190 q26 -10 52 -6"/><path d="M152 176 q26 -8 54 4"/><path d="M204 172 q24 2 42 12"/>
+      <path d="M160 202 q26 6 54 0"/><path d="M226 200 q20 4 38 -4"/><path d="M136 208 q24 8 48 2"/>
+      <path d="M186 216 q20 -4 42 2"/><path d="M248 188 q16 -6 30 0"/>
+    </g>
+    <g fill="none" stroke="#C99C4A" stroke-width="2" stroke-linecap="round" opacity=".65">
+      <path d="M134 188 q24 -8 48 -6"/><path d="M206 170 q22 2 38 12"/><path d="M162 200 q24 6 48 0"/>
+    </g>
+    <g fill="none" stroke="#5E9A3F" stroke-width="5" stroke-linecap="round">
+      <path d="M142 184 q20 -6 40 0"/><path d="M216 190 q18 6 36 2"/><path d="M176 194 q18 4 36 0"/><path d="M236 208 q16 -4 30 -2"/>
+    </g>
+    <g fill="none" stroke="#7DB352" stroke-width="2.5" stroke-linecap="round">
+      <path d="M142 184 q20 -6 40 0"/><path d="M216 190 q18 6 36 2"/>
+    </g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="176" cy="170" r="3.5"/><circle cx="246" cy="180" r="3.5"/><circle cx="208" cy="206" r="3"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "cold-celtuce",
+    name: "凉拌莴笋丝",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 6,
+    active: 6,
+    scene: ["下饭", "配菜"],
+    main: "莴笋",
+    ingredients: [
+      { name: "莴笋", amount: "1 根" },
+      { name: "大蒜", amount: "2 瓣" }
+    ],
+    seasoning: ["盐", "醋", "香油"],
+    steps: [
+      "莴笋去皮切丝，加一点盐抓匀。",
+      "腌 2 分钟倒掉水。",
+      "加蒜末、醋、香油拌匀。"
+    ],
+    pitfall: "盐腌出水，口感更脆。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="凉拌莴笋丝手绘插画">
+  <defs>
+    <filter id="rough-celtuce" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="433" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-celtuce)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g fill="none" stroke="#9DB36A" stroke-width="6" stroke-linecap="round">
+      <path d="M128 188 q28 -10 56 -4"/><path d="M150 174 q28 -6 56 6"/><path d="M204 170 q26 2 44 12"/>
+      <path d="M160 200 q28 6 56 0"/><path d="M228 198 q20 4 38 -4"/><path d="M136 208 q26 8 52 2"/>
+      <path d="M186 216 q22 -4 44 2"/><path d="M250 186 q16 -6 30 0"/><path d="M172 184 q22 -6 44 0"/>
+    </g>
+    <g fill="none" stroke="#B8D68A" stroke-width="3.5" stroke-linecap="round">
+      <path d="M128 188 q28 -10 56 -4"/><path d="M204 170 q26 2 44 12"/><path d="M160 200 q28 6 56 0"/>
+      <path d="M136 208 q26 8 52 2"/><path d="M186 216 q22 -4 44 2"/>
+    </g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="158" cy="168" r="3.5"/><circle cx="234" cy="176" r="3.5"/><circle cx="196" cy="204" r="3"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "fruit-salad",
+    name: "水果沙拉",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["早餐", "夜宵"],
+    main: "苹果",
+    ingredients: [
+      { name: "苹果", amount: "1 个" },
+      { name: "香蕉", amount: "1 根" },
+      { name: "酸奶", amount: "1 杯" }
+    ],
+    seasoning: [],
+    steps: [
+      "苹果、香蕉切块。",
+      "倒酸奶拌匀。",
+      "装碗。"
+    ],
+    pitfall: "苹果切好马上拌，不然发黄。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="水果沙拉手绘插画">
+  <defs>
+    <filter id="rough-fruit-salad" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="439" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-fruit-salad)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M88 194 q4 76 112 76 q108 0 112 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M106 206 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="194" rx="112" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="192" rx="100" ry="28" fill="#FFFDF4" stroke="#E8DFC8" stroke-width="2.5"/>
+    <g fill="#F7E8B0" stroke="#D9C27A" stroke-width="2">
+      <circle cx="158" cy="186" r="14"/><circle cx="214" cy="180" r="14"/><circle cx="248" cy="198" r="13"/>
+    </g>
+    <g fill="#FFF3C4" opacity=".85"><circle cx="152" cy="180" r="4"/><circle cx="208" cy="174" r="4"/><circle cx="242" cy="192" r="3.5"/></g>
+    <g fill="#D9C27A"><circle cx="158" cy="186" r="2.5"/><circle cx="214" cy="180" r="2.5"/><circle cx="248" cy="198" r="2.5"/></g>
+    <g fill="#F2E0B0" stroke="#D9C27A" stroke-width="2">
+      <rect x="176" y="196" width="20" height="16" rx="4" transform="rotate(-10 186 204)"/>
+      <rect x="224" y="170" width="18" height="14" rx="4" transform="rotate(12 233 177)"/>
+    </g>
+    <g fill="#E8A8A0" stroke="#C97A72" stroke-width="2">
+      <rect x="136" y="198" width="18" height="14" rx="4" transform="rotate(8 145 205)"/>
+      <rect x="192" y="206" width="16" height="12" rx="4" transform="rotate(-6 200 212)"/>
+    </g>
+    <g fill="#8FBF5F"><circle cx="206" cy="170" r="2.5"/><circle cx="168" cy="200" r="2.5"/></g>
+  </g>
+</svg>`
+  },
+  {
+    id: "tuna-sandwich",
+    name: "金枪鱼三明治",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["早餐", "带饭"],
+    main: "吐司",
+    ingredients: [
+      { name: "吐司", amount: "2 片" },
+      { name: "金枪鱼罐头", amount: "1 个" },
+      { name: "洋葱", amount: "四分之一个" },
+      { name: "生菜", amount: "2 片" }
+    ],
+    seasoning: ["沙拉酱", "黑胡椒", "盐"],
+    steps: [
+      "金枪鱼沥干，加洋葱碎、沙拉酱、黑胡椒拌匀。",
+      "吐司铺生菜，抹上金枪鱼。",
+      "盖上另一片，对角切开。"
+    ],
+    pitfall: "金枪鱼沥干，不然面包湿。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="金枪鱼三明治手绘插画">
+  <defs>
+    <filter id="rough-tuna-sandwich" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="443" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-tuna-sandwich)">
+    <ellipse cx="200" cy="238" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="212" rx="136" ry="44" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M122 196 q-10 -16 4 -24 q12 -8 22 4 q8 16 -4 28 q-12 16 -22 8 q-8 -6 0 -16 z" fill="#7DB352" stroke="#4F7E2F" stroke-width="2.5"/>
+    <rect x="132" y="168" width="140" height="34" rx="10" fill="#F2DCA8" stroke="#B57A3C" stroke-width="5"/>
+    <g fill="#E3C688">
+      <circle cx="158" cy="184" r="3"/><circle cx="196" cy="178" r="3"/><circle cx="232" cy="188" r="3"/><circle cx="252" cy="180" r="3"/>
+    </g>
+    <path d="M124 156 q76 -12 152 0 q6 6 -2 12 q-74 12 -150 2 q-6 -8 0 -14 z" fill="#E8C0A0" stroke="#C99C7A" stroke-width="2.5"/>
+    <g fill="#F7D8C0"><circle cx="150" cy="160" r="3"/><circle cx="180" cy="164" r="3"/><circle cx="212" cy="160" r="3"/><circle cx="244" cy="162" r="3"/></g>
+    <g fill="#8FBF5F"><circle cx="166" cy="160" r="2.5"/><circle cx="198" cy="162" r="2.5"/><circle cx="228" cy="160" r="2.5"/></g>
+    <rect x="132" y="130" width="140" height="34" rx="10" fill="#F2DCA8" stroke="#B57A3C" stroke-width="5"/>
+    <g fill="#E3C688">
+      <circle cx="162" cy="146" r="3"/><circle cx="204" cy="152" r="3"/><circle cx="242" cy="144" r="3"/>
+    </g>
+    <path d="M148 130 q26 -8 52 -2" fill="none" stroke="#F7E8C4" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "avocado-toast",
+    name: "牛油果吐司",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["早餐"],
+    main: "牛油果",
+    ingredients: [
+      { name: "吐司", amount: "1 片" },
+      { name: "牛油果", amount: "半个" }
+    ],
+    seasoning: ["盐", "黑胡椒", "柠檬汁"],
+    steps: [
+      "牛油果去核，用叉子压成泥。",
+      "加盐、黑胡椒、几滴柠檬汁拌匀。",
+      "抹在吐司上。"
+    ],
+    pitfall: "柠檬汁防氧化，不黑。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="牛油果吐司手绘插画">
+  <defs>
+    <filter id="rough-avocado-toast" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="449" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-avocado-toast)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="204" rx="132" ry="52" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <g transform="rotate(-4 200 190)">
+      <rect x="130" y="116" width="140" height="128" rx="12" fill="#F2DCA8" stroke="#B57A3C" stroke-width="5"/>
+      <g fill="#E3C688">
+        <circle cx="156" cy="140" r="3"/><circle cx="200" cy="136" r="3"/><circle cx="244" cy="144" r="3"/>
+        <circle cx="172" cy="220" r="3"/><circle cx="228" cy="216" r="3"/>
+      </g>
+      <path d="M148 176 q10 -26 44 -30 q40 -4 54 20 q12 26 -14 40 q-36 18 -66 2 q-18 -12 -18 -32 z" fill="#8FB86A" stroke="#5E8A3E" stroke-width="3"/>
+      <path d="M162 172 q14 -16 40 -16" fill="none" stroke="#C0DC9A" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <g fill="#4A3A2A">
+        <circle cx="180" cy="176" r="2.2"/><circle cx="204" cy="170" r="2.2"/><circle cx="224" cy="184" r="2.2"/>
+        <circle cx="196" cy="192" r="2"/><circle cx="162" cy="188" r="2"/>
+      </g>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "pb-banana-toast",
+    name: "花生酱香蕉吐司",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 3,
+    active: 3,
+    scene: ["早餐", "夜宵"],
+    main: "吐司",
+    ingredients: [
+      { name: "吐司", amount: "1 片" },
+      { name: "花生酱", amount: "2 勺" },
+      { name: "香蕉", amount: "半根" }
+    ],
+    seasoning: [],
+    steps: [
+      "吐司抹一层花生酱。",
+      "香蕉切片，铺上去。"
+    ],
+    pitfall: "花生酱薄薄一层，不然腻。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="花生酱香蕉吐司手绘插画">
+  <defs>
+    <filter id="rough-pb-banana-toast" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="457" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-pb-banana-toast)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="204" rx="132" ry="52" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <g transform="rotate(-4 200 190)">
+      <rect x="130" y="116" width="140" height="128" rx="12" fill="#F2DCA8" stroke="#B57A3C" stroke-width="5"/>
+      <g fill="#E3C688">
+        <circle cx="156" cy="140" r="3"/><circle cx="200" cy="136" r="3"/><circle cx="244" cy="144" r="3"/>
+      </g>
+      <path d="M142 150 q60 -12 116 0 q10 30 0 62 q-56 12 -116 0 q-10 -32 0 -62 z" fill="#C98A5A" stroke="#9E5F42" stroke-width="3"/>
+      <path d="M152 164 q52 -8 96 0" fill="none" stroke="#E8B49A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <g fill="#F7E8B0" stroke="#D9C27A" stroke-width="2.5">
+        <circle cx="166" cy="176" r="15"/><circle cx="204" cy="170" r="15"/><circle cx="242" cy="178" r="14"/><circle cx="184" cy="200" r="14"/>
+      </g>
+      <g fill="#FFF3C4" opacity=".85"><circle cx="160" cy="170" r="4"/><circle cx="198" cy="164" r="4"/><circle cx="178" cy="194" r="3.5"/></g>
+      <g fill="#D9C27A"><circle cx="166" cy="176" r="2.5"/><circle cx="204" cy="170" r="2.5"/><circle cx="242" cy="178" r="2.5"/><circle cx="184" cy="200" r="2.5"/></g>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "overnight-oats",
+    name: "隔夜燕麦",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["早餐"],
+    main: "燕麦",
+    ingredients: [
+      { name: "燕麦片", amount: "40 克" },
+      { name: "牛奶", amount: "200 毫升" },
+      { name: "香蕉", amount: "半根" },
+      { name: "蓝莓", amount: "几颗，可省" }
+    ],
+    seasoning: [],
+    steps: [
+      "燕麦片加牛奶，放冰箱冷藏一夜。",
+      "早上取出，铺上香蕉片和蓝莓。"
+    ],
+    pitfall: "牛奶没过燕麦，不然会干。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="隔夜燕麦手绘插画">
+  <defs>
+    <filter id="rough-overnight-oats" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="461" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-overnight-oats)">
+    <ellipse cx="200" cy="248" rx="88" ry="13" fill="#E3D9C4"/>
+    <path d="M118 150 q0 96 82 96 q82 0 82 -96 z" fill="#F7F0E0" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M132 168 q10 40 40 62" fill="none" stroke="#FFFDF4" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+    <ellipse cx="200" cy="150" rx="82" ry="24" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="150" rx="72" ry="19" fill="#F7F2E4" stroke="#E0D4B8" stroke-width="2"/>
+    <g fill="none" stroke="#E0D0A8" stroke-width="2.5" stroke-linecap="round">
+      <path d="M150 148 q8 -4 14 0"/><path d="M178 156 q8 4 14 0"/><path d="M210 148 q8 -4 14 0"/>
+      <path d="M236 154 q8 4 14 0"/><path d="M196 142 q8 -4 14 0"/>
+    </g>
+    <g fill="#F7E8B0" stroke="#D9C27A" stroke-width="2">
+      <circle cx="164" cy="142" r="11"/><circle cx="220" cy="140" r="11"/><circle cx="250" cy="148" r="10"/>
+    </g>
+    <g fill="#FFF3C4" opacity=".85"><circle cx="159" cy="137" r="3"/><circle cx="215" cy="135" r="3"/><circle cx="245" cy="143" r="3"/></g>
+    <g fill="#6B6FA8" stroke="#4A4E82" stroke-width="2">
+      <circle cx="188" cy="148" r="6"/><circle cx="238" cy="158" r="6"/><circle cx="204" cy="156" r="5"/>
+    </g>
+    <g fill="#A9ADDA" opacity=".8"><circle cx="186" cy="146" r="1.5"/><circle cx="236" cy="156" r="1.5"/></g>
+  </g>
+</svg>`
+  },
+  {
+    id: "lettuce-salad",
+    name: "生菜沙拉",
+    servings: "1 人份",
+    tool: "免开火",
+    time: 5,
+    active: 5,
+    scene: ["下饭", "配菜"],
+    main: "生菜",
+    ingredients: [
+      { name: "生菜", amount: "1 颗" },
+      { name: "黄瓜", amount: "半根" },
+      { name: "圣女果", amount: "几颗" }
+    ],
+    seasoning: ["沙拉酱"],
+    steps: [
+      "生菜撕片，黄瓜切片，圣女果对半切。",
+      "放大碗，淋沙拉酱拌匀。"
+    ],
+    pitfall: "吃之前再淋酱，不然出水。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="生菜沙拉手绘插画">
+  <defs>
+    <filter id="rough-lettuce-salad" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="463" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-lettuce-salad)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M80 190 q4 82 120 82 q116 0 120 -82 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M100 204 q10 30 40 44" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="190" rx="120" ry="38" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <g fill="#7DB352" stroke="#4F7E2F" stroke-width="2.5">
+      <path d="M118 188 q4 -34 40 -36 q34 -2 34 28 q0 26 -32 28 q-38 2 -42 -20 z"/>
+      <path d="M196 178 q0 -28 36 -28 q34 0 32 26 q0 24 -30 26 q-36 2 -38 -24 z"/>
+      <path d="M160 212 q-2 -24 30 -24 q30 0 28 22 q0 22 -26 22 q-30 0 -32 -20 z"/>
+      <path d="M246 208 q0 -22 26 -22 q26 0 26 20 q0 20 -24 22 q-28 0 -28 -20 z"/>
+    </g>
+    <g fill="none" stroke="#4F7E2F" stroke-width="2" opacity=".6">
+      <path d="M132 172 q22 -12 46 -8"/><path d="M210 166 q18 -10 38 -6"/><path d="M174 204 q18 -10 36 -8"/>
+    </g>
+    <g fill="#DCEBC0" stroke="#4E8A3E" stroke-width="2">
+      <ellipse cx="150" cy="198" rx="12" ry="8" transform="rotate(-16 150 198)"/>
+      <ellipse cx="230" cy="196" rx="12" ry="8" transform="rotate(12 230 196)"/>
+      <ellipse cx="196" cy="216" rx="11" ry="7" transform="rotate(-6 196 216)"/>
+    </g>
+    <g fill="#E8553E" stroke="#C43D2A" stroke-width="2">
+      <circle cx="182" cy="184" r="9"/><circle cx="264" cy="186" r="8"/><circle cx="214" cy="202" r="8"/>
+    </g>
+    <g fill="#FFB3A0" opacity=".85"><circle cx="179" cy="181" r="2.5"/><circle cx="261" cy="183" r="2.5"/></g>
+  </g>
+</svg>`
   }
 ];
