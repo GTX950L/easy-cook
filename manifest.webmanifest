@@ -1,0 +1,11 @@
+{
+  "name": "一口锅 · 简单做饭",
+  "short_name": "一口锅",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#FAF6EE",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

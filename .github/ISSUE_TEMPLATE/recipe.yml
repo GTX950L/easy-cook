@@ -1,0 +1,42 @@
+name: 新菜谱
+description: 推荐一道符合门槛的菜
+title: "菜谱："
+labels: [recipe]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 菜名
+    validations:
+      required: true
+  - type: input
+    id: tool
+    attributes:
+      label: 厨具（只能一件）
+      placeholder: 电饭煲 / 炒锅 / 汤锅 / 平底锅 / 微波炉 / 空气炸锅 / 免开火
+    validations:
+      required: true
+  - type: textarea
+    id: ingredients
+    attributes:
+      label: 食材（≤6 种，盐油生抽糖醋料酒水不计）
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: 动手时间（分钟，≤20）
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 步骤（≤5 步）
+    validations:
+      required: true
+  - type: input
+    id: pitfall
+    attributes:
+      label: 易错点（一句话）
+    validations:
+      required: true

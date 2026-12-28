@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一口锅 · 简单做饭</title>
+<meta name="description" content="一件厨具、六样食材、二十分钟的家常菜。24 道手绘风极简菜谱，不用复杂厨具。">
+<meta name="theme-color" content="#FAF6EE">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="一口锅 · 简单做饭">
+<meta property="og:description" content="一件厨具、六样食材、二十分钟的家常菜。">
+<meta property="og:url" content="https://gtx950l.github.io/easy-cook/">
+<meta property="og:image" content="https://gtx950l.github.io/easy-cook/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="一口锅 · 简单做饭">
+<meta name="twitter:description" content="一件厨具、六样食材、二十分钟的家常菜。">
+<meta name="twitter:image" content="https://gtx950l.github.io/easy-cook/og.png">
 <style>
   :root{
     --paper:#FAF6EE;
@@ -15,7 +29,7 @@
     --tomato:#E8553E;
     --egg:#F5C542;
     --green:#6FA84B;
-    --hand:"Kaiti SC","STKaiti","KaiTi","楷体","Songti SC",serif;
+    --hand:"Kaiti SC","STKaiti","KaiTi","楷体","AR PL UKai CN","Noto Serif CJK SC","Songti SC",serif;
     --sans:"PingFang SC","Microsoft YaHei","Segoe UI",system-ui,sans-serif;
   }
   *{box-sizing:border-box}
@@ -99,10 +113,23 @@
 
   .filters{
     display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
+    flex-direction:column;
     gap:10px;
-    margin-bottom:34px;
+    margin-bottom:18px;
+  }
+  .filter-group{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+  }
+  .filter-label{
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:2px;
+    margin-right:2px;
+    white-space:nowrap;
   }
   .chip{
     padding:7px 18px;
@@ -122,12 +149,21 @@
     color:#FFFDF8;
   }
 
+  .count{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    margin:0 0 22px;
+    min-height:1.2em;
+  }
+
   .grid{
     display:grid;
     grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
     gap:24px;
   }
   .card{
+    position:relative;
     background:var(--card);
     border:1px solid var(--line-soft);
     border-radius:18px;
@@ -135,12 +171,31 @@
     cursor:pointer;
     box-shadow:0 4px 16px rgba(90,76,50,.07);
     transition:transform .2s, box-shadow .2s;
+    content-visibility:auto;
+    contain-intrinsic-size:auto 340px;
   }
   .card:hover{
     transform:translateY(-4px);
     box-shadow:0 10px 26px rgba(90,76,50,.13);
   }
   .card:focus-visible{outline:2px solid var(--tomato);outline-offset:3px}
+  .fav{
+    position:absolute;
+    top:10px;right:10px;
+    width:34px;height:34px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,253,248,.92);
+    color:#C4B89E;
+    font-size:17px;
+    line-height:1;
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(90,76,50,.15);
+    transition:color .15s, transform .15s;
+    z-index:1;
+  }
+  .fav:hover{transform:scale(1.1);color:var(--tomato)}
+  .fav.on{color:var(--tomato)}
   .art{display:block;line-height:0}
   .art svg{display:block;width:100%;height:auto}
   .body{padding:16px 18px 18px}
@@ -176,7 +231,6 @@
     font-size:15px;
   }
 
-  /* 详情弹层 */
   .modal{
     position:fixed;
     inset:0;
@@ -224,10 +278,22 @@
     letter-spacing:1px;
   }
   .detail-meta{
-    margin:0 0 22px;
+    margin:0 0 16px;
     color:var(--ink-soft);
     font-size:13.5px;
   }
+  .detail-actions{display:flex;gap:10px;margin:0 0 6px}
+  .act{
+    padding:7px 14px;
+    border:1.5px solid var(--line);
+    border-radius:999px;
+    background:var(--card);
+    color:var(--ink-soft);
+    font-size:13px;
+    font-family:var(--sans);
+    cursor:pointer;
+  }
+  .act:hover{border-color:var(--tomato);color:var(--tomato)}
   .detail-inner h4{
     margin:22px 0 10px;
     font-size:14px;
@@ -285,6 +351,17 @@
     .detail-inner{padding:18px 18px 0}
     .sheet{max-height:92vh}
   }
+
+  @media print{
+    body{background:#fff}
+    .controls,.filters,.count,.empty,.fav,.close,.detail-actions{display:none!important}
+    .grid{grid-template-columns:repeat(3,1fr);gap:12px}
+    .card{box-shadow:none;transform:none!important;break-inside:avoid;content-visibility:visible}
+    body.lock header, body.lock main{display:none}
+    body.lock .modal{position:static;inset:auto;display:block;background:none;padding:0}
+    body.lock .modal[hidden]{display:none}
+    body.lock .sheet{max-height:none;overflow:visible;box-shadow:none;border-radius:0;max-width:100%}
+  }
 </style>
 </head>
 <body>
@@ -296,17 +373,18 @@
 
 <main>
   <div class="controls">
-    <input id="search" type="search" placeholder="搜菜名或食材，比如 番茄、鸡蛋" autocomplete="off">
+    <input id="search" type="search" placeholder="搜食材，多个用空格隔开，如 鸡蛋 番茄" autocomplete="off">
     <button id="random" type="button">今天吃什么</button>
   </div>
 
   <div class="filters" id="filters"></div>
+  <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
-  <p class="empty" id="empty" hidden>没有匹配的菜，换个关键词试试。</p>
+  <p class="empty" id="empty" hidden>没有匹配的菜。少选一个条件，或换个食材试试。</p>
 </main>
 
 <div class="modal" id="modal" hidden>
-  <div class="sheet" role="dialog" aria-modal="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <button class="close" id="close" type="button" aria-label="关闭">×</button>
     <div id="modal-body"></div>
   </div>
@@ -315,40 +393,93 @@
 <script src="data/recipes.js"></script>
 <script>
 (function(){
-  var state = { q: "", tool: "全部" };
+  var state = { q: "", tool: "全部", scene: "全部", time: "全部", favOnly: false };
   var grid = document.getElementById("grid");
   var filtersEl = document.getElementById("filters");
   var emptyEl = document.getElementById("empty");
+  var countEl = document.getElementById("count");
   var modal = document.getElementById("modal");
   var modalBody = document.getElementById("modal-body");
   var searchEl = document.getElementById("search");
+  var randomBtn = document.getElementById("random");
+  var lastFocus = null;
+  var rolling = false;
 
-  var tools = ["全部"].concat(RECIPES.map(function(r){ return r.tool; }).filter(function(t, i, a){ return a.indexOf(t) === i; }));
+  var favs = loadFavs();
+
+  function loadFavs(){
+    try {
+      var raw = localStorage.getItem("easycook-favs");
+      var arr = raw ? JSON.parse(raw) : [];
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) { return new Set(); }
+  }
+  function saveFavs(){
+    try { localStorage.setItem("easycook-favs", JSON.stringify(Array.from(favs))); } catch (e) {}
+  }
+  function uniq(a){
+    return a.filter(function(x, i){ return a.indexOf(x) === i; });
+  }
+  function esc(s){
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  var TOOLS = uniq(RECIPES.map(function(r){ return r.tool; }));
+  var SCENES = uniq(RECIPES.reduce(function(acc, r){ return acc.concat(r.scene); }, []));
 
   function renderFilters(){
-    filtersEl.innerHTML = tools.map(function(t){
-      return '<button class="chip' + (t === state.tool ? ' active' : '') + '" type="button" data-tool="' + t + '">' + t + '</button>';
-    }).join("");
+    var html = "";
+    html += '<div class="filter-group"><span class="filter-label">厨具</span>';
+    html += '<button class="chip' + (state.tool === "全部" ? " active" : "") + '" type="button" data-tool="全部">全部</button>';
+    TOOLS.forEach(function(t){
+      html += '<button class="chip' + (state.tool === t ? " active" : "") + '" type="button" data-tool="' + t + '">' + t + '</button>';
+    });
+    html += '</div>';
+
+    html += '<div class="filter-group"><span class="filter-label">场景</span>';
+    html += '<button class="chip' + (state.scene === "全部" ? " active" : "") + '" type="button" data-scene="全部">全部</button>';
+    SCENES.forEach(function(s){
+      html += '<button class="chip' + (state.scene === s ? " active" : "") + '" type="button" data-scene="' + s + '">' + s + '</button>';
+    });
+    html += '</div>';
+
+    html += '<div class="filter-group"><span class="filter-label">时间</span>';
+    [["全部", "全部"], ["10", "10 分钟内"], ["20", "20 分钟内"]].forEach(function(t){
+      html += '<button class="chip' + (state.time === t[0] ? " active" : "") + '" type="button" data-time="' + t[0] + '">' + t[1] + '</button>';
+    });
+    html += '</div>';
+
+    html += '<div class="filter-group"><span class="filter-label">收藏</span>';
+    html += '<button class="chip' + (state.favOnly ? " active" : "") + '" type="button" data-fav="1">我的收藏 · ' + favs.size + '</button>';
+    html += '</div>';
+
+    filtersEl.innerHTML = html;
   }
 
   function getList(){
     var q = state.q.trim().toLowerCase();
+    var terms = q ? q.split(/[\s,，、]+/).filter(function(x){ return !!x; }) : [];
     return RECIPES.filter(function(r){
       if (state.tool !== "全部" && r.tool !== state.tool) return false;
-      if (!q) return true;
-      var hay = [r.name, r.main, r.tool]
+      if (state.scene !== "全部" && r.scene.indexOf(state.scene) === -1) return false;
+      if (state.time !== "全部" && r.time > Number(state.time)) return false;
+      if (state.favOnly && !favs.has(r.id)) return false;
+      if (!terms.length) return true;
+      var hay = [r.name, r.main, r.tool, r.scene.join(" ")]
         .concat(r.ingredients.map(function(i){ return i.name; }))
         .join(" ").toLowerCase();
-      return hay.indexOf(q) !== -1;
+      return terms.every(function(t){ return hay.indexOf(t) !== -1; });
     });
   }
 
   function cardHTML(r){
-    return '<article class="card" data-id="' + r.id + '" tabindex="0">' +
+    var on = favs.has(r.id);
+    return '<article class="card" data-id="' + r.id + '" tabindex="0" role="button" aria-label="' + esc(r.name) + '，' + r.time + ' 分钟，' + esc(r.tool) + '">' +
+      '<button class="fav' + (on ? " on" : "") + '" type="button" data-fav-id="' + r.id + '" aria-label="' + (on ? "取消收藏" : "收藏") + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "★" : "☆") + '</button>' +
       '<div class="art">' + r.svg + '</div>' +
       '<div class="body">' +
-        '<h3>' + r.name + '</h3>' +
-        '<div class="meta"><span>' + r.time + ' 分钟</span><span>' + r.tool + '</span><span>' + r.ingredients.length + ' 种食材</span></div>' +
+        '<h3>' + esc(r.name) + '</h3>' +
+        '<div class="meta"><span>' + r.time + ' 分钟</span><span>' + esc(r.tool) + '</span><span>' + r.ingredients.length + ' 种食材</span></div>' +
       '</div>' +
     '</article>';
   }
@@ -357,41 +488,78 @@
     var list = getList();
     grid.innerHTML = list.map(cardHTML).join("");
     emptyEl.hidden = list.length > 0;
+    countEl.textContent = list.length === RECIPES.length
+      ? "共 " + RECIPES.length + " 道"
+      : "筛出 " + list.length + " 道 / 共 " + RECIPES.length + " 道";
   }
 
-  function openDetail(id){
+  function openDetail(id, fromHistory){
     var r = RECIPES.filter(function(x){ return x.id === id; })[0];
     if (!r) return;
     var ing = r.ingredients.map(function(i){
-      return '<li><span>' + i.name + '</span><span>' + i.amount + '</span></li>';
+      return '<li><span>' + esc(i.name) + '</span><span>' + esc(i.amount) + '</span></li>';
     }).join("");
     if (r.seasoning.length) {
       ing += '<li class="season"><span>调味</span><span>' + r.seasoning.join(" / ") + '</span></li>';
     }
-    var steps = r.steps.map(function(s){ return '<li>' + s + '</li>'; }).join("");
+    var steps = r.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("");
     var modalSvg = r.svg.replace(/rough-/g, "rough-m-");
+    var meta = "动手 " + r.active + " 分钟 · 共 " + r.time + " 分钟";
+    if (r.servings) meta += " · " + r.servings;
+    meta += " · " + esc(r.tool) + " · " + r.ingredients.length + " 种食材";
     modalBody.innerHTML =
       '<div class="detail-art">' + modalSvg + '</div>' +
       '<div class="detail-inner">' +
-        '<h2>' + r.name + '</h2>' +
-        '<p class="detail-meta">动手 ' + r.active + ' 分钟 · 共 ' + r.time + ' 分钟 · ' + r.tool + ' · ' + r.ingredients.length + ' 种食材</p>' +
+        '<h2 id="detail-title">' + esc(r.name) + '</h2>' +
+        '<p class="detail-meta">' + meta + '</p>' +
+        '<div class="detail-actions">' +
+          '<button class="act" type="button" id="copy-link">复制链接</button>' +
+          '<button class="act" type="button" id="print-btn">打印这道菜</button>' +
+        '</div>' +
         '<h4>食材</h4><ul class="ing">' + ing + '</ul>' +
         '<h4>步骤</h4><ol class="steps">' + steps + '</ol>' +
-        '<div class="pitfall"><strong>易错点</strong><p>' + r.pitfall + '</p></div>' +
+        '<div class="pitfall"><strong>易错点</strong><p>' + esc(r.pitfall) + '</p></div>' +
       '</div>';
+    lastFocus = document.activeElement;
     modal.hidden = false;
     document.body.classList.add("lock");
+    if (!fromHistory) {
+      try { history.pushState({ id: id }, "", "#" + id); } catch (e) {}
+    }
+    var closeBtn = document.getElementById("close");
+    if (closeBtn) closeBtn.focus();
   }
 
-  function closeDetail(){
+  function closeDetail(fromHistory){
+    if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("lock");
+    if (!fromHistory) {
+      if (history.state && history.state.id) {
+        try { history.back(); } catch (e) {}
+      } else {
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      }
+    }
+    if (lastFocus && lastFocus.focus) {
+      try { lastFocus.focus(); } catch (e) {}
+    }
+  }
+
+  function toggleFav(id){
+    if (favs.has(id)) favs.delete(id); else favs.add(id);
+    saveFavs();
+    renderFilters();
+    renderGrid();
   }
 
   filtersEl.addEventListener("click", function(e){
     var btn = e.target.closest(".chip");
     if (!btn) return;
-    state.tool = btn.dataset.tool;
+    if (btn.dataset.tool) state.tool = btn.dataset.tool;
+    if (btn.dataset.scene) state.scene = btn.dataset.scene;
+    if (btn.dataset.time) state.time = btn.dataset.time;
+    if (btn.dataset.fav) state.favOnly = !state.favOnly;
     renderFilters();
     renderGrid();
   });
@@ -402,22 +570,32 @@
   });
 
   grid.addEventListener("click", function(e){
+    var fb = e.target.closest(".fav");
+    if (fb) {
+      e.stopPropagation();
+      toggleFav(fb.dataset.favId);
+      return;
+    }
     var card = e.target.closest(".card");
     if (card) openDetail(card.dataset.id);
   });
+
   grid.addEventListener("keydown", function(e){
     if (e.key === "Enter" || e.key === " ") {
+      if (e.target.closest(".fav")) return;
       var card = e.target.closest(".card");
       if (card) { e.preventDefault(); openDetail(card.dataset.id); }
     }
   });
 
-  var randomBtn = document.getElementById("random");
-  var rolling = false;
   randomBtn.addEventListener("click", function(){
     if (rolling) return;
     var list = getList();
-    if (!list.length) return;
+    if (!list.length) {
+      randomBtn.textContent = "没菜可选";
+      setTimeout(function(){ randomBtn.textContent = "今天吃什么"; }, 1200);
+      return;
+    }
     rolling = true;
     randomBtn.disabled = true;
     randomBtn.classList.add("rolling");
@@ -441,19 +619,50 @@
     }, 70);
   });
 
-  document.getElementById("close").addEventListener("click", closeDetail);
+  modalBody.addEventListener("click", function(e){
+    if (e.target.id === "copy-link") {
+      var btn = e.target;
+      var url = location.href;
+      function done(ok){
+        btn.textContent = ok ? "已复制" : "复制失败";
+        setTimeout(function(){ btn.textContent = "复制链接"; }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ done(false); });
+      } else {
+        done(false);
+      }
+    }
+    if (e.target.id === "print-btn") window.print();
+  });
+
+  document.getElementById("close").addEventListener("click", function(){ closeDetail(false); });
   modal.addEventListener("click", function(e){
-    if (e.target === modal) closeDetail();
+    if (e.target === modal) closeDetail(false);
   });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !modal.hidden) closeDetail();
+    if (e.key === "Escape" && !modal.hidden) closeDetail(false);
+  });
+  modal.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    var f = modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  window.addEventListener("popstate", function(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id) openDetail(id, true);
+    else closeDetail(true);
   });
 
   renderFilters();
   renderGrid();
 
   if (location.hash.length > 1) {
-    openDetail(decodeURIComponent(location.hash.slice(1)));
+    openDetail(decodeURIComponent(location.hash.slice(1)), true);
   }
 })();
 </script>

@@ -8,6 +8,7 @@ window.RECIPES = [
   {
     id: "tomato-egg",
     name: "番茄炒蛋",
+    servings: "1-2 人份",
     tool: "炒锅",
     time: 10,
     active: 10,
@@ -77,6 +78,7 @@ window.RECIPES = [
   {
     id: "tomato-rice",
     name: "番茄焖饭",
+    servings: "1 人份",
     tool: "电饭煲",
     time: 40,
     active: 5,
@@ -151,6 +153,7 @@ window.RECIPES = [
   {
     id: "steamed-egg",
     name: "蒸蛋羹",
+    servings: "1 人份",
     tool: "电饭煲",
     time: 25,
     active: 5,
@@ -216,6 +219,7 @@ window.RECIPES = [
   {
     id: "garlic-greens",
     name: "蒜蓉青菜",
+    servings: "1-2 人份",
     tool: "炒锅",
     time: 8,
     active: 8,
@@ -287,6 +291,7 @@ window.RECIPES = [
   {
     id: "egg-fried-rice",
     name: "蛋炒饭",
+    servings: "1 人份",
     tool: "炒锅",
     time: 12,
     active: 12,
@@ -365,6 +370,7 @@ window.RECIPES = [
   {
     id: "microwave-egg",
     name: "微波蒸蛋",
+    servings: "1 人份",
     tool: "微波炉",
     time: 5,
     active: 5,
@@ -428,6 +434,7 @@ window.RECIPES = [
   {
     id: "microwave-mash",
     name: "微波土豆泥",
+    servings: "1 人份",
     tool: "微波炉",
     time: 12,
     active: 8,
@@ -491,6 +498,7 @@ window.RECIPES = [
   {
     id: "microwave-oatmeal",
     name: "微波燕麦粥",
+    servings: "1 人份",
     tool: "微波炉",
     time: 4,
     active: 4,
@@ -568,6 +576,7 @@ window.RECIPES = [
   {
     id: "garlic-wings",
     name: "蒜香鸡翅",
+    servings: "1-2 人份",
     tool: "空气炸锅",
     time: 30,
     active: 8,
@@ -648,6 +657,7 @@ window.RECIPES = [
   {
     id: "baked-sweet-potato",
     name: "烤红薯",
+    servings: "1 人份",
     tool: "空气炸锅",
     time: 45,
     active: 3,
@@ -710,6 +720,7 @@ window.RECIPES = [
   {
     id: "baked-toast",
     name: "烤吐司",
+    servings: "1 人份",
     tool: "空气炸锅",
     time: 6,
     active: 3,
@@ -772,6 +783,7 @@ window.RECIPES = [
   {
     id: "mushroom-chicken-rice",
     name: "香菇鸡腿焖饭",
+    servings: "1 人份",
     tool: "电饭煲",
     time: 40,
     active: 8,
@@ -841,6 +853,7 @@ window.RECIPES = [
   {
     id: "tomato-tofu-soup",
     name: "番茄豆腐汤",
+    servings: "1-2 人份",
     tool: "汤锅",
     time: 10,
     active: 10,
@@ -902,6 +915,7 @@ window.RECIPES = [
   {
     id: "seaweed-egg-soup",
     name: "紫菜蛋花汤",
+    servings: "1-2 人份",
     tool: "汤锅",
     time: 8,
     active: 8,
@@ -958,6 +972,7 @@ window.RECIPES = [
   {
     id: "tomato-beef-pot",
     name: "番茄肥牛锅",
+    servings: "1-2 人份",
     tool: "汤锅",
     time: 15,
     active: 10,
@@ -1025,6 +1040,7 @@ window.RECIPES = [
   {
     id: "pan-fried-dumplings",
     name: "煎饺",
+    servings: "1 人份",
     tool: "平底锅",
     time: 10,
     active: 6,
@@ -1085,6 +1101,7 @@ window.RECIPES = [
   {
     id: "scallion-egg-pancake",
     name: "葱香蛋饼",
+    servings: "1 人份",
     tool: "平底锅",
     time: 10,
     active: 10,
@@ -1148,6 +1165,7 @@ window.RECIPES = [
   {
     id: "pan-seared-chicken",
     name: "香煎鸡胸",
+    servings: "1 人份",
     tool: "平底锅",
     time: 12,
     active: 12,
@@ -1213,6 +1231,7 @@ window.RECIPES = [
   {
     id: "smashed-cucumber",
     name: "凉拌黄瓜",
+    servings: "1-2 人份",
     tool: "免开火",
     time: 5,
     active: 5,
@@ -1272,6 +1291,7 @@ window.RECIPES = [
   {
     id: "ham-cheese-sandwich",
     name: "火腿芝士三明治",
+    servings: "1 人份",
     tool: "免开火",
     time: 5,
     active: 5,
@@ -1334,6 +1354,7 @@ window.RECIPES = [
   {
     id: "yogurt-bowl",
     name: "酸奶水果碗",
+    servings: "1 人份",
     tool: "免开火",
     time: 3,
     active: 3,
@@ -1401,6 +1422,7 @@ window.RECIPES = [
   {
     id: "microwave-enoki",
     name: "微波金针菇",
+    servings: "1 人份",
     tool: "微波炉",
     time: 6,
     active: 4,
@@ -1471,6 +1493,7 @@ window.RECIPES = [
   {
     id: "baked-potato-wedges",
     name: "烤薯角",
+    servings: "1-2 人份",
     tool: "空气炸锅",
     time: 20,
     active: 5,
@@ -1536,6 +1559,7 @@ window.RECIPES = [
   {
     id: "tomato-egg-noodles",
     name: "西红柿鸡蛋面",
+    servings: "1 人份",
     tool: "炒锅",
     time: 10,
     active: 10,

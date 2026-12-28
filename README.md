@@ -2,7 +2,9 @@
 
 一件厨具、六样食材、动手二十分钟的家常菜。
 
-市面菜谱默认你有全套厨具和十几种调料。这个项目反过来，先立门槛，再收菜谱。
+[在线打开](https://gtx950l.github.io/easy-cook/) · [English](#english)
+
+![首页截图](screenshot.png)
 
 ## 准入门槛
 
@@ -10,7 +12,7 @@
 
 | 维度 | 硬门槛 |
 |---|---|
-| 主厨具 | ≤ 1 件：电饭煲 / 炒锅 / 汤锅 / 平底锅 / 微波炉 / 空气炸锅 |
+| 主厨具 | ≤ 1 件：电饭煲 / 炒锅 / 汤锅 / 平底锅 / 微波炉 / 空气炸锅 / 免开火 |
 | 食材 | ≤ 6 种（盐、油、生抽、糖、醋、料酒、水不计） |
 | 动手时间 | ≤ 20 分钟（机器等待不计） |
 | 步骤 | ≤ 5 步 |
@@ -26,9 +28,15 @@
 
 ```
 easy-cook/
-├── index.html          # 入口，CSS/JS 自包含
-├── data/recipes.js     # window.RECIPES = [...]，每道菜含内联 SVG 插画
-└── README.md
+├── index.html              # 入口，CSS/JS 自包含
+├── data/recipes.js         # window.RECIPES = [...]，每道菜含内联 SVG 插画
+├── scripts/check-recipes.js # 门槛校验脚本
+├── favicon.svg
+├── manifest.webmanifest
+├── og.png / screenshot.png
+├── 404.html
+├── README.md / CONTRIBUTING.md / CHANGELOG.md
+└── LICENSE
 ```
 
 - 插画是**内联 SVG 字符串**，页面渲染时直接注入 DOM，零外部图片请求，网络受限也能显示。
@@ -40,6 +48,7 @@ easy-cook/
 {
   id: "tomato-egg",              // 唯一 id，支持 index.html#tomato-egg 直达
   name: "番茄炒蛋",
+  servings: "1-2 人份",
   tool: "炒锅",                   // 厨具，决定筛选分组
   time: 10,                      // 总耗时（分钟）
   active: 10,                    // 动手时间（分钟）
@@ -65,9 +74,38 @@ easy-cook/
 | 空气炸锅 | 蒜香鸡翅、烤红薯、烤吐司、烤薯角 |
 | 免开火 | 凉拌黄瓜、火腿芝士三明治、酸奶水果碗 |
 
+## 校验
+
+改完 `data/recipes.js` 跑一遍：
+
+```bash
+node scripts/check-recipes.js
+```
+
+检查字段齐全、id 唯一、食材 ≤6、步骤 ≤5、动手 ≤20、调味未混入食材、svg 完整、filter id 唯一。CI 在每次 push / PR 自动跑同一脚本。
+
 ## 路线
 
 - Phase 1 骨架 + 手绘插画样张（已完成）
 - Phase 2 首批 12 道 + 上线 GitHub Pages（已完成）
-- Phase 3 扩到 24 道（已完成）；场景专题 + 收藏 + 剩菜反查（待做）
-- Phase 4 双语 README、贡献指南、打印友好版（贴冰箱）
+- Phase 3 扩到 24 道（已完成）
+- Phase 4 打印版（已完成）、双语 README（已完成）
+- 待做：场景专题页、多选的「冰箱剩菜」点选反查
+
+## 参与
+
+见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## License
+
+[MIT](LICENSE)
+
+## English
+
+A minimal recipe collection: one tool, at most 6 ingredients, 20 minutes hands-on, at most 5 steps — with hand-drawn inline SVG illustrations.
+
+- Live: https://gtx950l.github.io/easy-cook/
+- 24 recipes across 7 tools (rice cooker, wok, soup pot, frying pan, microwave, air fryer, no-cook)
+- Every recipe has a one-line pitfall note
+- Validate data: `node scripts/check-recipes.js`
+- License: MIT
