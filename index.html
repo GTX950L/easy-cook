@@ -77,7 +77,8 @@
   #search::placeholder{color:#B3A88F}
   #search:focus{border-color:var(--tomato)}
   #random{
-    padding:13px 22px;
+    width:160px;
+    padding:13px 0;
     border:1.5px solid var(--ink);
     border-radius:999px;
     background:var(--ink);
@@ -86,10 +87,15 @@
     font-family:var(--sans);
     cursor:pointer;
     white-space:nowrap;
-    transition:transform .15s, opacity .2s;
+    text-align:center;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    transition:transform .15s, opacity .2s, background .2s, border-color .2s;
   }
   #random:hover{transform:translateY(-1px)}
   #random:active{transform:translateY(0)}
+  #random.rolling{background:var(--tomato);border-color:var(--tomato)}
+  #random:disabled{cursor:default;transform:none}
 
   .filters{
     display:flex;
@@ -291,7 +297,7 @@
 <main>
   <div class="controls">
     <input id="search" type="search" placeholder="搜菜名或食材，比如 番茄、鸡蛋" autocomplete="off">
-    <button id="random" type="button">随机一道</button>
+    <button id="random" type="button">今天吃什么</button>
   </div>
 
   <div class="filters" id="filters"></div>
@@ -406,10 +412,33 @@
     }
   });
 
-  document.getElementById("random").addEventListener("click", function(){
+  var randomBtn = document.getElementById("random");
+  var rolling = false;
+  randomBtn.addEventListener("click", function(){
+    if (rolling) return;
     var list = getList();
     if (!list.length) return;
-    openDetail(list[Math.floor(Math.random() * list.length)].id);
+    rolling = true;
+    randomBtn.disabled = true;
+    randomBtn.classList.add("rolling");
+    var spins = 14 + Math.floor(Math.random() * 6);
+    var n = 0;
+    var pick = null;
+    var timer = setInterval(function(){
+      pick = list[Math.floor(Math.random() * list.length)];
+      randomBtn.textContent = pick.name;
+      n++;
+      if (n >= spins) {
+        clearInterval(timer);
+        setTimeout(function(){
+          openDetail(pick.id);
+          randomBtn.textContent = "今天吃什么";
+          randomBtn.disabled = false;
+          randomBtn.classList.remove("rolling");
+          rolling = false;
+        }, 420);
+      }
+    }, 70);
   });
 
   document.getElementById("close").addEventListener("click", closeDetail);

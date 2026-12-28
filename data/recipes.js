@@ -141,6 +141,11 @@ window.RECIPES = [
     <path d="M124 196 q-10 -10 -24 -4 q-10 6 -4 18 q8 10 24 4 q10 -6 4 -18 z" fill="#B5763F" stroke="#8E5A2C" stroke-width="2"/>
     <path d="M112 200 q8 -4 16 0" fill="none" stroke="#D9A06A" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
   </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M160 62 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 52 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M240 62 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
 </svg>`
   },
   {
@@ -200,6 +205,11 @@ window.RECIPES = [
   <g filter="url(#rough-egg)">
     <path d="M262 196 q30 -34 62 -58" fill="none" stroke="#C4B89E" stroke-width="7" stroke-linecap="round"/>
     <ellipse cx="252" cy="204" rx="16" ry="11" transform="rotate(-40 252 204)" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
   </g>
 </svg>`
   },
@@ -409,6 +419,10 @@ window.RECIPES = [
     <g fill="#6FA84B"><circle cx="270" cy="176" r="3"/><circle cx="288" cy="180" r="3"/><circle cx="280" cy="172" r="2.5"/></g>
     <g fill="#FFF6DC" opacity=".9"><circle cx="262" cy="182" r="1.8"/><circle cx="294" cy="172" r="1.8"/></g>
   </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M256 122 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M292 112 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
 </svg>`
   },
   {
@@ -543,6 +557,11 @@ window.RECIPES = [
   <g filter="url(#rough-oat)">
     <path d="M286 208 q26 -24 54 -42" fill="none" stroke="#C4B89E" stroke-width="7" stroke-linecap="round"/>
     <ellipse cx="278" cy="214" rx="15" ry="10" transform="rotate(-42 278 214)" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
   </g>
 </svg>`
   },
@@ -682,6 +701,10 @@ window.RECIPES = [
       <path d="M300 206 q2 8 6 8 q4 0 4 -8 z" fill="#E8A23C"/>
     </g>
   </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M270 118 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M310 108 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
 </svg>`
   },
   {
@@ -807,6 +830,11 @@ window.RECIPES = [
     <path d="M120 200 q0 -22 26 -22 q26 0 26 22 q-12 8 -26 8 q-14 0 -26 -8 z" fill="#7A5230" stroke="#5A3A1E" stroke-width="2.5"/>
     <rect x="140" y="200" width="14" height="14" rx="4" fill="#E8D5B0" stroke="#5A3A1E" stroke-width="2"/>
     <g fill="#6FA84B"><circle cx="190" cy="182" r="4"/><circle cx="240" cy="198" r="4"/><circle cx="164" cy="198" r="4"/><circle cx="278" cy="198" r="4"/><circle cx="210" cy="204" r="3.5"/><circle cx="252" cy="184" r="3.5"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M160 62 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 52 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M240 62 q-8 -12 0 -22 q8 -10 0 -20"/>
   </g>
 </svg>`
   }
