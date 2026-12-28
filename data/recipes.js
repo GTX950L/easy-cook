@@ -4517,5 +4517,460 @@ window.RECIPES = [
     </g>
   </g>
 </svg>`
+  },
+  {
+    id: "microwave-egg-drop-soup",
+    name: "微波蛋花汤",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 5,
+    active: 5,
+    scene: ["一人食", "夜宵"],
+    main: "鸡蛋",
+    ingredients: [
+      { name: "鸡蛋", amount: "1 个" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["盐", "香油"],
+    steps: [
+      "鸡蛋打散；碗里放一碗半水。",
+      "微波炉高火 2 分钟，把水烧开。",
+      "淋入蛋液，轻搅一下，再高火 30 秒。",
+      "加盐、几滴香油，撒葱花。"
+    ],
+    pitfall: "水先烧开再淋蛋液，蛋花才散。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波蛋花汤手绘插画">
+  <defs>
+    <filter id="rough-mw-egg-drop" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="313" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-egg-drop)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M88 192 q4 76 112 76 q108 0 112 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M106 204 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="192" rx="112" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="190" rx="100" ry="28" fill="#F7F0DC" stroke="#E0D4AC" stroke-width="2.5"/>
+    <path d="M132 186 q22 -14 50 -14" fill="none" stroke="#FFF8E8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M150 176 q12 -10 26 -2 q10 6 4 14 q-12 6 -24 0 q-8 -6 -6 -12 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <path d="M210 186 q10 -8 22 -2 q8 4 2 12 q-10 6 -20 0 q-6 -4 -4 -10 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <path d="M180 200 q10 -8 20 -2 q6 4 2 10 q-10 6 -18 0 q-6 -4 -4 -8 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <g fill="#6FA84B"><circle cx="168" cy="192" r="3.5"/><circle cx="232" cy="196" r="3.5"/><circle cx="204" cy="184" r="3"/></g>
+    <g fill="none" stroke="#FFF8E4" stroke-width="2"><circle cx="148" cy="198" r="4"/><circle cx="262" cy="190" r="3.5"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 76 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-tomato-egg",
+    name: "微波番茄蒸蛋",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 5,
+    active: 5,
+    scene: ["早餐", "一人食"],
+    main: "鸡蛋",
+    ingredients: [
+      { name: "鸡蛋", amount: "2 个" },
+      { name: "番茄", amount: "半个" }
+    ],
+    seasoning: ["盐", "香油"],
+    steps: [
+      "番茄切小丁，铺在碗底。",
+      "鸡蛋加 1.5 倍温水打匀，倒在番茄上。",
+      "盖保鲜膜扎孔，中火 2 分钟。"
+    ],
+    pitfall: "番茄先铺底，蛋液才不沉。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波番茄蒸蛋手绘插画">
+  <defs>
+    <filter id="rough-mw-tomato-egg" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="317" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-tomato-egg)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M88 192 q4 76 112 76 q108 0 112 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M106 204 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="192" rx="112" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="190" rx="100" ry="28" fill="#F6E08C" stroke="#DCC062" stroke-width="2.5"/>
+    <path d="M136 182 q22 -14 52 -14" fill="none" stroke="#FFF6D0" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    <g fill="#E8553E" stroke="#C43D2A" stroke-width="2">
+      <rect x="150" y="194" width="13" height="13" rx="3" transform="rotate(-8 156 200)"/>
+      <rect x="182" y="188" width="12" height="12" rx="3" transform="rotate(10 188 194)"/>
+      <rect x="212" y="199" width="13" height="13" rx="3" transform="rotate(4 218 205)"/>
+      <rect x="244" y="190" width="11" height="11" rx="3" transform="rotate(-6 250 196)"/>
+      <rect x="168" y="208" width="12" height="12" rx="3" transform="rotate(14 174 214)"/>
+    </g>
+    <g fill="#FFF3C4"><circle cx="156" cy="200" r="2"/><circle cx="218" cy="205" r="2"/><circle cx="188" cy="194" r="2"/></g>
+    <g fill="#6FA84B"><circle cx="200" cy="186" r="3.5"/><circle cx="232" cy="182" r="3"/><circle cx="174" cy="190" r="3"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 76 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-cheese-potato",
+    name: "微波芝士土豆",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 10,
+    active: 6,
+    scene: ["一人食", "配菜"],
+    main: "土豆",
+    ingredients: [
+      { name: "土豆", amount: "2 个" },
+      { name: "芝士片", amount: "1 片" },
+      { name: "牛奶", amount: "3 勺" }
+    ],
+    seasoning: ["盐", "黑胡椒"],
+    steps: [
+      "土豆去皮切薄片，加少量水，盖膜高火 5 分钟。",
+      "压成泥，加牛奶、盐拌匀。",
+      "铺上芝士片，高火 1 分钟融化。"
+    ],
+    pitfall: "土豆切薄片，熟得更快。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波芝士土豆手绘插画">
+  <defs>
+    <filter id="rough-mw-cheese-potato" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="331" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-cheese-potato)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M88 192 q4 76 112 76 q108 0 112 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M106 204 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="192" rx="112" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M104 190 q0 -56 96 -56 q96 0 96 56 q-24 14 -96 14 q-72 0 -96 -14 z" fill="#F7F0D8" stroke="#E0D2A8" stroke-width="2.5"/>
+    <path d="M130 160 q22 -14 48 -12" fill="none" stroke="#D8C58C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M160 178 q26 -8 50 2" fill="none" stroke="#D8C58C" stroke-width="3" stroke-linecap="round"/>
+    <path d="M176 132 q26 -14 56 0 q10 12 2 26 q-24 12 -56 2 q-10 -14 -2 -28 z" fill="#F5C542" stroke="#D9A72E" stroke-width="2.5"/>
+    <path d="M182 158 q24 10 50 2 q8 -4 4 -10 q-20 6 -40 0 z" fill="#E8B93A" opacity=".8"/>
+    <path d="M186 150 q18 8 40 2" fill="none" stroke="#FFE89C" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+    <path d="M196 168 q2 8 8 10" fill="none" stroke="#E8B93A" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <g fill="#5A4A38">
+      <circle cx="150" cy="152" r="2.4"/><circle cx="166" cy="168" r="2.4"/><circle cx="238" cy="162" r="2.4"/>
+      <circle cx="252" cy="176" r="2.4"/><circle cx="204" cy="182" r="2.4"/><circle cx="134" cy="172" r="2.4"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 76 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-sausage",
+    name: "微波烤肠",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 3,
+    active: 3,
+    scene: ["夜宵", "早餐"],
+    main: "香肠",
+    ingredients: [
+      { name: "香肠", amount: "4 根" }
+    ],
+    seasoning: [],
+    steps: [
+      "香肠两面划斜刀。",
+      "放在盘子里，微波高火 1 分 30 秒。",
+      "翻面再加热 1 分钟。"
+    ],
+    pitfall: "划斜刀，不爆皮。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波烤肠手绘插画">
+  <defs>
+    <filter id="rough-mw-sausage" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="337" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-sausage)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g>
+      <rect x="112" y="172" width="126" height="26" rx="13" fill="#B5533C" stroke="#8E3F2A" stroke-width="2.5" transform="rotate(-8 175 185)"/>
+      <path d="M136 176 l8 12 M160 173 l8 12 M184 170 l8 12 M206 168 l8 12" stroke="#7E3320" stroke-width="2.5" stroke-linecap="round" transform="rotate(-8 175 185)"/>
+    </g>
+    <g>
+      <rect x="176" y="198" width="124" height="26" rx="13" fill="#B5533C" stroke="#8E3F2A" stroke-width="2.5" transform="rotate(6 238 211)"/>
+      <path d="M200 196 l-8 12 M224 200 l-8 12 M248 203 l-8 12 M270 206 l-8 12" stroke="#7E3320" stroke-width="2.5" stroke-linecap="round" transform="rotate(6 238 211)"/>
+    </g>
+    <g fill="#D98A6A" opacity=".8">
+      <ellipse cx="150" cy="180" rx="2.5" ry="5"/><ellipse cx="196" cy="176" rx="2.5" ry="5"/>
+      <ellipse cx="230" cy="206" rx="2.5" ry="5"/><ellipse cx="276" cy="212" rx="2.5" ry="5"/>
+    </g>
+    <g fill="none" stroke="#E8B49A" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+      <path d="M128 176 q40 -10 90 -4"/><path d="M196 206 q40 -6 86 4"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-eggplant",
+    name: "微波蒸茄子",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 8,
+    active: 6,
+    scene: ["下饭", "一人食"],
+    main: "茄子",
+    ingredients: [
+      { name: "茄子", amount: "1 根" },
+      { name: "大蒜", amount: "3 瓣" },
+      { name: "小葱", amount: "1 根" }
+    ],
+    seasoning: ["生抽", "盐", "油"],
+    steps: [
+      "茄子洗净切条，铺在盘子里。",
+      "盖保鲜膜扎孔，高火 4 分钟。",
+      "蒜末加生抽、一点油淋上去，再高火 30 秒，撒葱花。"
+    ],
+    pitfall: "茄子切条别去皮，蒸出来才软糯。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波蒸茄子手绘插画">
+  <defs>
+    <filter id="rough-mw-eggplant" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="347" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-eggplant)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g fill="#9A6A9A" stroke="#6E4A6E" stroke-width="2.5">
+      <rect x="120" y="176" width="104" height="20" rx="10" transform="rotate(-8 172 186)"/>
+      <rect x="196" y="170" width="100" height="20" rx="10" transform="rotate(6 246 180)"/>
+      <rect x="146" y="200" width="104" height="20" rx="10" transform="rotate(4 198 210)"/>
+      <rect x="226" y="204" width="86" height="20" rx="10" transform="rotate(-6 269 214)"/>
+    </g>
+    <g fill="#E8D8EC" opacity=".9">
+      <path d="M132 182 q44 -8 88 -4 q0 10 -20 10 q-34 4 -68 0 z"/>
+      <path d="M208 178 q42 -4 84 0 q-4 8 -20 8 q-34 2 -64 -2 z"/>
+      <path d="M158 204 q42 -4 88 0 q-4 8 -20 8 q-34 2 -68 -2 z"/>
+    </g>
+    <g fill="#FFF8E0" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="170" cy="172" r="3.5"/><circle cx="216" cy="196" r="3.5"/><circle cx="250" cy="190" r="3.5"/>
+      <circle cx="186" cy="218" r="3"/><circle cx="268" cy="206" r="3"/>
+    </g>
+    <g fill="#6FA84B"><circle cx="158" cy="190" r="3.5"/><circle cx="234" cy="186" r="3.5"/><circle cx="202" cy="216" r="3"/><circle cx="280" cy="196" r="3"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-instant-noodles",
+    name: "微波泡面",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 5,
+    active: 3,
+    scene: ["夜宵", "一人食"],
+    main: "泡面",
+    ingredients: [
+      { name: "泡面", amount: "1 包" },
+      { name: "鸡蛋", amount: "1 个" },
+      { name: "青菜", amount: "1 小把" }
+    ],
+    seasoning: [],
+    steps: [
+      "碗里放面饼和调料包，加开水没过。",
+      "打入鸡蛋，放青菜，盖盖。",
+      "微波高火 2 分钟，搅匀。"
+    ],
+    pitfall: "水要没过面饼，不然上面一层生。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波泡面手绘插画">
+  <defs>
+    <filter id="rough-mw-noodles" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="349" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-noodles)">
+    <ellipse cx="200" cy="250" rx="108" ry="14" fill="#E3D9C4"/>
+    <path d="M84 194 q4 80 116 80 q112 0 116 -80 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M104 208 q10 28 40 42" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="194" rx="116" ry="36" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="192" rx="104" ry="29" fill="#F7E4C0" stroke="#E0C48E" stroke-width="2.5"/>
+    <g fill="none" stroke="#E8C070" stroke-width="5.5" stroke-linecap="round">
+      <path d="M124 190 q22 -14 46 -2 q22 12 44 0 q20 -10 40 2"/>
+      <path d="M118 200 q26 10 52 -2 q24 -10 46 2 q18 10 40 2"/>
+      <path d="M136 178 q22 -10 44 0 q24 10 46 -2 q16 -8 34 2"/>
+      <path d="M150 210 q22 8 44 -2 q22 -8 42 2"/>
+      <path d="M170 168 q16 -6 32 2 q18 8 34 0"/>
+    </g>
+    <ellipse cx="204" cy="192" rx="20" ry="14" fill="#FFFDF4" stroke="#D9C89A" stroke-width="2.5"/>
+    <circle cx="204" cy="192" r="8" fill="#F5C542" stroke="#D9A72E" stroke-width="2"/>
+    <path d="M148 188 q-10 -16 8 -22 q18 -6 26 8 q6 12 -6 18 q-16 6 -28 -4 z" fill="#6FA84B" stroke="#4F7E2F" stroke-width="2"/>
+    <path d="M154 182 q8 -8 18 -6" fill="none" stroke="#4F7E2F" stroke-width="2" opacity=".6"/>
+  </g>
+  <g filter="url(#rough-mw-noodles)" stroke="#B08A5A" stroke-width="5" stroke-linecap="round">
+    <path d="M286 206 L372 150"/>
+    <path d="M294 216 L380 160"/>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 80 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-boiled-dumplings",
+    name: "微波煮饺子",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 6,
+    active: 2,
+    scene: ["一人食", "夜宵"],
+    main: "饺子",
+    ingredients: [
+      { name: "速冻饺子", amount: "12 个" }
+    ],
+    seasoning: [],
+    steps: [
+      "碗里放饺子，加没过饺子的开水。",
+      "微波高火 3 分钟，取出搅一下。",
+      "再高火 2 分钟，饺子浮起来就熟。"
+    ],
+    pitfall: "中途搅一次，不然粘底。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波煮饺子手绘插画">
+  <defs>
+    <filter id="rough-mw-dumplings" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="353" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-dumplings)">
+    <ellipse cx="200" cy="246" rx="102" ry="14" fill="#E3D9C4"/>
+    <path d="M90 192 q4 76 110 76 q106 0 110 -76 z" fill="#FBF6EC" stroke="#C4B89E" stroke-width="3"/>
+    <path d="M108 204 q10 28 38 40" fill="none" stroke="#E8DFC8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    <ellipse cx="200" cy="192" rx="110" ry="34" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="190" rx="98" ry="28" fill="#F7F0DC" stroke="#E0D4AC" stroke-width="2.5"/>
+    <path d="M134 186 q22 -14 50 -14" fill="none" stroke="#FFF8E8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <g fill="#F6E4BC" stroke="#C99C5A" stroke-width="2.5">
+      <path d="M128 188 q0 -26 34 -26 q34 0 34 26 q-34 10 -68 0 z"/>
+      <path d="M196 190 q0 -26 34 -26 q34 0 34 26 q-34 10 -68 0 z"/>
+      <path d="M160 204 q0 -24 32 -24 q32 0 32 24 q-32 10 -64 0 z"/>
+    </g>
+    <g fill="none" stroke="#E0C48E" stroke-width="2.5" stroke-linecap="round" opacity=".8">
+      <path d="M140 180 q22 -10 44 0"/><path d="M208 182 q22 -10 44 0"/><path d="M172 196 q20 -8 40 0"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 76 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 86 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "microwave-corn",
+    name: "微波煮玉米",
+    servings: "1 人份",
+    tool: "微波炉",
+    time: 8,
+    active: 3,
+    scene: ["早餐", "配菜"],
+    main: "玉米",
+    ingredients: [
+      { name: "玉米", amount: "1 根" }
+    ],
+    seasoning: [],
+    steps: [
+      "玉米带皮冲湿，包上保鲜膜。",
+      "微波高火 4 分钟。",
+      "翻面再高火 3 分钟。"
+    ],
+    pitfall: "保鲜膜包紧，锁住水汽才嫩。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="微波煮玉米手绘插画">
+  <defs>
+    <filter id="rough-mw-corn" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="359" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-mw-corn)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-10 150 188)">
+      <rect x="106" y="170" width="90" height="42" rx="16" fill="#F5C542" stroke="#D9A72E" stroke-width="3"/>
+      <g fill="#E8B030"><circle cx="122" cy="182" r="3.5"/><circle cx="140" cy="180" r="3.5"/><circle cx="158" cy="182" r="3.5"/><circle cx="176" cy="180" r="3.5"/>
+        <circle cx="130" cy="196" r="3.5"/><circle cx="148" cy="198" r="3.5"/><circle cx="166" cy="196" r="3.5"/><circle cx="184" cy="198" r="3.5"/></g>
+    </g>
+    <g transform="rotate(8 246 184)">
+      <rect x="200" y="166" width="90" height="42" rx="16" fill="#F5C542" stroke="#D9A72E" stroke-width="3"/>
+      <g fill="#E8B030"><circle cx="216" cy="178" r="3.5"/><circle cx="234" cy="176" r="3.5"/><circle cx="252" cy="178" r="3.5"/><circle cx="270" cy="176" r="3.5"/>
+        <circle cx="224" cy="192" r="3.5"/><circle cx="242" cy="194" r="3.5"/><circle cx="260" cy="192" r="3.5"/><circle cx="278" cy="194" r="3.5"/></g>
+    </g>
+    <g transform="rotate(-2 196 212)">
+      <rect x="150" y="196" width="88" height="40" rx="16" fill="#F0BE38" stroke="#C99C4A" stroke-width="3"/>
+      <g fill="#D9A72E"><circle cx="166" cy="208" r="3.5"/><circle cx="184" cy="210" r="3.5"/><circle cx="202" cy="208" r="3.5"/><circle cx="220" cy="210" r="3.5"/>
+        <circle cx="174" cy="222" r="3"/><circle cx="192" cy="222" r="3"/><circle cx="210" cy="222" r="3"/></g>
+    </g>
+    <g fill="#FFF3C4" opacity=".85"><circle cx="130" cy="176" r="2.5"/><circle cx="228" cy="172" r="2.5"/><circle cx="178" cy="204" r="2.5"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 78 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
   }
 ];
