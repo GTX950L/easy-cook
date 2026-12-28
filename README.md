@@ -2,7 +2,7 @@
 
 一件厨具、六样食材、动手二十分钟的家常菜。
 
-[在线打开](https://gtx950l.github.io/easy-cook/) · [English](#english)
+[在线打开](https://gtx950l.github.io/easy-cook/) · [English](#english) · [![check](https://github.com/GTX950L/easy-cook/actions/workflows/check.yml/badge.svg)](https://github.com/GTX950L/easy-cook/actions/workflows/check.yml)
 
 ![首页截图](screenshot.png)
 
@@ -31,7 +31,8 @@ easy-cook/
 ├── index.html              # 入口，CSS/JS 自包含
 ├── data/recipes.js         # window.RECIPES = [...]，每道菜含内联 SVG 插画
 ├── scripts/check-recipes.js # 门槛校验脚本
-├── favicon.svg
+├── scripts/check-ui.js     # 结构 / 无障碍 / 对比度静态检查
+├── favicon.svg / apple-touch-icon.png / icon-192.png / icon-512.png
 ├── manifest.webmanifest
 ├── og.png / screenshot.png
 ├── 404.html
@@ -82,15 +83,25 @@ easy-cook/
 node scripts/check-recipes.js
 ```
 
-检查字段齐全、id 唯一、食材 ≤6、步骤 ≤5、动手 ≤20、调味未混入食材、svg 完整、filter id 唯一。CI 在每次 push / PR 自动跑同一脚本。
+检查字段齐全、id 唯一、食材 ≤6、步骤 ≤5、动手 ≤20、调味未混入食材、svg 完整、filter id 唯一。
+
+改过 `index.html` 再跑：
+
+```bash
+node scripts/check-ui.js
+```
+
+检查关键结构、无障碍属性（dialog / aria / 交互嵌套）、关键配色对比度（WCAG AA）。
+
+CI 在每次 push / PR 自动跑这两个脚本。
 
 ## 路线
 
 - Phase 1 骨架 + 手绘插画样张（已完成）
 - Phase 2 首批 12 道 + 上线 GitHub Pages（已完成）
 - Phase 3 扩到 24 道（已完成）
-- Phase 4 打印版（已完成）、双语 README（已完成）
-- 待做：场景专题页、多选的「冰箱剩菜」点选反查
+- Phase 4 打印版、双语 README、冰箱食材点选反查（已完成）
+- 场景由首页「场景」筛选覆盖
 
 ## 参与
 

@@ -7,7 +7,7 @@
 <meta name="description" content="一件厨具、六样食材、二十分钟的家常菜。24 道手绘风极简菜谱，不用复杂厨具。">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="一口锅 · 简单做饭">
@@ -26,7 +26,7 @@
     --card:#FFFDF8;
     --line:#E2D7BE;
     --line-soft:#EFE7D3;
-    --tomato:#E8553E;
+    --tomato:#C7402B;
     --egg:#F5C542;
     --green:#6FA84B;
     --hand:"Kaiti SC","STKaiti","KaiTi","楷体","AR PL UKai CN","Noto Serif CJK SC","Songti SC",serif;
@@ -88,7 +88,7 @@
     outline:none;
     transition:border-color .2s;
   }
-  #search::placeholder{color:#B3A88F}
+  #search::placeholder{color:var(--ink-soft)}
   #search:focus{border-color:var(--tomato)}
   #random{
     width:160px;
@@ -149,6 +149,35 @@
     color:#FFFDF8;
   }
 
+  .noscript{
+    max-width:560px;
+    margin:0 auto 18px;
+    padding:12px 16px;
+    background:#FDF3EC;
+    border-left:4px solid var(--tomato);
+    border-radius:0 12px 12px 0;
+    font-size:14px;
+  }
+  .noscript a{color:var(--tomato)}
+  .pantry{
+    max-width:640px;
+    margin:0 auto 16px;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    background:var(--card);
+  }
+  .pantry summary{
+    cursor:pointer;
+    padding:10px 16px;
+    font-size:13.5px;
+    color:var(--ink-soft);
+    list-style:none;
+    text-align:center;
+  }
+  .pantry summary::-webkit-details-marker{display:none}
+  .pantry summary::before{content:"+ ";color:var(--tomato)}
+  .pantry[open] summary::before{content:"− "}
+  .pantry-chips{padding:4px 14px 14px}
   .count{
     text-align:center;
     color:var(--ink-soft);
@@ -178,7 +207,19 @@
     transform:translateY(-4px);
     box-shadow:0 10px 26px rgba(90,76,50,.13);
   }
-  .card:focus-visible{outline:2px solid var(--tomato);outline-offset:3px}
+  .card-open{
+    display:block;
+    width:100%;
+    border:none;
+    background:none;
+    margin:0;
+    padding:0;
+    font:inherit;
+    color:inherit;
+    text-align:left;
+    cursor:pointer;
+  }
+  .card-open:focus-visible{outline:2px solid var(--tomato);outline-offset:-3px;border-radius:18px}
   .fav{
     position:absolute;
     top:10px;right:10px;
@@ -186,7 +227,7 @@
     border:none;
     border-radius:50%;
     background:rgba(255,253,248,.92);
-    color:#C4B89E;
+    color:#8A7E68;
     font-size:17px;
     line-height:1;
     cursor:pointer;
@@ -198,12 +239,14 @@
   .fav.on{color:var(--tomato)}
   .art{display:block;line-height:0}
   .art svg{display:block;width:100%;height:auto}
-  .body{padding:16px 18px 18px}
-  .body h3{
+  .body{display:block;padding:16px 18px 18px}
+  .card-title{
+    display:block;
     margin:0 0 8px;
     font-family:var(--hand);
     font-size:24px;
     font-weight:600;
+    line-height:1.3;
     letter-spacing:1px;
     color:var(--ink);
   }
@@ -377,6 +420,15 @@
     <button id="random" type="button">今天吃什么</button>
   </div>
 
+  <noscript>
+    <p class="noscript">这个页面需要 JavaScript 才能展示菜谱。也可以直接打开 <a href="https://github.com/GTX950L/easy-cook">GitHub 仓库</a> 看数据文件。</p>
+  </noscript>
+
+  <details class="pantry" id="pantry-box">
+    <summary>冰箱里有什么？点选食材反查</summary>
+    <div class="filter-group pantry-chips" id="pantry"></div>
+  </details>
+
   <div class="filters" id="filters"></div>
   <p class="count" id="count"></p>
   <div class="grid" id="grid"></div>
@@ -393,7 +445,7 @@
 <script src="data/recipes.js"></script>
 <script>
 (function(){
-  var state = { q: "", tool: "全部", scene: "全部", time: "全部", favOnly: false };
+  var state = { q: "", tool: "全部", scene: "全部", time: "全部", favOnly: false, pantry: [] };
   var grid = document.getElementById("grid");
   var filtersEl = document.getElementById("filters");
   var emptyEl = document.getElementById("empty");
@@ -426,31 +478,51 @@
 
   var TOOLS = uniq(RECIPES.map(function(r){ return r.tool; }));
   var SCENES = uniq(RECIPES.reduce(function(acc, r){ return acc.concat(r.scene); }, []));
+  var PANTRY = (function(){
+    var counts = {};
+    RECIPES.forEach(function(r){
+      r.ingredients.forEach(function(i){ counts[i.name] = (counts[i.name] || 0) + 1; });
+    });
+    return Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 14);
+  })();
+
+  function chipHTML(on, attrs, label){
+    return '<button class="chip' + (on ? " active" : "") + '" type="button" aria-pressed="' + (on ? "true" : "false") + '" ' + attrs + '>' + label + '</button>';
+  }
+
+  function renderPantry(){
+    var el = document.getElementById("pantry");
+    if (!el) return;
+    el.innerHTML = PANTRY.map(function(name){
+      var on = state.pantry.indexOf(name) !== -1;
+      return chipHTML(on, 'data-pantry="' + name + '"', name);
+    }).join("");
+  }
 
   function renderFilters(){
     var html = "";
     html += '<div class="filter-group"><span class="filter-label">厨具</span>';
-    html += '<button class="chip' + (state.tool === "全部" ? " active" : "") + '" type="button" data-tool="全部">全部</button>';
+    html += chipHTML(state.tool === "全部", 'data-tool="全部"', "全部");
     TOOLS.forEach(function(t){
-      html += '<button class="chip' + (state.tool === t ? " active" : "") + '" type="button" data-tool="' + t + '">' + t + '</button>';
+      html += chipHTML(state.tool === t, 'data-tool="' + t + '"', t);
     });
     html += '</div>';
 
     html += '<div class="filter-group"><span class="filter-label">场景</span>';
-    html += '<button class="chip' + (state.scene === "全部" ? " active" : "") + '" type="button" data-scene="全部">全部</button>';
+    html += chipHTML(state.scene === "全部", 'data-scene="全部"', "全部");
     SCENES.forEach(function(s){
-      html += '<button class="chip' + (state.scene === s ? " active" : "") + '" type="button" data-scene="' + s + '">' + s + '</button>';
+      html += chipHTML(state.scene === s, 'data-scene="' + s + '"', s);
     });
     html += '</div>';
 
     html += '<div class="filter-group"><span class="filter-label">时间</span>';
     [["全部", "全部"], ["10", "10 分钟内"], ["20", "20 分钟内"]].forEach(function(t){
-      html += '<button class="chip' + (state.time === t[0] ? " active" : "") + '" type="button" data-time="' + t[0] + '">' + t[1] + '</button>';
+      html += chipHTML(state.time === t[0], 'data-time="' + t[0] + '"', t[1]);
     });
     html += '</div>';
 
     html += '<div class="filter-group"><span class="filter-label">收藏</span>';
-    html += '<button class="chip' + (state.favOnly ? " active" : "") + '" type="button" data-fav="1">我的收藏 · ' + favs.size + '</button>';
+    html += chipHTML(state.favOnly, 'data-fav="1"', "我的收藏 · " + favs.size);
     html += '</div>';
 
     filtersEl.innerHTML = html;
@@ -464,6 +536,10 @@
       if (state.scene !== "全部" && r.scene.indexOf(state.scene) === -1) return false;
       if (state.time !== "全部" && r.time > Number(state.time)) return false;
       if (state.favOnly && !favs.has(r.id)) return false;
+      if (state.pantry.length) {
+        var names = r.ingredients.map(function(i){ return i.name; }).join(" ");
+        if (!state.pantry.every(function(p){ return names.indexOf(p) !== -1; })) return false;
+      }
       if (!terms.length) return true;
       var hay = [r.name, r.main, r.tool, r.scene.join(" ")]
         .concat(r.ingredients.map(function(i){ return i.name; }))
@@ -474,14 +550,16 @@
 
   function cardHTML(r){
     var on = favs.has(r.id);
-    return '<article class="card" data-id="' + r.id + '" tabindex="0" role="button" aria-label="' + esc(r.name) + '，' + r.time + ' 分钟，' + esc(r.tool) + '">' +
+    return '<div class="card" data-id="' + r.id + '">' +
+      '<button class="card-open" type="button" aria-label="' + esc(r.name) + '，' + r.time + ' 分钟，' + esc(r.tool) + '">' +
+        '<span class="art">' + r.svg + '</span>' +
+        '<span class="body">' +
+          '<span class="card-title">' + esc(r.name) + '</span>' +
+          '<span class="meta"><span>' + r.time + ' 分钟</span><span>' + esc(r.tool) + '</span><span>' + r.ingredients.length + ' 种食材</span></span>' +
+        '</span>' +
+      '</button>' +
       '<button class="fav' + (on ? " on" : "") + '" type="button" data-fav-id="' + r.id + '" aria-label="' + (on ? "取消收藏" : "收藏") + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "★" : "☆") + '</button>' +
-      '<div class="art">' + r.svg + '</div>' +
-      '<div class="body">' +
-        '<h3>' + esc(r.name) + '</h3>' +
-        '<div class="meta"><span>' + r.time + ' 分钟</span><span>' + esc(r.tool) + '</span><span>' + r.ingredients.length + ' 种食材</span></div>' +
-      '</div>' +
-    '</article>';
+    '</div>';
   }
 
   function renderGrid(){
@@ -571,22 +649,23 @@
 
   grid.addEventListener("click", function(e){
     var fb = e.target.closest(".fav");
-    if (fb) {
-      e.stopPropagation();
-      toggleFav(fb.dataset.favId);
-      return;
-    }
-    var card = e.target.closest(".card");
-    if (card) openDetail(card.dataset.id);
+    if (fb) { toggleFav(fb.dataset.favId); return; }
+    var open = e.target.closest(".card-open");
+    if (open) openDetail(open.closest(".card").dataset.id);
   });
 
-  grid.addEventListener("keydown", function(e){
-    if (e.key === "Enter" || e.key === " ") {
-      if (e.target.closest(".fav")) return;
-      var card = e.target.closest(".card");
-      if (card) { e.preventDefault(); openDetail(card.dataset.id); }
-    }
-  });
+  var pantryEl = document.getElementById("pantry");
+  if (pantryEl) {
+    pantryEl.addEventListener("click", function(e){
+      var btn = e.target.closest(".chip");
+      if (!btn) return;
+      var name = btn.dataset.pantry;
+      var i = state.pantry.indexOf(name);
+      if (i === -1) state.pantry.push(name); else state.pantry.splice(i, 1);
+      renderPantry();
+      renderGrid();
+    });
+  }
 
   randomBtn.addEventListener("click", function(){
     if (rolling) return;
@@ -659,6 +738,7 @@
   });
 
   renderFilters();
+  renderPantry();
   renderGrid();
 
   if (location.hash.length > 1) {
