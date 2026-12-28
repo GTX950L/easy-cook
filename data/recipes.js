@@ -4972,5 +4972,461 @@ window.RECIPES = [
     <path d="M250 88 q-8 -12 0 -22 q8 -10 0 -20"/>
   </g>
 </svg>`
+  },
+  {
+    id: "air-fryer-drumstick",
+    name: "烤鸡腿",
+    servings: "1-2 人份",
+    tool: "空气炸锅",
+    time: 35,
+    active: 8,
+    scene: ["下饭", "夜宵"],
+    main: "鸡腿",
+    ingredients: [
+      { name: "鸡腿", amount: "2 个" },
+      { name: "大蒜", amount: "3 瓣" }
+    ],
+    seasoning: ["生抽", "料酒", "黑胡椒", "油"],
+    steps: [
+      "鸡腿两面划两刀，加蒜末、生抽、料酒、黑胡椒和一点油抓匀，腌 15 分钟。",
+      "空气炸锅 200℃ 预热 2 分钟。",
+      "鸡腿平铺，200℃ 烤 15 分钟，翻面再烤 10 分钟。"
+    ],
+    pitfall: "划两刀才入味，皮朝上烤更脆。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤鸡腿手绘插画">
+  <defs>
+    <filter id="rough-air-drumstick" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="367" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-drumstick)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <path d="M128 194 q-14 -32 24 -44 q38 -10 50 14 q10 26 -12 40 q-32 18 -62 -10 z" fill="#C98A3E" stroke="#9A6326" stroke-width="2.5"/>
+    <circle cx="208" cy="156" r="7" fill="#F3E3C4" stroke="#9A6326" stroke-width="2"/>
+    <circle cx="220" cy="166" r="7" fill="#F3E3C4" stroke="#9A6326" stroke-width="2"/>
+    <path d="M148 172 q16 -12 36 -10" fill="none" stroke="#E8B97A" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <path d="M232 180 q-8 -28 24 -36 q34 -8 46 14 q8 24 -12 36 q-30 16 -58 -14 z" fill="#C98A3E" stroke="#9A6326" stroke-width="2.5"/>
+    <circle cx="302" cy="166" r="6" fill="#F3E3C4" stroke="#9A6326" stroke-width="2"/>
+    <circle cx="300" cy="178" r="6" fill="#F3E3C4" stroke="#9A6326" stroke-width="2"/>
+    <path d="M252 162 q14 -8 28 -4" fill="none" stroke="#E8B97A" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <g fill="#8E5A2C" opacity=".8">
+      <ellipse cx="152" cy="174" rx="4" ry="3"/><ellipse cx="182" cy="190" rx="4" ry="3"/><ellipse cx="160" cy="204" rx="4" ry="3"/>
+      <ellipse cx="266" cy="166" rx="4" ry="3"/><ellipse cx="288" cy="188" rx="4" ry="3"/>
+    </g>
+    <g fill="none" stroke="#9A6326" stroke-width="2" stroke-linecap="round" opacity=".65">
+      <path d="M172 168 q10 8 8 22"/><path d="M280 164 q10 8 8 20"/>
+    </g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="196" cy="196" r="3.5"/><circle cx="244" cy="190" r="3.5"/><circle cx="164" cy="188" r="3"/><circle cx="292" cy="204" r="3"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "air-fryer-chicken-bites",
+    name: "烤鸡块",
+    servings: "1 人份",
+    tool: "空气炸锅",
+    time: 20,
+    active: 8,
+    scene: ["夜宵", "下饭"],
+    main: "鸡胸",
+    ingredients: [
+      { name: "鸡胸肉", amount: "1 块" },
+      { name: "大蒜", amount: "2 瓣" }
+    ],
+    seasoning: ["生抽", "盐", "黑胡椒", "油"],
+    steps: [
+      "鸡胸切小块，加蒜末、生抽、盐、黑胡椒、一点油抓匀，腌 10 分钟。",
+      "空气炸锅 200℃ 烤 8 分钟。",
+      "翻面再烤 5 分钟。"
+    ],
+    pitfall: "切小块才熟得匀。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤鸡块手绘插画">
+  <defs>
+    <filter id="rough-air-chicken-bites" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="373" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-chicken-bites)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g fill="#D9A45A" stroke="#A87530" stroke-width="2.5">
+      <path d="M132 184 q-4 -20 16 -22 q20 -2 22 14 q0 18 -16 20 q-18 2 -22 -12 z"/>
+      <path d="M196 172 q-2 -18 18 -20 q20 -2 20 14 q0 16 -16 18 q-18 2 -22 -12 z"/>
+      <path d="M258 186 q0 -18 18 -18 q18 0 18 14 q0 16 -16 18 q-18 2 -20 -14 z"/>
+      <path d="M152 208 q-2 -18 16 -20 q18 -2 20 12 q0 16 -14 18 q-18 2 -22 -10 z"/>
+      <path d="M216 208 q0 -16 18 -18 q18 -2 18 12 q0 16 -16 18 q-18 2 -20 -12 z"/>
+    </g>
+    <g fill="#8E5A2C" opacity=".75">
+      <ellipse cx="150" cy="178" rx="4" ry="2.5"/><ellipse cx="212" cy="166" rx="4" ry="2.5"/><ellipse cx="274" cy="180" rx="4" ry="2.5"/>
+      <ellipse cx="170" cy="204" rx="4" ry="2.5"/><ellipse cx="232" cy="204" rx="4" ry="2.5"/>
+    </g>
+    <g fill="none" stroke="#F0CC8E" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M138 172 q10 -6 20 -4"/><path d="M200 162 q10 -6 20 -4"/><path d="M262 176 q10 -4 18 -4"/>
+    </g>
+    <g fill="#4A3A2A">
+      <circle cx="140" cy="190" r="2"/><circle cx="204" cy="180" r="2"/><circle cx="266" cy="192" r="2"/><circle cx="160" cy="214" r="2"/><circle cx="224" cy="214" r="2"/>
+    </g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="182" cy="190" r="3"/><circle cx="244" cy="204" r="3"/><circle cx="146" cy="200" r="3"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "air-fryer-eggplant",
+    name: "烤茄子",
+    servings: "1-2 人份",
+    tool: "空气炸锅",
+    time: 20,
+    active: 8,
+    scene: ["下饭", "配菜"],
+    main: "茄子",
+    ingredients: [
+      { name: "茄子", amount: "1 根" },
+      { name: "大蒜", amount: "4 瓣" }
+    ],
+    seasoning: ["生抽", "盐", "油"],
+    steps: [
+      "茄子对半切开，表面划十字花刀。",
+      "蒜末加生抽、一点油拌匀，铺在茄子上。",
+      "空气炸锅 200℃ 烤 15 分钟。"
+    ],
+    pitfall: "茄子表面刷油，不干。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤茄子手绘插画">
+  <defs>
+    <filter id="rough-air-eggplant" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="379" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-eggplant)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="130" ry="54" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="104" ry="40" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-8 160 190)">
+      <path d="M118 196 q-2 -34 40 -40 q42 -6 44 26 q-20 16 -84 14 z" fill="#6E4A6E" stroke="#4E324E" stroke-width="3"/>
+      <path d="M130 190 q22 -22 56 -22 q10 6 6 18 q-24 10 -62 4 z" fill="#F5E4B8" stroke="#D9C27A" stroke-width="2"/>
+      <path d="M146 182 q14 -8 30 -8" fill="none" stroke="#D9C27A" stroke-width="2" opacity=".7"/>
+      <g fill="#FFF8E0" stroke="#D8C79A" stroke-width="1.5">
+        <circle cx="160" cy="186" r="3.5"/><circle cx="178" cy="180" r="3.5"/><circle cx="196" cy="186" r="3.5"/>
+      </g>
+    </g>
+    <g transform="rotate(10 250 194)">
+      <path d="M206 202 q-2 -32 38 -38 q40 -6 42 24 q-18 16 -80 14 z" fill="#6E4A6E" stroke="#4E324E" stroke-width="3"/>
+      <path d="M218 196 q20 -20 52 -20 q10 6 6 16 q-22 10 -58 4 z" fill="#F5E4B8" stroke="#D9C27A" stroke-width="2"/>
+      <path d="M232 190 q14 -8 28 -8" fill="none" stroke="#D9C27A" stroke-width="2" opacity=".7"/>
+      <g fill="#FFF8E0" stroke="#D8C79A" stroke-width="1.5">
+        <circle cx="244" cy="192" r="3.5"/><circle cx="262" cy="188" r="3.5"/><circle cx="280" cy="194" r="3.5"/>
+      </g>
+    </g>
+    <g fill="#6FA84B"><circle cx="150" cy="206" r="3.5"/><circle cx="232" cy="216" r="3.5"/><circle cx="290" cy="212" r="3"/><circle cx="188" cy="196" r="3"/></g>
+  </g>
+  <g fill="none" stroke="#C4B89E" stroke-width="2.5" stroke-linecap="round" opacity=".85">
+    <path d="M150 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M200 80 q-8 -12 0 -22 q8 -10 0 -20"/>
+    <path d="M250 90 q-8 -12 0 -22 q8 -10 0 -20"/>
+  </g>
+</svg>`
+  },
+  {
+    id: "air-fryer-corn",
+    name: "烤玉米",
+    servings: "1 人份",
+    tool: "空气炸锅",
+    time: 20,
+    active: 5,
+    scene: ["夜宵", "配菜"],
+    main: "玉米",
+    ingredients: [
+      { name: "玉米", amount: "1 根" }
+    ],
+    seasoning: ["油", "盐"],
+    steps: [
+      "玉米切段，表面刷一层油，撒一点盐。",
+      "空气炸锅 200℃ 烤 12 分钟。",
+      "翻面再烤 5 分钟，边角微焦。"
+    ],
+    pitfall: "刷油再烤，不干不粘。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤玉米手绘插画">
+  <defs>
+    <filter id="rough-air-corn" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="383" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-corn)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-10 150 188)">
+      <rect x="106" y="170" width="92" height="42" rx="16" fill="#F0BE38" stroke="#C99C4A" stroke-width="3"/>
+      <g fill="#D9A72E"><circle cx="122" cy="182" r="3.5"/><circle cx="140" cy="180" r="3.5"/><circle cx="158" cy="182" r="3.5"/><circle cx="176" cy="180" r="3.5"/>
+        <circle cx="130" cy="196" r="3.5"/><circle cx="148" cy="198" r="3.5"/><circle cx="166" cy="196" r="3.5"/><circle cx="184" cy="198" r="3.5"/></g>
+      <g fill="#8E5A2C" opacity=".7"><ellipse cx="128" cy="176" rx="5" ry="3"/><ellipse cx="172" cy="190" rx="5" ry="3"/></g>
+    </g>
+    <g transform="rotate(8 246 184)">
+      <rect x="200" y="166" width="92" height="42" rx="16" fill="#F0BE38" stroke="#C99C4A" stroke-width="3"/>
+      <g fill="#D9A72E"><circle cx="216" cy="178" r="3.5"/><circle cx="234" cy="176" r="3.5"/><circle cx="252" cy="178" r="3.5"/><circle cx="270" cy="176" r="3.5"/>
+        <circle cx="224" cy="192" r="3.5"/><circle cx="242" cy="194" r="3.5"/><circle cx="260" cy="192" r="3.5"/><circle cx="278" cy="194" r="3.5"/></g>
+      <g fill="#8E5A2C" opacity=".7"><ellipse cx="226" cy="172" rx="5" ry="3"/><ellipse cx="268" cy="186" rx="5" ry="3"/></g>
+    </g>
+    <g transform="rotate(-2 196 212)">
+      <rect x="150" y="196" width="90" height="40" rx="16" fill="#E0AC2C" stroke="#B8823E" stroke-width="3"/>
+      <g fill="#C99C4A"><circle cx="166" cy="208" r="3.5"/><circle cx="184" cy="210" r="3.5"/><circle cx="202" cy="208" r="3.5"/><circle cx="220" cy="210" r="3.5"/></g>
+      <g fill="#8E5A2C" opacity=".65"><ellipse cx="200" cy="202" rx="5" ry="3"/></g>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "air-fryer-mushroom",
+    name: "烤香菇",
+    servings: "1 人份",
+    tool: "空气炸锅",
+    time: 15,
+    active: 5,
+    scene: ["下饭", "配菜"],
+    main: "香菇",
+    ingredients: [
+      { name: "香菇", amount: "8 朵" },
+      { name: "大蒜", amount: "3 瓣" }
+    ],
+    seasoning: ["生抽", "油", "黑胡椒"],
+    steps: [
+      "香菇洗净去蒂，表面划十字。",
+      "刷一层油，加蒜末、生抽、黑胡椒。",
+      "空气炸锅 180℃ 烤 10 分钟。"
+    ],
+    pitfall: "香菇去蒂朝上放，酱汁不流。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤香菇手绘插画">
+  <defs>
+    <filter id="rough-air-mushroom" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="389" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-mushroom)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g fill="#7A5230" stroke="#4E3218" stroke-width="2.5">
+      <path d="M128 186 q0 -26 30 -26 q30 0 30 26 q-14 10 -30 10 q-16 0 -30 -10 z"/>
+      <path d="M204 178 q0 -24 28 -24 q28 0 28 24 q-12 8 -28 8 q-16 0 -28 -8 z"/>
+      <path d="M262 196 q0 -22 26 -22 q26 0 26 22 q-12 8 -26 8 q-14 0 -26 -8 z"/>
+      <path d="M162 214 q0 -22 26 -22 q26 0 26 22 q-12 8 -26 8 q-14 0 -26 -8 z"/>
+      <path d="M226 214 q0 -20 24 -20 q24 0 24 20 q-10 6 -24 6 q-14 0 -24 -6 z"/>
+    </g>
+    <g fill="none" stroke="#B58A5A" stroke-width="2.5" stroke-linecap="round">
+      <path d="M142 176 l12 12 M164 172 l-10 14 M172 178 l-12 10"/>
+      <path d="M218 170 l10 10 M236 166 l-8 12 M242 172 l-10 8"/>
+      <path d="M276 188 l10 8 M290 186 l-6 10"/>
+    </g>
+    <g fill="#E8D5B0" opacity=".85"><circle cx="158" cy="188" r="3"/><circle cx="232" cy="182" r="3"/><circle cx="288" cy="198" r="3"/><circle cx="188" cy="218" r="3"/></g>
+    <g fill="#FFF6DC" stroke="#D8C79A" stroke-width="1.5">
+      <circle cx="146" cy="196" r="3.5"/><circle cx="222" cy="196" r="3.5"/><circle cx="262" cy="210" r="3"/><circle cx="196" cy="204" r="3"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "air-fryer-chicken-breast",
+    name: "烤鸡胸",
+    servings: "1 人份",
+    tool: "空气炸锅",
+    time: 25,
+    active: 8,
+    scene: ["下饭", "带饭"],
+    main: "鸡胸",
+    ingredients: [
+      { name: "鸡胸肉", amount: "1 块" }
+    ],
+    seasoning: ["盐", "黑胡椒", "油"],
+    steps: [
+      "鸡胸抹盐、黑胡椒、一点油，腌 10 分钟。",
+      "空气炸锅 180℃ 烤 12 分钟。",
+      "翻面再烤 5 分钟，切开没粉色就好。"
+    ],
+    pitfall: "厚的地方划一刀，熟得匀。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤鸡胸手绘插画">
+  <defs>
+    <filter id="rough-air-chicken-breast" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="397" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-chicken-breast)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="196" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="196" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-8 168 190)">
+      <ellipse cx="168" cy="190" rx="66" ry="36" fill="#D9A45A" stroke="#A87530" stroke-width="3"/>
+      <path d="M116 180 q26 -16 58 -12" fill="none" stroke="#F0CC8E" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <g stroke="#8E5A2C" stroke-width="3" stroke-linecap="round" opacity=".7">
+        <path d="M132 172 q10 18 8 34"/><path d="M156 166 q10 20 8 40"/><path d="M180 164 q10 20 8 40"/>
+      </g>
+    </g>
+    <g transform="rotate(8 240 204)">
+      <ellipse cx="240" cy="204" rx="60" ry="32" fill="#E8B46A" stroke="#A87530" stroke-width="3"/>
+      <path d="M198 196 q22 -12 46 -10" fill="none" stroke="#F7DBA8" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <g stroke="#8E5A2C" stroke-width="3" stroke-linecap="round" opacity=".7">
+        <path d="M212 190 q8 16 6 30"/><path d="M236 186 q8 18 6 32"/>
+      </g>
+    </g>
+    <g fill="#4A3A2A">
+      <circle cx="148" cy="170" r="2.4"/><circle cx="182" cy="178" r="2.4"/><circle cx="164" cy="206" r="2.4"/>
+      <circle cx="220" cy="184" r="2.4"/><circle cx="254" cy="192" r="2.4"/><circle cx="238" cy="218" r="2.4"/>
+    </g>
+    <g fill="#FFF6DC" opacity=".85"><circle cx="196" cy="170" r="2.5"/><circle cx="282" cy="204" r="2.5"/></g>
+  </g>
+</svg>`
+  },
+  {
+    id: "air-fryer-banana",
+    name: "烤香蕉",
+    servings: "1 人份",
+    tool: "空气炸锅",
+    time: 10,
+    active: 3,
+    scene: ["夜宵", "早餐"],
+    main: "香蕉",
+    ingredients: [
+      { name: "香蕉", amount: "2 根" }
+    ],
+    seasoning: ["糖"],
+    steps: [
+      "香蕉带皮对半切开，不切断皮。",
+      "表面撒一点糖。",
+      "空气炸锅 180℃ 烤 8 分钟。"
+    ],
+    pitfall: "皮当碗，别剥掉。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤香蕉手绘插画">
+  <defs>
+    <filter id="rough-air-banana" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="401" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-banana)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-14 160 190)">
+      <path d="M110 196 q-12 -26 20 -30 q40 -6 78 12 q16 10 4 24 q-18 12 -50 4 q-38 -8 -52 -10 z" fill="#F5D448" stroke="#C99C4A" stroke-width="3"/>
+      <path d="M114 194 q30 10 70 8 q20 -2 26 -10 q-12 -6 -30 -4 q-40 6 -66 6 z" fill="#E0A83C" opacity=".85"/>
+      <path d="M126 184 q30 -6 64 4" fill="none" stroke="#FFF3C4" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8E5A2C"><ellipse cx="140" cy="198" rx="6" ry="3.5" transform="rotate(-8 140 198)"/><ellipse cx="184" cy="200" rx="6" ry="3.5"/><ellipse cx="212" cy="194" rx="5" ry="3"/></g>
+    </g>
+    <g transform="rotate(10 256 196)">
+      <path d="M206 202 q-10 -24 22 -28 q38 -4 72 14 q14 10 2 22 q-18 10 -48 2 q-32 -8 -48 -10 z" fill="#F5D448" stroke="#C99C4A" stroke-width="3"/>
+      <path d="M210 200 q28 8 64 8 q18 -2 24 -8 q-12 -6 -28 -4 q-34 6 -60 4 z" fill="#E0A83C" opacity=".85"/>
+      <path d="M222 190 q28 -6 58 4" fill="none" stroke="#FFF3C4" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+      <g fill="#8E5A2C"><ellipse cx="236" cy="204" rx="6" ry="3.5"/><ellipse cx="276" cy="206" rx="6" ry="3.5"/><ellipse cx="300" cy="200" rx="5" ry="3"/></g>
+    </g>
+    <g fill="#FFFDF4" opacity=".9">
+      <circle cx="152" cy="182" r="1.8"/><circle cx="176" cy="180" r="1.8"/><circle cx="240" cy="188" r="1.8"/><circle cx="268" cy="186" r="1.8"/>
+    </g>
+  </g>
+</svg>`
+  },
+  {
+    id: "air-fryer-pumpkin",
+    name: "烤南瓜",
+    servings: "1 人份",
+    tool: "空气炸锅",
+    time: 25,
+    active: 8,
+    scene: ["配菜", "早餐"],
+    main: "南瓜",
+    ingredients: [
+      { name: "南瓜", amount: "1 块" }
+    ],
+    seasoning: ["油", "盐", "黑胡椒"],
+    steps: [
+      "南瓜去瓤切块，带皮。",
+      "刷油，撒盐和黑胡椒。",
+      "空气炸锅 200℃ 烤 18 分钟。"
+    ],
+    pitfall: "切厚块，薄了会干。",
+    svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烤南瓜手绘插画">
+  <defs>
+    <filter id="rough-air-pumpkin" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="409" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <rect width="400" height="300" fill="#FAF6EE"/>
+  <g fill="#E8DFCC" opacity=".55">
+    <circle cx="38" cy="46" r="1.5"/><circle cx="362" cy="64" r="1.3"/><circle cx="50" cy="252" r="1.2"/>
+    <circle cx="348" cy="238" r="1.4"/><circle cx="298" cy="24" r="1.2"/>
+  </g>
+  <g filter="url(#rough-air-pumpkin)">
+    <ellipse cx="200" cy="242" rx="118" ry="15" fill="#E3D9C4"/>
+    <ellipse cx="200" cy="198" rx="132" ry="56" fill="#FFFDF8" stroke="#C4B89E" stroke-width="3"/>
+    <ellipse cx="200" cy="198" rx="106" ry="42" fill="#F7F0E1" stroke="#D6CBB4" stroke-width="2"/>
+    <g transform="rotate(-8 150 190)">
+      <path d="M116 196 q-4 -30 34 -36 q38 -6 44 24 q-34 18 -78 12 z" fill="#F09A3C" stroke="#C97A22" stroke-width="3"/>
+      <path d="M116 196 q-4 -30 34 -36" fill="none" stroke="#6FA84B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M136 178 q14 -6 30 -4" fill="none" stroke="#FFC27A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g transform="rotate(6 246 184)">
+      <path d="M212 190 q-4 -28 32 -34 q36 -6 42 22 q-32 18 -74 12 z" fill="#F09A3C" stroke="#C97A22" stroke-width="3"/>
+      <path d="M212 190 q-4 -28 32 -34" fill="none" stroke="#6FA84B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M230 172 q14 -6 28 -4" fill="none" stroke="#FFC27A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g transform="rotate(-3 200 214)">
+      <path d="M162 218 q-4 -26 28 -32 q32 -6 38 20 q-28 16 -66 12 z" fill="#F09A3C" stroke="#C97A22" stroke-width="3"/>
+      <path d="M162 218 q-4 -26 28 -32" fill="none" stroke="#6FA84B" stroke-width="6" stroke-linecap="round"/>
+      <path d="M178 202 q14 -6 26 -4" fill="none" stroke="#FFC27A" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <g fill="#8E5A2C" opacity=".55">
+      <ellipse cx="150" cy="180" rx="4" ry="2.5"/><ellipse cx="252" cy="174" rx="4" ry="2.5"/><ellipse cx="204" cy="206" rx="4" ry="2.5"/>
+    </g>
+    <g fill="#4A3A2A">
+      <circle cx="176" cy="186" r="2"/><circle cx="238" cy="190" r="2"/><circle cx="194" cy="204" r="2"/>
+    </g>
+  </g>
+</svg>`
   }
 ];
