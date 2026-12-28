@@ -73,17 +73,17 @@ easy-cook/
 }
 ```
 
-## 现有菜谱（24 道）
+## 现有菜谱（30 道）
 
 | 厨具 | 菜谱 |
 |---|---|
-| 电饭煲 | 番茄焖饭、蒸蛋羹、香菇鸡腿焖饭 |
-| 炒锅 | 番茄炒蛋、蒜蓉青菜、蛋炒饭、西红柿鸡蛋面 |
-| 汤锅 | 番茄豆腐汤、紫菜蛋花汤、番茄肥牛锅 |
-| 平底锅 | 煎饺、葱香蛋饼、香煎鸡胸 |
+| 电饭煲 | 番茄焖饭、蒸蛋羹、香菇鸡腿焖饭、电饭煲卤鸡腿 |
+| 炒锅 | 番茄炒蛋、蒜蓉青菜、蛋炒饭、西红柿鸡蛋面、虾仁滑蛋、蒜苔炒肉 |
+| 汤锅 | 番茄豆腐汤、紫菜蛋花汤、番茄肥牛锅、葱油拌面 |
+| 平底锅 | 煎饺、葱香蛋饼、香煎鸡胸、香煎豆腐 |
 | 微波炉 | 微波蒸蛋、微波土豆泥、微波燕麦粥、微波金针菇 |
 | 空气炸锅 | 蒜香鸡翅、烤红薯、烤吐司、烤薯角 |
-| 免开火 | 凉拌黄瓜、火腿芝士三明治、酸奶水果碗 |
+| 免开火 | 凉拌黄瓜、火腿芝士三明治、酸奶水果碗、皮蛋豆腐 |
 
 ## 校验
 
@@ -109,7 +109,7 @@ CI 在每次 push / PR 自动跑这两个脚本。
 
 - Phase 1 骨架 + 手绘插画样张（已完成）
 - Phase 2 首批 12 道 + 上线 GitHub Pages（已完成）
-- Phase 3 扩到 24 道（已完成）
+- Phase 3 扩到 24 → 30 道（已完成）
 - Phase 4 打印版、双语 README、冰箱食材点选反查（已完成）
 - 场景由首页「场景」筛选覆盖
 - v1.1.0 为大量菜品准备：多选筛选、排序、分批显示、URL 状态、详情内上一道/下一道（已完成）
@@ -127,7 +127,7 @@ CI 在每次 push / PR 自动跑这两个脚本。
 A minimal recipe collection: one tool, at most 6 ingredients, 20 minutes hands-on, at most 5 steps — with hand-drawn inline SVG illustrations.
 
 - Live: https://gtx950l.github.io/easy-cook/
-- 24 recipes across 7 tools (rice cooker, wok, soup pot, frying pan, microwave, air fryer, no-cook)
+- 30 recipes across 7 tools (rice cooker, wok, soup pot, frying pan, microwave, air fryer, no-cook)
 - Every recipe has a one-line pitfall note
 - Validate data: `node scripts/check-recipes.js`
 - License: MIT
