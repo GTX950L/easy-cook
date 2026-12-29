@@ -28,7 +28,7 @@
 - README「每页 12 道」→ 24 道（与 `PAGE` 一致）
 - 404 页主色 `#E8553E` → `#C7402B`（与站点 `--tomato` 一致）
 - 搜索框补 `<label>`；修复「不辣」被搜「辣」命中、冰箱食材被重渲染吞点击等问题
-- 数据拆分：插画移出 `data/recipes.js` 到 `data/art.js`（`defer` 加载），首屏解析体积 324 KB → 约 70 KB
+- 数据拆分：插画移出 `data/recipes.js` 到 `data/art.js`（`defer` 加载），首屏解析体积 324 KB → 84 KB（gzip 45 KB → 15 KB）
 
 ## [2.0.0] — 2026-12-29
 
