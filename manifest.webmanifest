@@ -1,6 +1,9 @@
 {
   "name": "一口锅 · 简单做饭",
   "short_name": "一口锅",
+  "description": "一件厨具、六样食材、二十分钟的家常菜：112 道手绘风极简菜谱，带辣度、难度、热量与成本。",
+  "lang": "zh-CN",
+  "scope": "./",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#FAF6EE",

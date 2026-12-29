@@ -1,0 +1,35 @@
+name: 做菜反馈
+description: 某道菜做失败了 / 步骤看不懂 / 和实际做出来不一样
+title: "[反馈] "
+labels: [feedback]
+body:
+  - type: input
+    id: recipe
+    attributes:
+      label: 哪道菜
+      placeholder: 菜名或 id，如 麻婆豆腐 / mapo-tofu
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: 做出来怎么样
+      options:
+        - 翻车了 / 没做成
+        - 还行，但可以改进
+        - 好吃，会再做（只是想夸一句）
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体哪里不对
+      description: 越具体越好：第几步、火候、用量、设备差异、实际用了多久…
+      placeholder: 例如：微波高火 2 分钟后蛋花还没凝固；我家微波炉是 900W…
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 你用的厨具 / 设备（可选）
+      placeholder: 例如：700W 微波炉 / 2L 空气炸锅 / 宿舍电磁炉

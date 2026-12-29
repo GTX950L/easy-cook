@@ -1,0 +1,17 @@
+{
+  "name": "easy-cook",
+  "version": "3.0.0",
+  "private": true,
+  "description": "一口锅 · easy-cook：一件厨具、六样食材、二十分钟的家常菜（纯静态单页菜谱）",
+  "license": "MIT",
+  "scripts": {
+    "check": "node scripts/check-recipes.js && node scripts/check-ui.js && node scripts/check-render.js && node scripts/gen-static.js --check",
+    "check:data": "node scripts/check-recipes.js",
+    "check:ui": "node scripts/check-ui.js",
+    "check:render": "node scripts/check-render.js",
+    "gen:static": "node scripts/gen-static.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

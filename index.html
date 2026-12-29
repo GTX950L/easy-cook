@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一口锅 · 简单做饭</title>
-<meta name="description" content="一件厨具、六样食材、二十分钟的家常菜。100 道手绘风极简菜谱，不用复杂厨具。">
+<meta name="description" content="一件厨具、六样食材、二十分钟的家常菜。112 道手绘风极简菜谱，带辣度、难度、热量与成本，还有一周菜单和一键采购清单。">
 <meta name="theme-color" content="#FAF6EE">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:title" content="一口锅 · 简单做饭">
-<meta property="og:description" content="一件厨具、六样食材、二十分钟的家常菜。">
+<meta property="og:description" content="一件厨具、六样食材、二十分钟的家常菜。112 道手绘风极简菜谱。">
 <meta property="og:url" content="https://gtx950l.github.io/easy-cook/">
 <meta property="og:image" content="https://gtx950l.github.io/easy-cook/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -42,11 +42,11 @@
     -webkit-font-smoothing:antialiased;
   }
   body.lock{overflow:hidden}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  button{font-family:inherit}
+  button:focus-visible, input:focus-visible, summary:focus-visible{outline:2px solid var(--tomato);outline-offset:2px}
 
-  header{
-    text-align:center;
-    padding:56px 20px 28px;
-  }
+  header{text-align:center;padding:56px 20px 28px}
   h1{
     font-family:var(--hand);
     font-size:56px;
@@ -56,54 +56,20 @@
     color:var(--ink);
   }
   h1 .dot{color:var(--tomato)}
-  .sub{
-    margin:10px 0 0;
-    color:var(--ink-soft);
-    font-size:15px;
-    letter-spacing:1px;
-  }
+  .sub{margin:10px 0 0;color:var(--ink-soft);font-size:15px;letter-spacing:1px}
 
-  main{
-    max-width:1080px;
-    margin:0 auto;
-    padding:0 20px 72px;
-  }
+  main{max-width:1080px;margin:0 auto;padding:0 20px 72px}
 
-  .controls{
-    display:flex;
-    gap:12px;
-    max-width:560px;
-    margin:0 auto 18px;
-  }
+  .controls{display:flex;gap:12px;max-width:560px;margin:0 auto 14px}
   #search{
-    flex:1;
-    min-width:0;
-    padding:13px 18px;
-    border:1.5px solid var(--line);
-    border-radius:999px;
-    background:var(--card);
-    color:var(--ink);
-    font-size:15px;
-    font-family:var(--sans);
-    outline:none;
-    transition:border-color .2s;
+    flex:1;min-width:0;padding:13px 18px;border:1.5px solid var(--line);border-radius:999px;
+    background:var(--card);color:var(--ink);font-size:15px;font-family:var(--sans);outline:none;transition:border-color .2s;
   }
   #search::placeholder{color:var(--ink-soft)}
   #search:focus{border-color:var(--tomato)}
   #random{
-    width:160px;
-    padding:13px 0;
-    border:1.5px solid var(--ink);
-    border-radius:999px;
-    background:var(--ink);
-    color:#FFFDF8;
-    font-size:15px;
-    font-family:var(--sans);
-    cursor:pointer;
-    white-space:nowrap;
-    text-align:center;
-    overflow:hidden;
-    text-overflow:ellipsis;
+    width:160px;padding:13px 0;border:1.5px solid var(--ink);border-radius:999px;background:var(--ink);color:#FFFDF8;
+    font-size:15px;cursor:pointer;white-space:nowrap;text-align:center;overflow:hidden;text-overflow:ellipsis;
     transition:transform .15s, opacity .2s, background .2s, border-color .2s;
   }
   #random:hover{transform:translateY(-1px)}
@@ -111,330 +77,246 @@
   #random.rolling{background:var(--tomato);border-color:var(--tomato)}
   #random:disabled{cursor:default;transform:none}
 
-  .filters{
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-    margin-bottom:18px;
+  /* 快捷入口 */
+  .quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;max-width:760px;margin:0 auto 16px}
+  .quick-label{font-size:12px;color:var(--ink-soft);letter-spacing:2px}
+  .qchip{
+    padding:6px 14px;border:1.5px dashed var(--line);border-radius:999px;background:transparent;color:var(--ink-soft);
+    font-size:13px;cursor:pointer;transition:all .15s;
   }
-  .filter-group{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-  }
-  .filter-label{
-    font-size:12px;
-    color:var(--ink-soft);
-    letter-spacing:2px;
-    margin-right:2px;
-    white-space:nowrap;
-  }
+  .qchip:hover{border-color:var(--tomato);color:var(--tomato)}
+  .qchip.active{border-style:solid;border-color:var(--tomato);color:var(--tomato);background:#FDF3EC}
+
+  .filters{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+  .filter-group{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+  .filter-label{font-size:12px;color:var(--ink-soft);letter-spacing:2px;margin-right:2px;white-space:nowrap}
   .chip{
-    padding:7px 18px;
-    border:1.5px solid var(--line);
-    border-radius:999px;
-    background:var(--card);
-    color:var(--ink-soft);
-    font-size:14px;
-    font-family:var(--sans);
-    cursor:pointer;
-    transition:all .18s;
+    padding:6px 15px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft);
+    font-size:13.5px;cursor:pointer;transition:all .18s;
   }
   .chip:hover{border-color:var(--tomato);color:var(--tomato)}
-  .chip.active{
-    background:var(--tomato);
-    border-color:var(--tomato);
-    color:#FFFDF8;
-  }
+  .chip.active{background:var(--tomato);border-color:var(--tomato);color:#FFFDF8}
+  .chip.small{padding:4px 12px;font-size:13px}
+  .filter-more{display:flex;flex-direction:column;gap:8px}
+  .more-filter-btn{display:none}
 
-  .noscript{
-    max-width:560px;
-    margin:0 auto 18px;
-    padding:12px 16px;
-    background:#FDF3EC;
-    border-left:4px solid var(--tomato);
-    border-radius:0 12px 12px 0;
-    font-size:14px;
-  }
+  .noscript{max-width:560px;margin:0 auto 18px;padding:12px 16px;background:#FDF3EC;border-left:4px solid var(--tomato);border-radius:0 12px 12px 0;font-size:14px}
   .noscript a{color:var(--tomato)}
-  .pantry{
-    max-width:640px;
-    margin:0 auto 16px;
-    border:1.5px solid var(--line);
-    border-radius:14px;
-    background:var(--card);
-  }
-  .pantry summary{
-    cursor:pointer;
-    padding:10px 16px;
-    font-size:13.5px;
-    color:var(--ink-soft);
-    list-style:none;
-    text-align:center;
-  }
+  .pantry{max-width:680px;margin:0 auto 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+  .pantry summary{cursor:pointer;padding:10px 16px;font-size:13.5px;color:var(--ink-soft);list-style:none;text-align:center}
   .pantry summary::-webkit-details-marker{display:none}
   .pantry summary::before{content:"+ ";color:var(--tomato)}
   .pantry[open] summary::before{content:"− "}
-  .pantry-chips{padding:4px 14px 14px}
+  .pantry-chips{padding:4px 14px 8px}
+  .pantry-add{padding:2px 16px 14px;text-align:center}
+  .pantry-add input{
+    width:100%;max-width:340px;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;
+    font-size:13px;color:var(--ink);font-family:var(--sans);
+  }
+  .pantry-add input::placeholder{color:var(--ink-soft)}
+  .pantry-hint{display:block;margin-top:6px;font-size:12px;color:var(--ink-soft)}
+
   .count-line{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:8px 12px;
-    margin:0 0 22px;
-    color:var(--ink-soft);
-    font-size:13px;
-    min-height:1.2em;
+    display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 20px;
+    color:var(--ink-soft);font-size:13px;min-height:1.2em;
   }
-  .text-btn{
-    border:none;
-    background:none;
-    padding:0;
-    font-family:var(--sans);
-    font-size:13px;
-    color:var(--tomato);
-    cursor:pointer;
-    text-decoration:underline;
-  }
+  .text-btn{border:none;background:none;padding:0;font-family:var(--sans);font-size:13px;color:var(--tomato);cursor:pointer;text-decoration:underline}
   .text-btn:hover{opacity:.8}
   .more-wrap{text-align:center;margin-top:26px}
-  .more{
-    padding:11px 26px;
-    border:1.5px solid var(--line);
-    border-radius:999px;
-    background:var(--card);
-    color:var(--ink-soft);
-    font-size:14px;
-    font-family:var(--sans);
-    cursor:pointer;
-    transition:border-color .15s, color .15s;
-  }
+  .more{padding:11px 26px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft);font-size:14px;cursor:pointer;transition:border-color .15s, color .15s}
   .more:hover{border-color:var(--tomato);color:var(--tomato)}
 
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));
-    gap:24px;
-  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:24px}
   .card{
-    position:relative;
-    background:var(--card);
-    border:1px solid var(--line-soft);
-    border-radius:18px;
-    overflow:hidden;
-    cursor:pointer;
-    box-shadow:0 4px 16px rgba(90,76,50,.07);
-    transition:transform .2s, box-shadow .2s;
-    content-visibility:auto;
-    contain-intrinsic-size:auto 340px;
+    position:relative;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;
+    cursor:pointer;box-shadow:0 4px 16px rgba(90,76,50,.07);transition:transform .2s, box-shadow .2s;
+    content-visibility:auto;contain-intrinsic-size:auto 340px;
   }
-  .card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 10px 26px rgba(90,76,50,.13);
-  }
-  .card-open{
-    display:block;
-    width:100%;
-    border:none;
-    background:none;
-    margin:0;
-    padding:0;
-    font:inherit;
-    color:inherit;
-    text-align:left;
-    cursor:pointer;
-  }
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 26px rgba(90,76,50,.13)}
+  .card-open{display:block;width:100%;border:none;background:none;margin:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
   .card-open:focus-visible{outline:2px solid var(--tomato);outline-offset:-3px;border-radius:18px}
   .fav{
-    position:absolute;
-    top:10px;right:10px;
-    width:34px;height:34px;
-    border:none;
-    border-radius:50%;
-    background:rgba(255,253,248,.92);
-    color:#8A7E68;
-    font-size:17px;
-    line-height:1;
-    cursor:pointer;
-    box-shadow:0 2px 6px rgba(90,76,50,.15);
-    transition:color .15s, transform .15s;
-    z-index:1;
+    position:absolute;top:10px;right:10px;width:34px;height:34px;border:none;border-radius:50%;
+    background:rgba(255,253,248,.92);color:#8A7E68;font-size:17px;line-height:1;cursor:pointer;
+    box-shadow:0 2px 6px rgba(90,76,50,.15);transition:color .15s, transform .15s;z-index:1;
   }
   .fav:hover{transform:scale(1.1);color:var(--tomato)}
   .fav.on{color:var(--tomato)}
-  .art{display:block;line-height:0}
+  .art{display:block;line-height:0;background:#F3EDE0}
   .art svg{display:block;width:100%;height:auto}
   .body{display:block;padding:16px 18px 18px}
-  .card-title{
-    display:block;
-    margin:0 0 8px;
-    font-family:var(--hand);
-    font-size:24px;
-    font-weight:600;
-    line-height:1.3;
-    letter-spacing:1px;
-    color:var(--ink);
-  }
-  .meta{
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px 14px;
-    font-size:13px;
-    color:var(--ink-soft);
-  }
+  .card-title{display:block;margin:0 0 8px;font-family:var(--hand);font-size:24px;font-weight:600;line-height:1.3;letter-spacing:1px;color:var(--ink)}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--ink-soft)}
   .meta span{display:inline-flex;align-items:center;gap:4px}
-  .meta span::before{
-    content:"";
-    width:6px;height:6px;
-    border-radius:50%;
-    background:var(--line);
-  }
+  .meta span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
   .meta span:first-child::before{background:var(--tomato)}
   .meta span:nth-child(2)::before{background:var(--green)}
+  .card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .mini-tag{font-size:11.5px;line-height:1.5;padding:1px 8px;border-radius:999px;background:#F6F0E1;color:var(--ink-soft)}
+  .mini-tag.spicy{background:#FDEBE6;color:var(--tomato)}
+  .mini-tag.veg{background:#EBF3E1;color:#3F6B22}
 
-  .empty{
-    text-align:center;
-    color:var(--ink-soft);
-    padding:60px 0;
-    font-size:15px;
-  }
+  .empty{text-align:center;color:var(--ink-soft);padding:60px 0;font-size:15px}
+  .near-wrap{margin-top:34px}
+  .near-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin:0 0 14px;padding-left:12px;border-left:4px solid var(--green);font-size:17px}
+  .near-head small{font-size:12.5px;color:var(--ink-soft);font-weight:400}
 
-  .modal{
-    position:fixed;
-    inset:0;
-    z-index:50;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px;
-    background:rgba(58,51,43,.45);
-  }
+  .modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(58,51,43,.45)}
   .modal[hidden]{display:none}
-  .sheet{
-    position:relative;
-    width:100%;
-    max-width:640px;
-    max-height:88vh;
-    overflow-y:auto;
-    background:var(--card);
-    border-radius:20px;
-    padding:0 0 28px;
-    box-shadow:0 24px 60px rgba(40,32,18,.3);
-  }
+  #panel{z-index:60}
+  .sheet{position:relative;width:100%;max-width:640px;max-height:88vh;overflow-y:auto;background:var(--card);border-radius:20px;padding:0 0 28px;box-shadow:0 24px 60px rgba(40,32,18,.3)}
   .close{
-    position:absolute;
-    top:14px;right:14px;
-    width:38px;height:38px;
-    border:none;
-    border-radius:50%;
-    background:rgba(255,253,248,.92);
-    color:var(--ink);
-    font-size:20px;
-    line-height:1;
-    cursor:pointer;
-    box-shadow:0 2px 8px rgba(0,0,0,.12);
+    position:absolute;top:14px;right:14px;width:38px;height:38px;border:none;border-radius:50%;
+    background:rgba(255,253,248,.92);color:var(--ink);font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2;
   }
   .close:hover{background:#fff}
-  .detail-art{line-height:0;border-radius:20px 20px 0 0;overflow:hidden}
+  .detail-art{line-height:0;border-radius:20px 20px 0 0;overflow:hidden;background:#F3EDE0}
   .detail-art svg{display:block;width:100%;height:auto}
   .detail-inner{padding:22px 28px 0}
-  .detail-inner h2{
-    margin:0 0 6px;
-    font-family:var(--hand);
-    font-size:34px;
-    font-weight:600;
-    letter-spacing:1px;
-  }
-  .detail-meta{
-    margin:0 0 16px;
-    color:var(--ink-soft);
-    font-size:13.5px;
-  }
-  .detail-actions{display:flex;gap:10px;margin:0 0 6px}
-  .act{
-    padding:7px 14px;
-    border:1.5px solid var(--line);
-    border-radius:999px;
-    background:var(--card);
-    color:var(--ink-soft);
-    font-size:13px;
-    font-family:var(--sans);
-    cursor:pointer;
-  }
+  .detail-inner h2{margin:0 0 6px;font-family:var(--hand);font-size:34px;font-weight:600;letter-spacing:1px}
+  .detail-meta{margin:0 0 10px;color:var(--ink-soft);font-size:13.5px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .bd{font-size:12px;line-height:1.6;padding:2px 10px;border-radius:999px;background:#F6F0E1;color:var(--ink-soft);white-space:nowrap}
+  .bd.spicy{background:#FDEBE6;color:var(--tomato)}
+  .bd.veg{background:#EBF3E1;color:#3F6B22}
+  .bd.money{background:#EAF1FF;color:#1D4ED8}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+  .act{padding:7px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft);font-size:13px;cursor:pointer;transition:all .15s}
   .act:not(:disabled):hover{border-color:var(--tomato);color:var(--tomato)}
   .act:disabled{opacity:.4;cursor:default}
+  .act.primary{background:var(--tomato);border-color:var(--tomato);color:#FFFDF8;font-weight:600}
+  .act.primary:hover{background:#B03624;border-color:#B03624;color:#FFFDF8}
+  .act.on{background:#FDF3EC;border-color:var(--tomato);color:var(--tomato)}
+  .notice{margin:12px 0 0;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.6}
+  .notice.prep{background:#FFF8E6;border-left:4px solid var(--egg);color:#6B4E00}
+  .notice.lunch{background:#EEF6EA;border-left:4px solid var(--green);color:#33551F}
+  .notice.tip{background:#F6F2E9;border-left:4px solid var(--line);color:var(--ink-soft)}
+  .notice.safe{background:#FDEDE9;border-left:4px solid var(--tomato);color:#7A2416}
+  .notice b{font-weight:700}
+  .notice small{color:inherit;opacity:.85}
   .detail-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;padding-top:16px;border-top:1px dashed var(--line-soft)}
   .nav-pos{font-size:12.5px;color:var(--ink-soft);letter-spacing:1px}
-  .detail-inner h4{
-    margin:22px 0 10px;
-    font-size:14px;
-    letter-spacing:2px;
-    color:var(--ink-soft);
-    font-weight:600;
-  }
-  ul.ing{
-    list-style:none;
-    margin:0;
-    padding:0;
-    border:1px solid var(--line-soft);
-    border-radius:12px;
-    overflow:hidden;
-  }
-  ul.ing li{
-    display:flex;
-    justify-content:space-between;
-    gap:16px;
-    padding:10px 14px;
-    font-size:14.5px;
-    border-bottom:1px dashed var(--line-soft);
-  }
+  .detail-inner h4{margin:22px 0 10px;font-size:14px;letter-spacing:2px;color:var(--ink-soft);font-weight:600}
+  ul.ing{list-style:none;margin:0;padding:0;border:1px solid var(--line-soft);border-radius:12px;overflow:hidden}
+  ul.ing li{display:flex;justify-content:space-between;gap:16px;padding:10px 14px;font-size:14.5px;border-bottom:1px dashed var(--line-soft)}
   ul.ing li:last-child{border-bottom:none}
   ul.ing li span:last-child{color:var(--ink-soft)}
   ul.ing li.season{background:#FBF7EC;font-size:13.5px}
-  ol.steps{
-    margin:0;
-    padding-left:22px;
-    font-size:14.5px;
-  }
+  ol.steps{margin:0;padding-left:22px;font-size:14.5px}
   ol.steps li{margin-bottom:8px;padding-left:4px}
   ol.steps li::marker{color:var(--tomato);font-weight:700}
-  .pitfall{
-    margin-top:24px;
-    padding:14px 16px;
-    background:#FDF3EC;
-    border-left:4px solid var(--tomato);
-    border-radius:0 12px 12px 0;
-  }
-  .pitfall strong{
-    display:block;
-    font-size:13px;
-    color:var(--tomato);
-    letter-spacing:1px;
-    margin-bottom:4px;
-  }
+  .pitfall{margin-top:24px;padding:14px 16px;background:#FDF3EC;border-left:4px solid var(--tomato);border-radius:0 12px 12px 0}
+  .pitfall strong{display:block;font-size:13px;color:var(--tomato);letter-spacing:1px;margin-bottom:4px}
   .pitfall p{margin:0;font-size:14.5px}
+  .leftover{margin-top:10px;font-size:13px;color:var(--ink-soft);line-height:1.9}
+  .leftover b{color:var(--ink)}
+  .leftover button{border:none;background:#F6F0E1;color:var(--ink);border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;font-size:12.5px;cursor:pointer}
+  .leftover button:hover{background:#FDF3EC;color:var(--tomato)}
+  .glossary-link{margin-top:14px;font-size:12.5px;color:var(--ink-soft)}
+  .fb{margin-top:20px;padding:12px 14px;border:1px solid var(--line-soft);border-radius:12px;background:#FCF9F1}
+  .fb-q{font-size:13px;color:var(--ink-soft);margin:0 0 8px}
+  .fb-row{display:flex;flex-wrap:wrap;gap:8px}
+  .fb-btn{padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:13px;cursor:pointer}
+  .fb-btn:hover{border-color:var(--tomato);color:var(--tomato)}
+  .fb-btn.on{background:var(--tomato);border-color:var(--tomato);color:#FFFDF8}
+  .fb-note{font-size:12.5px;color:var(--ink-soft);margin:8px 0 0}
+  .fb-note a{color:var(--tomato)}
+
+  /* 开火模式 */
+  .cook{position:fixed;inset:0;z-index:70;background:var(--paper);display:flex;flex-direction:column}
+  .cook[hidden]{display:none}
+  .cook-head{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line-soft);background:var(--card)}
+  .cook-title{flex:1;font-family:var(--hand);font-size:20px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cook-progress{font-size:13px;color:var(--ink-soft);white-space:nowrap}
+  .cook-exit{padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink-soft);font-size:13px;cursor:pointer}
+  .cook-body{flex:1;overflow-y:auto;padding:26px 20px 10px;display:flex;flex-direction:column;align-items:center}
+  .cook-dots{display:flex;gap:8px;margin-bottom:22px}
+  .cook-dot{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink-soft);font-size:12px;cursor:pointer;line-height:22px;text-align:center;padding:0}
+  .cook-dot.on{background:var(--tomato);border-color:var(--tomato);color:#FFFDF8}
+  .cook-dot.done{background:#EBF3E1;border-color:var(--green);color:#3F6B22}
+  .cook-step{max-width:640px;font-size:26px;line-height:1.6;font-weight:500;text-align:center;color:var(--ink);min-height:3em}
+  .cook-extra{max-width:600px;margin-top:16px;font-size:14px;color:var(--ink-soft);text-align:center}
+  .cook-timers{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+  .timer-btn{padding:10px 18px;border-radius:999px;border:1.5px solid var(--tomato);background:var(--card);color:var(--tomato);font-size:14.5px;font-weight:600;cursor:pointer}
+  .timer-btn:hover{background:#FDF3EC}
+  .timer-display{margin-top:18px;text-align:center}
+  .timer-display[hidden]{display:none}
+  .timer-num{font-size:54px;font-weight:700;letter-spacing:2px;color:var(--ink);font-variant-numeric:tabular-nums}
+  .timer-num.run{color:var(--tomato)}
+  .timer-num.ring{animation:blink .6s ease-in-out 4}
+  @keyframes blink{50%{opacity:.25}}
+  .timer-ctrl{display:flex;justify-content:center;gap:10px;margin-top:8px}
+  .cook-foot{display:flex;justify-content:space-between;gap:12px;padding:14px 18px 22px;background:var(--card);border-top:1px solid var(--line-soft)}
+  .cook-nav{flex:1;max-width:220px;padding:13px 0;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;cursor:pointer}
+  .cook-nav:disabled{opacity:.35;cursor:default}
+  .cook-nav.primary{background:var(--tomato);border-color:var(--tomato);color:#FFFDF8;font-weight:600}
+
+  /* 面板（周菜单 / 分享卡） */
+  .panel-inner{padding:26px 26px 0}
+  .panel-inner h3{margin:0 0 4px;font-family:var(--hand);font-size:26px;font-weight:600}
+  .panel-sub{margin:0 0 16px;font-size:13px;color:var(--ink-soft)}
+  .panel-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+  .menu-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line-soft)}
+  .menu-item:last-child{border-bottom:none}
+  .menu-item .mi-main{flex:1;min-width:0}
+  .menu-item .mi-name{font-size:14.5px;font-weight:600}
+  .menu-item .mi-meta{font-size:12px;color:var(--ink-soft)}
+  .menu-item button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:12px;padding:3px 10px;cursor:pointer;color:var(--ink-soft)}
+  .menu-item button:hover{border-color:var(--tomato);color:var(--tomato)}
+  .menu-empty{padding:14px 0;color:var(--ink-soft);font-size:13.5px}
+  .shop-title{margin:20px 0 6px;font-size:14px;color:var(--ink-soft);letter-spacing:1.5px;font-weight:600}
+  .shop-group{margin:0 0 12px}
+  .shop-group h5{margin:0 0 4px;font-size:13px;color:var(--tomato);letter-spacing:1px}
+  .shop-group ul{list-style:none;margin:0;padding:0}
+  .shop-group li{font-size:13.5px;padding:3px 0;border-bottom:1px dotted var(--line-soft);display:flex;gap:8px;flex-wrap:wrap}
+  .shop-group li b{font-weight:600}
+  .shop-group li span{color:var(--ink-soft)}
+  .shop-note{font-size:12px;color:var(--ink-soft);margin:4px 0 0}
+  .share-wrap{margin:14px 0 4px;text-align:center}
+  .share-wrap canvas{max-width:100%;border-radius:14px;box-shadow:0 6px 20px rgba(60,45,20,.15);background:#fff}
+
+  /* 新手小抄 */
+  details.help{max-width:860px;margin:40px auto 0;border:1.5px solid var(--line);border-radius:14px;background:var(--card)}
+  details.help summary{cursor:pointer;padding:12px 18px;font-size:13.5px;color:var(--ink-soft);list-style:none;text-align:center}
+  details.help summary::-webkit-details-marker{display:none}
+  details.help summary::before{content:"+ ";color:var(--tomato)}
+  details.help[open] summary::before{content:"− "}
+  .help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 20px;padding:4px 22px 18px;font-size:13px;color:var(--ink)}
+  .help-grid h5{margin:8px 0 4px;font-size:12.5px;letter-spacing:1.5px;color:var(--tomato)}
+  .help-grid ul{list-style:none;margin:0;padding:0}
+  .help-grid li{padding:3px 0;border-bottom:1px dotted var(--line-soft);line-height:1.6}
+  .help-grid li b{font-weight:600}
+  .help-grid li span{color:var(--ink-soft)}
+  .foot-links{text-align:center;font-size:12.5px;color:var(--ink-soft);margin:22px 0 0}
+  .foot-links a{color:var(--ink-soft)}
 
   @media (max-width:600px){
-    header{padding:36px 16px 20px}
-    h1{font-size:42px}
-    .controls{flex-direction:column}
+    header{padding:26px 16px 12px}
+    h1{font-size:38px}
+    .controls{flex-direction:column;margin-bottom:10px}
     #random{width:100%}
+    .quick{margin-bottom:10px}
+    .pantry{margin-bottom:10px}
     .detail-inner{padding:18px 18px 0}
     .sheet{max-height:92vh}
+    .help-grid{grid-template-columns:1fr}
+    .cook-step{font-size:22px}
+    .filters:not(.show-more) .filter-more{display:none}
+    .more-filter-btn{display:inline-block;margin:2px auto 0;padding:6px 14px;border:1.5px dashed var(--line);border-radius:999px;background:none;color:var(--ink-soft);font-size:13px;cursor:pointer}
+    .more-filter-btn:hover{border-color:var(--tomato);color:var(--tomato)}
   }
 
   @media print{
     body{background:#fff}
-    .controls,.filters,.count-line,.empty,.fav,.close,.detail-actions,.detail-nav,.more-wrap{display:none!important}
+    .controls,.filters,.quick,.count-line,.empty,.fav,.close,.detail-actions,.detail-nav,.more-wrap,.pantry,.help,.foot-links,.near-wrap,.notice,.fb{display:none!important}
+    #panel,.cook{display:none!important}
     .grid{grid-template-columns:repeat(3,1fr);gap:12px}
     .card{box-shadow:none;transform:none!important;break-inside:avoid;content-visibility:visible}
     body.lock header, body.lock main{display:none}
     body.lock .modal{position:static;inset:auto;display:block;background:none;padding:0}
     body.lock .modal[hidden]{display:none}
     body.lock .sheet{max-height:none;overflow:visible;box-shadow:none;border-radius:0;max-width:100%}
+    body.lock .detail-inner{padding-top:12px}
   }
 </style>
 </head>
@@ -447,7 +329,8 @@
 
 <main>
   <div class="controls">
-    <input id="search" type="search" placeholder="搜食材，多个用空格隔开，如 鸡蛋 番茄" autocomplete="off">
+    <label class="sr-only" for="search">搜索菜谱（菜名、食材或口味）</label>
+    <input id="search" type="search" placeholder="搜食材或菜名，空格隔开多个，如 鸡蛋 番茄" autocomplete="off">
     <button id="random" type="button">今天吃什么</button>
   </div>
 
@@ -455,20 +338,80 @@
     <p class="noscript">这个页面需要 JavaScript 才能展示菜谱。也可以直接打开 <a href="https://github.com/GTX950L/easy-cook">GitHub 仓库</a> 看数据文件。</p>
   </noscript>
 
+  <div class="quick" id="quick">
+    <span class="quick-label">快捷</span>
+    <button class="qchip" type="button" data-quick="first" aria-pressed="false">第一次做饭</button>
+    <button class="qchip" type="button" data-quick="ten" aria-pressed="false">今晚 10 分钟</button>
+    <button class="qchip" type="button" data-quick="lunch" aria-pressed="false">明天带饭</button>
+    <button class="qchip" type="button" data-quick="fireless" aria-pressed="false">不开火</button>
+  </div>
+
   <details class="pantry" id="pantry-box">
-    <summary>冰箱里有什么？点选食材反查</summary>
+    <summary>冰箱里有什么？点选食材反查（差 1 样也能做）</summary>
     <div class="filter-group pantry-chips" id="pantry"></div>
+    <div class="pantry-add">
+      <input id="pantry-input" list="ing-list" placeholder="没有？输入食材名（如 豆腐），回车添加" autocomplete="off" aria-label="输入冰箱里的食材">
+      <datalist id="ing-list"></datalist>
+      <span class="pantry-hint">选中的食材会出现在上面；菜里差 1 样时，会列在结果下方「差 1 样也能做」</span>
+    </div>
   </details>
 
   <div class="filters" id="filters"></div>
   <p class="count-line">
     <span id="count"></span>
-    <button class="text-btn" id="sort-btn" type="button" aria-pressed="false">按耗时排序</button>
+    <button class="text-btn" id="sort-btn" type="button" aria-pressed="false">排序：默认</button>
+    <button class="text-btn" id="menu-btn" type="button">本周菜单 · 0</button>
     <button class="text-btn" id="clear" type="button" hidden>清除筛选</button>
   </p>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>没有匹配的菜。少选一个条件，或换个食材试试。</p>
+  <div class="near-wrap" id="near-wrap" hidden></div>
   <div class="more-wrap"><button class="more" id="more" type="button" hidden></button></div>
+
+  <details class="help" id="help">
+    <summary>新手小抄：一勺是多少 · 陌生术语 · 设备与安全</summary>
+    <div class="help-grid">
+      <div>
+        <h5>常用换算</h5>
+        <ul>
+          <li><b>1 勺</b>（喝汤的瓷勺）<span>≈ 15 毫升 / 15 克（油、生抽、醋）</span></li>
+          <li><b>半勺</b><span>≈ 7–8 毫升</span></li>
+          <li><b>1 碗水</b><span>≈ 250 毫升（普通饭碗）</span></li>
+          <li><b>1 杯米</b><span>≈ 150 克（电饭煲量杯）</span></li>
+          <li><b>1 小把</b><span>≈ 30 克叶菜 / 10 克菌菇干货</span></li>
+          <li><b>一小撮</b><span>≈ 1 克（拇指和食指捏一下）</span></li>
+        </ul>
+      </div>
+      <div>
+        <h5>陌生术语</h5>
+        <ul>
+          <li><b>断生</b><span>食材刚熟：颜色变深、没了生味，但还有脆感</span></li>
+          <li><b>收汁</b><span>开着盖继续煮，让汤汁变浓、挂在食材上</span></li>
+          <li><b>勾芡 / 水淀粉</b><span>淀粉加冷水调匀倒进锅里，让汤变稠</span></li>
+          <li><b>滚刀块</b><span>边切边滚动食材，切成不规则的大块，不容易煮烂</span></li>
+          <li><b>泡发</b><span>干木耳 / 干香菇放冷水泡开：一般 30 分钟</span></li>
+          <li><b>焯水</b><span>开水里烫一下再捞出——本店门槛禁止这一步，菜谱里都不用</span></li>
+        </ul>
+      </div>
+      <div>
+        <h5>设备与安全</h5>
+        <ul>
+          <li><b>微波炉</b><span>时间按 700W 写；800–1000W 用 0.8 倍时间，500–600W 用 1.2 倍。中途停一下搅匀更均匀</span></li>
+          <li><b>微波炉禁放</b><span>金属、锡纸、密封盒、带壳鸡蛋、整颗蛋（要先打散）、油炸食物；保鲜膜要扎孔</span></li>
+          <li><b>空气炸锅</b><span>2–3L 小容量请分两批、别堆叠；没写预热可直接烤、加 2 分钟；不同品牌温差大，最后 2 分钟拉开看一眼</span></li>
+          <li><b>电饭煲</b><span>蒸蛋 / 蒸南瓜 / 蒸芋头要用蒸架；没有蒸架可把碗放在内胆里、底下垫两根筷子或倒扣一个小碟；「煮饭键」跳闸约 20–50 分钟</span></li>
+          <li><b>炒锅 / 汤锅 / 平底锅</b><span>默认燃气灶；电磁炉要平底且带磁（圆底炒锅不能用）；开窗通风</span></li>
+          <li><b>通用</b><span>生熟案板分开；鸡肉猪肉要全熟（中心无粉色、筷子能扎透）；油锅起火盖锅盖，别泼水</span></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <p class="foot-links">
+    <a href="https://github.com/GTX950L/easy-cook" target="_blank" rel="noopener">GitHub 仓库</a> ·
+    <a href="https://github.com/GTX950L/easy-cook/issues/new?labels=feedback" target="_blank" rel="noopener">反馈问题 / 推荐新菜</a> ·
+    MIT License
+  </p>
 </main>
 
 <div class="modal" id="modal" hidden>
@@ -478,122 +421,301 @@
   </div>
 </div>
 
+<div class="modal" id="panel" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="面板">
+    <button class="close" id="panel-close" type="button" aria-label="关闭">×</button>
+    <div id="panel-body"></div>
+  </div>
+</div>
+
+<div class="cook" id="cook" hidden role="dialog" aria-modal="true" aria-labelledby="cook-title">
+  <div class="cook-head">
+    <button class="cook-exit" id="cook-close" type="button">退出</button>
+    <div class="cook-title" id="cook-title"></div>
+    <div class="cook-progress" id="cook-progress"></div>
+  </div>
+  <div class="cook-body">
+    <div class="cook-dots" id="cook-dots"></div>
+    <div class="cook-step" id="cook-step"></div>
+    <div class="cook-extra" id="cook-extra"></div>
+    <div class="cook-timers" id="cook-timers"></div>
+    <div class="timer-display" id="timer-display" hidden>
+      <div class="timer-num" id="timer-num" role="timer" aria-live="off">00:00</div>
+      <div class="timer-ctrl">
+        <button class="act" id="timer-cancel" type="button">取消计时</button>
+      </div>
+    </div>
+  </div>
+  <div class="cook-foot">
+    <button class="cook-nav" id="cook-prev" type="button">← 上一步</button>
+    <button class="cook-nav primary" id="cook-next" type="button">下一步 →</button>
+  </div>
+</div>
+
 <script src="data/recipes.js"></script>
+<script defer src="data/art.js"></script>
 <script>
 (function(){
   var PAGE = 24;
-  var state = { q: "", tools: [], scenes: [], time: "全部", favOnly: false, pantry: [], sort: "default" };
+  var state = {
+    q: "", tools: [], scenes: [], time: "全部", amax: "", level: "", spicy: "",
+    vegan: false, lowcal: false, highpro: false, favOnly: false, pantry: [], sort: "default"
+  };
   var limit = PAGE;
-  var currentDetail = { list: [], idx: -1 };
+  var currentDetail = { list: [], idx: -1, id: null };
+  var menu = loadMenu();
+  var feedback = loadFeedback();
+  var cook = { r: null, idx: 0, done: [], timer: null };
+  var lastFocus = null, panelLastFocus = null;
+  var rolling = false;
+  var panelMode = "";
+
   var grid = document.getElementById("grid");
   var filtersEl = document.getElementById("filters");
   var emptyEl = document.getElementById("empty");
   var countEl = document.getElementById("count");
   var modal = document.getElementById("modal");
   var modalBody = document.getElementById("modal-body");
+  var panel = document.getElementById("panel");
+  var panelBody = document.getElementById("panel-body");
   var searchEl = document.getElementById("search");
   var randomBtn = document.getElementById("random");
   var moreBtn = document.getElementById("more");
   var clearBtn = document.getElementById("clear");
   var sortBtn = document.getElementById("sort-btn");
-  var lastFocus = null;
-  var rolling = false;
+  var menuBtn = document.getElementById("menu-btn");
+  var quickEl = document.getElementById("quick");
+  var nearWrap = document.getElementById("near-wrap");
+  var cookEl = document.getElementById("cook");
+  var helpEl = document.getElementById("help");
 
-  var favs = loadFavs();
-
-  function loadFavs(){
+  // ---------- 存储 ----------
+  function readJSON(key, fallback){
     try {
-      var raw = localStorage.getItem("easycook-favs");
-      var arr = raw ? JSON.parse(raw) : [];
-      return new Set(Array.isArray(arr) ? arr : []);
-    } catch (e) { return new Set(); }
+      var raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      var v = JSON.parse(raw);
+      return v == null ? fallback : v;
+    } catch (e) { return fallback; }
   }
-  function saveFavs(){
-    try { localStorage.setItem("easycook-favs", JSON.stringify(Array.from(favs))); } catch (e) {}
+  function writeJSON(key, val){
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
   }
-  function uniq(a){
-    return a.filter(function(x, i){ return a.indexOf(x) === i; });
+  function loadFavs(){ return new Set(readJSON("easycook-favs", [])); }
+  function loadMenu(){
+    var arr = readJSON("easycook-menu", []);
+    return Array.isArray(arr) ? arr.filter(function(id){ return !!findRecipe(id); }) : [];
   }
+  function loadFeedback(){
+    var o = readJSON("easycook-feedback", {});
+    return (o && typeof o === "object") ? o : {};
+  }
+  var favs = loadFavs();
+  function saveFavs(){ writeJSON("easycook-favs", Array.from(favs)); }
+  function saveMenu(){ writeJSON("easycook-menu", menu); }
+  function saveFeedback(){ writeJSON("easycook-feedback", feedback); }
+
+  // ---------- 工具 ----------
+  function uniq(a){ return a.filter(function(x, i){ return a.indexOf(x) === i; }); }
   function esc(s){
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  function findRecipe(id){
+    for (var i = 0; i < RECIPES.length; i++) if (RECIPES[i].id === id) return RECIPES[i];
+    return null;
+  }
+  function hasIngredient(r, key){
+    var names = r.ingredients.map(function(i){ return i.name; });
+    var alias = ING_ALIAS[key];
+    if (alias) return names.some(function(n){ return alias.indexOf(n) !== -1; });
+    return names.some(function(n){ return n === key || n.indexOf(key) !== -1; });
+  }
+  function pantryMissing(r){
+    var miss = 0;
+    for (var i = 0; i < state.pantry.length; i++) if (!hasIngredient(r, state.pantry[i])) miss++;
+    return miss;
+  }
+  function fmtTime(min){
+    if (min >= 120) {
+      var h = Math.floor(min / 60), m = min % 60;
+      return h + " 小时" + (m ? " " + m + " 分" : "");
+    }
+    return min + " 分钟";
+  }
+  function levelName(lv){ return lv === 1 ? "零厨艺" : (lv === 3 ? "熟练" : "做过几次"); }
+  function spicyName(sp){ return ["不辣", "微辣", "中辣", "重辣"][sp] || "不辣"; }
+  function artFor(id){ return (window.ART && window.ART[id]) || ""; }
+  function $(sel, root){ return (root || document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
+  // ---------- 派生数据 ----------
   var TOOLS = uniq(RECIPES.map(function(r){ return r.tool; }));
   var SCENES = uniq(RECIPES.reduce(function(acc, r){ return acc.concat(r.scene); }, []));
-  var PANTRY = (function(){
+  var ALL_INGS = (function(){
     var counts = {};
     RECIPES.forEach(function(r){
       r.ingredients.forEach(function(i){ counts[i.name] = (counts[i.name] || 0) + 1; });
     });
-    return Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 14);
+    return Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; });
   })();
+  var PANTRY = ALL_INGS.slice(0, 18);
+  var ING_ALIAS = {
+    "番茄": ["番茄", "圣女果", "西红柿"],
+    "鸡腿": ["鸡腿", "鸡腿肉", "去骨鸡腿"],
+    "鸡肉": ["鸡腿", "鸡腿肉", "去骨鸡腿", "鸡胸肉", "鸡翅中"],
+    "豆腐": ["豆腐", "嫩豆腐", "老豆腐", "内酯豆腐"],
+    "牛肉": ["牛肉", "肥牛卷"],
+    "鱼": ["龙利鱼柳", "金枪鱼罐头"]
+  };
+  var SEARCH_ALIAS = {
+    "西红柿": ["番茄"], "番茄": ["西红柿"],
+    "地瓜": ["红薯"], "番薯": ["红薯"], "红薯": ["地瓜"],
+    "马铃薯": ["土豆"], "洋芋": ["土豆"], "土豆": ["马铃薯"],
+    "卷心菜": ["包菜"], "圆白菜": ["包菜"], "包菜": ["卷心菜", "圆白菜"],
+    "尖椒": ["青椒"], "菜椒": ["青椒"], "青椒": ["尖椒"],
+    "牛柳": ["牛肉", "肥牛"], "牛肉": ["牛柳", "肥牛"],
+    "鱼片": ["龙利鱼柳", "鱼柳"], "鱼柳": ["龙利鱼柳"],
+    "辣": ["微辣", "中辣", "重辣"]
+  };
+  var DEVICE_TIPS = {
+    "微波炉": "时间按 700W 写：800–1000W 用 0.8 倍时间，500–600W 用 1.2 倍；中途停一下搅匀更均匀。",
+    "空气炸锅": "2–3L 小容量请分两批、别堆叠；没写预热可直接烤、加 2 分钟；不同品牌温差大，最后 2 分钟拉开看一眼。",
+    "电饭煲": "「煮饭键」跳闸约 20–50 分钟，因米量和水量不同；蒸架可用两根筷子 + 小碟代替。",
+    "炒锅": "默认燃气灶；电磁炉要选平底带磁的锅，圆底炒锅不适配；开窗通风。",
+    "汤锅": "默认燃气灶；电磁炉要平底带磁的锅；煮开后及时转小火，别让汤扑出来。",
+    "平底锅": "默认燃气灶；电磁炉要平底带磁的锅；锅热了再下油，不容易粘。",
+    "免开火": "全程不用开火：注意生熟案板分开，食材洗净再拌。"
+  };
+  var MICRO_SAFETY = "微波安全：禁放金属 / 锡纸 / 密封盒 / 带壳鸡蛋 / 整颗蛋 / 油炸食物；保鲜膜要扎孔，留给蒸汽出口。";
+  var LUNCH_NOTE = "带饭提示：放凉后装盒冷藏；绿叶菜尽量当天吃完；微波前取下金属盖和锡纸，中途搅一下更热得匀。";
 
-  function chipHTML(on, attrs, label){
-    return '<button class="chip' + (on ? " active" : "") + '" type="button" aria-pressed="' + (on ? "true" : "false") + '" ' + attrs + '>' + label + '</button>';
+  // ---------- 筛选 ----------
+  function chipHTML(on, attrs, label, small){
+    return '<button class="chip' + (small ? " small" : "") + (on ? " active" : "") + '" type="button" aria-pressed="' + (on ? "true" : "false") + '" ' + attrs + '>' + label + '</button>';
   }
-
   function renderPantry(){
     var el = document.getElementById("pantry");
     if (!el) return;
-    el.innerHTML = PANTRY.map(function(name){
+    var list = uniq(PANTRY.concat(state.pantry));
+    el.innerHTML = list.map(function(name){
       var on = state.pantry.indexOf(name) !== -1;
-      return chipHTML(on, 'data-pantry="' + name + '"', name);
+      return chipHTML(on, 'data-pantry="' + esc(name) + '"', esc(name), true);
     }).join("");
   }
-
+  function renderDatalist(){
+    var dl = document.getElementById("ing-list");
+    if (dl) dl.innerHTML = ALL_INGS.map(function(n){ return '<option value="' + esc(n) + '"></option>'; }).join("");
+  }
   function renderFilters(){
     var html = "";
     html += '<div class="filter-group"><span class="filter-label">厨具</span>';
     html += chipHTML(state.tools.length === 0, 'data-all="tool"', "全部");
-    TOOLS.forEach(function(t){
-      html += chipHTML(state.tools.indexOf(t) !== -1, 'data-tool="' + t + '"', t);
-    });
+    TOOLS.forEach(function(t){ html += chipHTML(state.tools.indexOf(t) !== -1, 'data-tool="' + esc(t) + '"', esc(t)); });
     html += '</div>';
 
     html += '<div class="filter-group"><span class="filter-label">场景</span>';
     html += chipHTML(state.scenes.length === 0, 'data-all="scene"', "全部");
-    SCENES.forEach(function(s){
-      html += chipHTML(state.scenes.indexOf(s) !== -1, 'data-scene="' + s + '"', s);
+    SCENES.forEach(function(s){ html += chipHTML(state.scenes.indexOf(s) !== -1, 'data-scene="' + esc(s) + '"', esc(s)); });
+    html += '</div>';
+
+    html += '<div class="filter-more">';
+    html += '<div class="filter-group"><span class="filter-label">耗时</span>';
+    [["全部", "全部"], ["10", "10 分钟内"], ["20", "20 分钟内"], ["30", "30 分钟内"]].forEach(function(t){
+      html += chipHTML(state.time === t[0], 'data-time="' + t[0] + '"', t[1], true);
+    });
+    html += '<span class="filter-label" style="margin-left:10px">动手</span>';
+    html += chipHTML(state.amax === "", 'data-amax=""', "全部", true);
+    [["5", "≤5 分钟"], ["10", "≤10 分钟"]].forEach(function(t){
+      html += chipHTML(state.amax === t[0], 'data-amax="' + t[0] + '"', t[1], true);
     });
     html += '</div>';
 
-    html += '<div class="filter-group"><span class="filter-label">时间</span>';
-    [["全部", "全部"], ["10", "10 分钟内"], ["20", "20 分钟内"]].forEach(function(t){
-      html += chipHTML(state.time === t[0], 'data-time="' + t[0] + '"', t[1]);
+    html += '<div class="filter-group"><span class="filter-label">难度</span>';
+    html += chipHTML(state.level === "", 'data-level=""', "全部", true);
+    [["1", "零厨艺"], ["2", "做过几次"], ["3", "熟练"]].forEach(function(t){
+      html += chipHTML(state.level === t[0], 'data-level="' + t[0] + '"', t[1], true);
     });
+    html += '</div>';
+
+    html += '<div class="filter-group"><span class="filter-label">口味</span>';
+    html += chipHTML(state.spicy === "", 'data-spicy=""', "全部", true);
+    html += chipHTML(state.spicy === "0", 'data-spicy="0"', "不辣", true);
+    html += chipHTML(state.spicy === "1", 'data-spicy="1"', "辣", true);
+    html += '<span class="filter-label" style="margin-left:10px">饮食</span>';
+    html += chipHTML(state.vegan, 'data-diet="vegan"', "纯素", true);
+    html += chipHTML(state.lowcal, 'data-diet="lowcal"', "低卡 ≤450 kcal", true);
+    html += chipHTML(state.highpro, 'data-diet="highpro"', "高蛋白 ≥20 g", true);
     html += '</div>';
 
     html += '<div class="filter-group"><span class="filter-label">收藏</span>';
-    html += chipHTML(state.favOnly, 'data-fav="1"', "我的收藏 · " + favs.size);
+    html += chipHTML(state.favOnly, 'data-fav="1"', "我的收藏 · " + favs.size, true);
     html += '</div>';
-
+    html += '</div>';
+    html += '<button class="more-filter-btn" id="more-filters-btn" type="button" aria-expanded="' + (filtersEl.classList.contains("show-more") ? "true" : "false") + '">更多筛选：耗时 · 难度 · 口味 · 饮食 · 收藏</button>';
     filtersEl.innerHTML = html;
+    renderQuick();
+  }
+  function renderQuick(){
+    var fireless = state.tools.length === 2 && state.tools.indexOf("免开火") !== -1 && state.tools.indexOf("微波炉") !== -1;
+    var map = {
+      first: state.level === "1",
+      ten: state.amax === "10",
+      lunch: state.scenes.length === 1 && state.scenes[0] === "带饭",
+      fireless: fireless
+    };
+    $all(".qchip", quickEl).forEach(function(b){
+      var on = !!map[b.dataset.quick];
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function applyQuick(kind){
+    var already = false;
+    if (kind === "first") already = state.level === "1";
+    else if (kind === "ten") already = state.amax === "10";
+    else if (kind === "lunch") already = state.scenes.length === 1 && state.scenes[0] === "带饭";
+    else if (kind === "fireless") already = state.tools.length === 2 && state.tools.indexOf("免开火") !== -1 && state.tools.indexOf("微波炉") !== -1;
+    resetFilters();
+    if (already) { afterFilterChange(); return; }
+    if (kind === "first") state.level = "1";
+    else if (kind === "ten") { state.amax = "10"; state.sort = "active"; }
+    else if (kind === "lunch") state.scenes = ["带饭"];
+    else if (kind === "fireless") state.tools = ["免开火", "微波炉"];
+    afterFilterChange();
+  }
+  function afterFilterChange(){
+    limit = PAGE;
+    syncURL();
+    renderFilters();
+    renderGrid();
+    renderNear();
   }
 
-  function toggleArr(arr, v){
-    var i = arr.indexOf(v);
-    if (i === -1) arr.push(v); else arr.splice(i, 1);
-  }
-
+  // ---------- URL 状态 ----------
   function buildQS(){
     var p = [];
     if (state.q) p.push("q=" + encodeURIComponent(state.q));
     if (state.tools.length) p.push("tool=" + encodeURIComponent(state.tools.join(",")));
     if (state.scenes.length) p.push("scene=" + encodeURIComponent(state.scenes.join(",")));
     if (state.time !== "全部") p.push("time=" + encodeURIComponent(state.time));
+    if (state.amax) p.push("amax=" + encodeURIComponent(state.amax));
+    if (state.level) p.push("level=" + encodeURIComponent(state.level));
+    if (state.spicy !== "") p.push("spicy=" + encodeURIComponent(state.spicy));
+    if (state.vegan) p.push("vegan=1");
+    if (state.lowcal) p.push("lowcal=1");
+    if (state.highpro) p.push("highpro=1");
     if (state.favOnly) p.push("fav=1");
     if (state.pantry.length) p.push("pantry=" + encodeURIComponent(state.pantry.join(",")));
     if (state.sort !== "default") p.push("sort=" + encodeURIComponent(state.sort));
+    if (menu.length) p.push("menu=" + encodeURIComponent(menu.join(",")));
     return p.join("&");
   }
-
   function syncURL(){
     var qs = buildQS();
     var url = location.pathname + (qs ? "?" + qs : "");
     if (!modal.hidden) url += location.hash;
     try { history.replaceState(history.state, "", url); } catch (e) {}
   }
-
   function readURL(){
     try {
       var p = new URLSearchParams(location.search);
@@ -601,65 +723,120 @@
       state.tools = (p.get("tool") || "").split(",").filter(function(x){ return !!x; });
       state.scenes = (p.get("scene") || "").split(",").filter(function(x){ return !!x; });
       state.time = p.get("time") || "全部";
+      state.amax = p.get("amax") || "";
+      state.level = p.get("level") || "";
+      state.spicy = p.get("spicy") || "";
+      state.vegan = p.get("vegan") === "1";
+      state.lowcal = p.get("lowcal") === "1";
+      state.highpro = p.get("highpro") === "1";
       state.favOnly = p.get("fav") === "1";
       state.pantry = (p.get("pantry") || "").split(",").filter(function(x){ return !!x; });
       state.sort = p.get("sort") || "default";
+      var pm = p.get("menu");
+      if (pm !== null) {
+        menu = uniq(pm.split(",").filter(function(x){ return !!x; })).filter(function(id){ return !!findRecipe(id); });
+        saveMenu();
+      }
       if (state.q) searchEl.value = state.q;
     } catch (e) {}
   }
-
   function hasFilter(){
-    return !!(state.q || state.tools.length || state.scenes.length || state.time !== "全部" || state.favOnly || state.pantry.length || state.sort !== "default");
+    return !!(state.q || state.tools.length || state.scenes.length || state.time !== "全部" || state.amax || state.level || state.spicy !== "" || state.vegan || state.lowcal || state.highpro || state.favOnly || state.pantry.length || state.sort !== "default");
   }
-
-  function clearAll(){
+  function resetFilters(){
     state.q = "";
     state.tools = [];
     state.scenes = [];
     state.time = "全部";
+    state.amax = "";
+    state.level = "";
+    state.spicy = "";
+    state.vegan = false;
+    state.lowcal = false;
+    state.highpro = false;
     state.favOnly = false;
     state.pantry = [];
     state.sort = "default";
     searchEl.value = "";
-    limit = PAGE;
-    syncURL();
-    renderFilters();
+  }
+  function clearAll(){
+    resetFilters();
+    afterFilterChange();
     renderPantry();
-    renderGrid();
   }
 
-  function getList(){
+  // ---------- 搜索与列表 ----------
+  function baseFilter(r){
+    if (state.tools.length && state.tools.indexOf(r.tool) === -1) return false;
+    if (state.scenes.length && !state.scenes.some(function(s){ return r.scene.indexOf(s) !== -1; })) return false;
+    if (state.time !== "全部" && r.time > Number(state.time)) return false;
+    if (state.amax && r.active > Number(state.amax)) return false;
+    if (state.level && r.level !== Number(state.level)) return false;
+    if (state.spicy === "0" && r.spicy !== 0) return false;
+    if (state.spicy === "1" && r.spicy < 1) return false;
+    if (state.vegan && !r.vegan) return false;
+    if (state.lowcal && r.kcal > 450) return false;
+    if (state.highpro && r.protein < 20) return false;
+    if (state.favOnly && !favs.has(r.id)) return false;
+    return true;
+  }
+  function queryTerms(){
     var q = state.q.trim().toLowerCase();
-    var terms = q ? q.split(/[\s,，、]+/).filter(function(x){ return !!x; }) : [];
+    if (!q) return [];
+    return q.split(/[\s,，、]+/).filter(function(x){ return !!x; }).map(function(t){
+      var variants = [t];
+      var soft = SEARCH_ALIAS[t];
+      if (soft) variants = variants.concat(soft);
+      return variants;
+    });
+  }
+  function searchHay(r){
+    return [r.name, r.main, r.tool, r.scene.join(" "), levelName(r.level), r.spicy >= 1 ? (spicyName(r.spicy) + " 辣 重口") : "清淡", r.vegan ? "纯素 素食 素菜" : ""]
+      .concat(r.ingredients.map(function(i){ return i.name; }))
+      .concat(r.seasoning)
+      .join(" ").toLowerCase();
+  }
+  function getList(){
+    var terms = queryTerms();
     var list = RECIPES.filter(function(r){
-      if (state.tools.length && state.tools.indexOf(r.tool) === -1) return false;
-      if (state.scenes.length && !state.scenes.some(function(s){ return r.scene.indexOf(s) !== -1; })) return false;
-      if (state.time !== "全部" && r.time > Number(state.time)) return false;
-      if (state.favOnly && !favs.has(r.id)) return false;
-      if (state.pantry.length) {
-        var names = r.ingredients.map(function(i){ return i.name; }).join(" ");
-        if (!state.pantry.every(function(p){ return names.indexOf(p) !== -1; })) return false;
-      }
+      if (!baseFilter(r)) return false;
+      if (state.pantry.length && pantryMissing(r) !== 0) return false;
       if (!terms.length) return true;
-      var hay = [r.name, r.main, r.tool, r.scene.join(" ")]
-        .concat(r.ingredients.map(function(i){ return i.name; }))
-        .join(" ").toLowerCase();
-      return terms.every(function(t){ return hay.indexOf(t) !== -1; });
+      var hay = searchHay(r);
+      return terms.every(function(vs){ return vs.some(function(v){ return hay.indexOf(v) !== -1; }); });
     });
     if (state.sort === "time") {
-      list = list.slice().sort(function(a, b){ return a.time - b.time; });
+      list = list.slice().sort(function(a, b){ return a.time - b.time || a.active - b.active; });
+    } else if (state.sort === "active") {
+      list = list.slice().sort(function(a, b){ return a.active - b.active || a.time - b.time; });
     }
     return list;
+  }
+  function getNearList(){
+    if (!state.pantry.length) return [];
+    var terms = queryTerms();
+    return RECIPES.filter(function(r){
+      if (!baseFilter(r)) return false;
+      if (pantryMissing(r) !== 1) return false;
+      if (!terms.length) return true;
+      var hay = searchHay(r);
+      return terms.every(function(vs){ return vs.some(function(v){ return hay.indexOf(v) !== -1; }); });
+    }).slice(0, 12);
   }
 
   function cardHTML(r){
     var on = favs.has(r.id);
+    var tags = "";
+    if (r.spicy >= 1) tags += '<span class="mini-tag spicy">' + spicyName(r.spicy) + '</span>';
+    tags += '<span class="mini-tag">' + levelName(r.level) + '</span>';
+    if (r.vegan) tags += '<span class="mini-tag veg">纯素</span>';
     return '<div class="card" data-id="' + r.id + '">' +
-      '<button class="card-open" type="button" aria-label="' + esc(r.name) + '，' + r.time + ' 分钟，' + esc(r.tool) + '">' +
-        '<span class="art">' + r.svg + '</span>' +
+      '<button class="card-open" type="button" aria-label="' + esc(r.name) + '，' + fmtTime(r.time) + '，' + esc(r.tool) + '">' +
+        '<span class="art" data-art="' + r.id + '">' + artFor(r.id) + '</span>' +
         '<span class="body">' +
           '<span class="card-title">' + esc(r.name) + '</span>' +
-          '<span class="meta"><span>' + r.time + ' 分钟</span><span>' + esc(r.tool) + '</span><span>' + r.ingredients.length + ' 种食材</span><span>' + esc(r.scene[0]) + '</span></span>' +
+          '<span class="meta"><span>' + fmtTime(r.time) + '</span><span>' + esc(r.tool) + '</span><span>' + r.ingredients.length + ' 种食材</span><span>' + esc(r.scene[0]) + '</span></span>' +
+          '<span class="card-tags">' + tags + '</span>' +
         '</span>' +
       '</button>' +
       '<button class="fav' + (on ? " on" : "") + '" type="button" data-fav-id="' + r.id + '" aria-label="' + (on ? "取消收藏" : "收藏") + '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "★" : "☆") + '</button>' +
@@ -670,7 +847,7 @@
     var list = getList();
     var shown = list.slice(0, limit);
     grid.innerHTML = shown.map(cardHTML).join("");
-    emptyEl.hidden = list.length > 0;
+    emptyEl.hidden = list.length > 0 || (state.pantry.length > 0 && getNearList().length > 0);
     countEl.textContent = list.length === RECIPES.length
       ? "共 " + RECIPES.length + " 道"
       : "筛出 " + list.length + " 道 / 共 " + RECIPES.length + " 道";
@@ -678,13 +855,121 @@
     moreBtn.hidden = rest <= 0;
     moreBtn.textContent = "显示更多（还有 " + rest + " 道）";
     clearBtn.hidden = !hasFilter();
-    sortBtn.textContent = state.sort === "time" ? "排序：耗时短→长" : "按耗时排序";
-    sortBtn.setAttribute("aria-pressed", state.sort === "time" ? "true" : "false");
+    sortBtn.textContent = state.sort === "time" ? "排序：总耗时↑" : (state.sort === "active" ? "排序：动手↑" : "排序：默认");
+    sortBtn.setAttribute("aria-pressed", state.sort === "default" ? "false" : "true");
+    menuBtn.textContent = "本周菜单 · " + menu.length;
+  }
+
+  function renderNear(){
+    if (!state.pantry.length) { nearWrap.hidden = true; nearWrap.innerHTML = ""; return; }
+    var near = getNearList();
+    if (!near.length) { nearWrap.hidden = true; nearWrap.innerHTML = ""; return; }
+    nearWrap.hidden = false;
+    nearWrap.innerHTML = '<h3 class="near-head">差 1 样也能做（再买 1 样就行）<small>共 ' + near.length + ' 道' + (near.length >= 12 ? "，最多显示 12 道" : "") + '</small></h3>' +
+      '<div class="grid">' + near.map(cardHTML).join("") + '</div>';
+  }
+
+  // ---------- 详情 ----------
+  function leftoverHTML(r){
+    var halves = r.ingredients.filter(function(i){ return /半/.test(i.amount); });
+    if (!halves.length) return "";
+    var parts = [];
+    var shown = {};
+    halves.forEach(function(h){
+      var key = h.name;
+      if (shown[key]) return;
+      shown[key] = 1;
+      var others = RECIPES.filter(function(x){
+        if (x.id === r.id) return false;
+        return x.ingredients.some(function(i){ return i.name === key || (key.length >= 2 && i.name.indexOf(key) !== -1); });
+      }).slice(0, 4);
+      if (others.length) {
+        parts.push('<div><b>剩下的' + esc(h.name) + '还能做：</b>' +
+          others.map(function(o){ return '<button type="button" data-open-dish="' + o.id + '">' + esc(o.name) + '</button>'; }).join("") + '</div>');
+      }
+    });
+    if (!parts.length) return "";
+    return '<div class="leftover">' + parts.join("") + '</div>';
+  }
+
+  function detailHTML(r){
+    var ing = r.ingredients.map(function(i){
+      return '<li><span>' + esc(i.name) + '</span><span>' + esc(i.amount) + '</span></li>';
+    }).join("");
+    if (r.seasoning.length) {
+      ing += '<li class="season"><span>调味</span><span>' + r.seasoning.map(esc).join(" / ") + '</span></li>';
+    }
+    var steps = r.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("");
+    var svg = artFor(r.id).replace(/rough-/g, "rough-m-");
+    var meta = "动手 " + r.active + " 分钟 · 共 " + fmtTime(r.time);
+    if (r.servings) meta += " · " + r.servings;
+    meta += " · " + esc(r.tool) + " · " + r.ingredients.length + " 种食材";
+
+    var badges = '<span class="bd">' + levelName(r.level) + (r.level === 1 ? " · 没开过火也能做" : "") + '</span>';
+    badges += '<span class="bd' + (r.spicy >= 1 ? " spicy" : "") + '">' + spicyName(r.spicy) + '</span>';
+    badges += '<span class="bd">约 ' + r.kcal + ' kcal / 人份</span>';
+    badges += '<span class="bd">蛋白 ' + r.protein + ' g</span>';
+    badges += '<span class="bd money">≈ ¥' + r.cost + ' / 人份</span>';
+    if (r.vegan) badges += '<span class="bd veg">纯素</span>';
+
+    var notices = "";
+    if (r.prep) notices += '<p class="notice prep"><b>需提前：</b>' + esc(r.prep) + '</p>';
+    if (r.scene.indexOf("带饭") !== -1 || r.reheat) {
+      notices += '<p class="notice lunch"><b>带饭 / 复热：</b>' + (r.reheat ? esc(r.reheat) + "。" : "") + '<small>' + LUNCH_NOTE + '</small></p>';
+    }
+    if (DEVICE_TIPS[r.tool]) notices += '<p class="notice tip"><b>' + esc(r.tool) + '：</b>' + esc(DEVICE_TIPS[r.tool]) + '</p>';
+    if (r.tool === "微波炉") notices += '<p class="notice safe"><b>安全第一：</b>' + MICRO_SAFETY + '</p>';
+
+    var fig = feedback[r.id] || "";
+    var fbNote = "";
+    if (fig) {
+      var label = fig === "good" ? "好吃，会再做" : (fig === "ok" ? "还行，可以改进" : "翻车了 / 没做好");
+      var issue = "https://github.com/GTX950L/easy-cook/issues/new?labels=feedback&title=" +
+        encodeURIComponent("[反馈] " + r.name + "：" + (fig === "bad" ? "翻车" : (fig === "ok" ? "可以改进" : "好吃"))) +
+        "&body=" + encodeURIComponent("菜谱：" + r.name + "（" + r.id + "）\n我的反馈：" + label + "\n\n具体哪里有问题 / 建议：\n");
+      fbNote = '<p class="fb-note">已记录：' + label + '。想说得更具体？<a href="' + issue + '" target="_blank" rel="noopener">把问题告诉作者 →</a></p>';
+    }
+    var inMenu = menu.indexOf(r.id) !== -1;
+
+    var nav =
+      '<div class="detail-nav">' +
+        '<button class="act" type="button" id="prev-dish"' + (currentDetail.idx > 0 ? "" : " disabled") + '>← 上一道</button>' +
+        '<span class="nav-pos">' + (currentDetail.idx >= 0 ? (currentDetail.idx + 1) + " / " + currentDetail.list.length : "") + '</span>' +
+        '<button class="act" type="button" id="next-dish"' + (currentDetail.idx >= 0 && currentDetail.idx < currentDetail.list.length - 1 ? "" : " disabled") + '>下一道 →</button>' +
+      '</div>';
+
+    return '<div class="detail-art">' + svg + '</div>' +
+      '<div class="detail-inner">' +
+        '<h2 id="detail-title">' + esc(r.name) + '</h2>' +
+        '<p class="detail-meta">' + meta + '</p>' +
+        '<div class="badges">' + badges + '</div>' +
+        '<div class="detail-actions">' +
+          '<button class="act primary" type="button" id="cook-open">开火模式 · 一步步做</button>' +
+          '<button class="act' + (inMenu ? " on" : "") + '" type="button" id="menu-toggle">' + (inMenu ? "✓ 已在本周菜单" : "＋ 加入本周菜单") + '</button>' +
+          '<button class="act" type="button" id="share-btn">生成分享卡</button>' +
+          '<button class="act" type="button" id="copy-link">复制链接</button>' +
+          '<button class="act" type="button" id="print-btn">打印</button>' +
+        '</div>' +
+        notices +
+        '<h4>食材</h4><ul class="ing">' + ing + '</ul>' + leftoverHTML(r) +
+        '<h4>步骤</h4><ol class="steps">' + steps + '</ol>' +
+        '<div class="pitfall"><strong>易错点</strong><p>' + esc(r.pitfall) + '</p></div>' +
+        '<p class="glossary-link">看不懂「收汁 / 断生 / 勾芡」？<button class="text-btn" type="button" data-open-help="1">打开新手小抄</button></p>' +
+        '<div class="fb" id="fb-box">' +
+          '<p class="fb-q">做完了？反馈一下，帮后面的人少踩坑：</p>' +
+          '<div class="fb-row">' +
+            '<button class="fb-btn' + (fig === "good" ? " on" : "") + '" type="button" data-fb="good" aria-pressed="' + (fig === "good") + '">好吃，会再做</button>' +
+            '<button class="fb-btn' + (fig === "ok" ? " on" : "") + '" type="button" data-fb="ok" aria-pressed="' + (fig === "ok") + '">还行，能改进</button>' +
+            '<button class="fb-btn' + (fig === "bad" ? " on" : "") + '" type="button" data-fb="bad" aria-pressed="' + (fig === "bad") + '">翻车了</button>' +
+          '</div>' + fbNote +
+        '</div>' +
+        nav +
+      '</div>';
   }
 
   function openDetail(id, mode, focusTarget){
     if (!mode) mode = "push";
-    var r = RECIPES.filter(function(x){ return x.id === id; })[0];
+    var r = findRecipe(id);
     if (!r) return;
 
     var list = getList();
@@ -696,38 +981,8 @@
     }
     currentDetail.list = list;
     currentDetail.idx = idx;
-
-    var ing = r.ingredients.map(function(i){
-      return '<li><span>' + esc(i.name) + '</span><span>' + esc(i.amount) + '</span></li>';
-    }).join("");
-    if (r.seasoning.length) {
-      ing += '<li class="season"><span>调味</span><span>' + r.seasoning.join(" / ") + '</span></li>';
-    }
-    var steps = r.steps.map(function(s){ return '<li>' + esc(s) + '</li>'; }).join("");
-    var modalSvg = r.svg.replace(/rough-/g, "rough-m-");
-    var meta = "动手 " + r.active + " 分钟 · 共 " + r.time + " 分钟";
-    if (r.servings) meta += " · " + r.servings;
-    meta += " · " + esc(r.tool) + " · " + r.ingredients.length + " 种食材";
-    var nav =
-      '<div class="detail-nav">' +
-        '<button class="act" type="button" id="prev-dish"' + (idx > 0 ? "" : " disabled") + '>← 上一道</button>' +
-        '<span class="nav-pos">' + (idx >= 0 ? (idx + 1) + " / " + list.length : "") + '</span>' +
-        '<button class="act" type="button" id="next-dish"' + (idx >= 0 && idx < list.length - 1 ? "" : " disabled") + '>下一道 →</button>' +
-      '</div>';
-    modalBody.innerHTML =
-      '<div class="detail-art">' + modalSvg + '</div>' +
-      '<div class="detail-inner">' +
-        '<h2 id="detail-title">' + esc(r.name) + '</h2>' +
-        '<p class="detail-meta">' + meta + '</p>' +
-        '<div class="detail-actions">' +
-          '<button class="act" type="button" id="copy-link">复制链接</button>' +
-          '<button class="act" type="button" id="print-btn">打印这道菜</button>' +
-        '</div>' +
-        '<h4>食材</h4><ul class="ing">' + ing + '</ul>' +
-        '<h4>步骤</h4><ol class="steps">' + steps + '</ol>' +
-        '<div class="pitfall"><strong>易错点</strong><p>' + esc(r.pitfall) + '</p></div>' +
-        nav +
-      '</div>';
+    currentDetail.id = id;
+    modalBody.innerHTML = detailHTML(r);
 
     if (modal.hidden) lastFocus = document.activeElement;
     modal.hidden = false;
@@ -749,6 +1004,7 @@
     if (modal.hidden) return;
     modal.hidden = true;
     document.body.classList.remove("lock");
+    currentDetail.id = null;
     if (!fromHistory) {
       if (history.state && history.state.id) {
         try { history.back(); } catch (e) {}
@@ -760,15 +1016,452 @@
       try { lastFocus.focus(); } catch (e) {}
     }
   }
+  function refreshDetail(){
+    if (!modal.hidden && currentDetail.id) {
+      var r = findRecipe(currentDetail.id);
+      if (r) modalBody.innerHTML = detailHTML(r);
+    }
+  }
 
   function toggleFav(id){
     if (favs.has(id)) favs.delete(id); else favs.add(id);
     saveFavs();
     renderFilters();
     renderGrid();
+    if (state.pantry.length) renderNear();
+  }
+  function toggleMenu(id){
+    var i = menu.indexOf(id);
+    if (i === -1) menu.push(id); else menu.splice(i, 1);
+    saveMenu();
+    syncURL();
+    renderGrid();
+    refreshDetail();
   }
 
+  // ---------- 开火模式 ----------
+  function parseTimers(text){
+    var out = [], seen = {};
+    var s = String(text);
+    var re = /(\d+)\s*[-–~到]\s*\d+\s*分(?:钟)?|(\d+)\s*分\s*钟?(?:\s*(\d+)\s*秒)?|(\d+)\s*秒|半小时/g;
+    var m;
+    while ((m = re.exec(s))) {
+      var sec = 0;
+      if (m[0].indexOf("半小时") !== -1) sec = 1800;
+      else if (m[1] !== undefined) sec = Number(m[1]) * 60;
+      else if (m[2] !== undefined) sec = Number(m[2]) * 60 + (m[3] ? Number(m[3]) : 0);
+      else if (m[4] !== undefined) sec = Number(m[4]);
+      if (sec >= 5 && sec <= 3600 && !seen[sec]) { seen[sec] = 1; out.push(sec); }
+    }
+    return out;
+  }
+  function fmtSec(sec){
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function beep(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.value = 0.12;
+      o.connect(g); g.connect(ctx.destination);
+      o.start();
+      setTimeout(function(){ try { o.stop(); ctx.close(); } catch (e) {} }, 700);
+    } catch (e) {}
+  }
+  function clearTimer(){
+    if (cook.timer) { clearInterval(cook.timer); cook.timer = null; }
+    var d = document.getElementById("timer-display");
+    if (d) d.hidden = true;
+    var n = document.getElementById("timer-num");
+    if (n) { n.classList.remove("run", "ring"); n.setAttribute("aria-live", "off"); }
+  }
+  function startTimer(sec){
+    clearTimer();
+    var remain = sec;
+    var disp = document.getElementById("timer-display");
+    var num = document.getElementById("timer-num");
+    disp.hidden = false;
+    num.setAttribute("aria-live", "polite");
+    num.classList.add("run");
+    num.textContent = fmtSec(remain);
+    cook.timer = setInterval(function(){
+      remain--;
+      if (remain <= 0) {
+        clearInterval(cook.timer); cook.timer = null;
+        num.textContent = "时间到";
+        num.classList.remove("run");
+        num.classList.add("ring");
+        beep();
+        try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+        return;
+      }
+      num.textContent = fmtSec(remain);
+    }, 1000);
+  }
+  function renderCook(){
+    var r = cook.r;
+    if (!r) return;
+    var total = r.steps.length;
+    if (cook.idx < 0) cook.idx = 0;
+    if (cook.idx > total - 1) cook.idx = total - 1;
+    document.getElementById("cook-title").textContent = r.name;
+    document.getElementById("cook-progress").textContent = "第 " + (cook.idx + 1) + " / " + total + " 步";
+    document.getElementById("cook-step").textContent = r.steps[cook.idx];
+    var dots = "";
+    for (var i = 0; i < total; i++) {
+      var cls = "cook-dot" + (i === cook.idx ? " on" : (cook.done[i] ? " done" : ""));
+      dots += '<button class="' + cls + '" type="button" data-cook-jump="' + i + '" aria-label="第 ' + (i + 1) + ' 步">' + (cook.done[i] && i !== cook.idx ? "✓" : (i + 1)) + '</button>';
+    }
+    document.getElementById("cook-dots").innerHTML = dots;
+    var extra = "";
+    if (cook.idx === 0 && r.prep) extra = "需提前：" + r.prep;
+    if (cook.idx === total - 1) extra = "易错点：" + r.pitfall;
+    document.getElementById("cook-extra").textContent = extra;
+    var times = parseTimers(r.steps[cook.idx]);
+    document.getElementById("cook-timers").innerHTML = times.map(function(sec){
+      return '<button class="timer-btn" type="button" data-timer="' + sec + '">开始计时 ' + fmtSec(sec) + '</button>';
+    }).join("");
+    document.getElementById("cook-prev").disabled = cook.idx === 0;
+    var next = document.getElementById("cook-next");
+    next.textContent = cook.idx === total - 1 ? "做完了，完成" : "下一步 →";
+  }
+  var wakeLock = null;
+  function openCook(){
+    var r = findRecipe(currentDetail.id);
+    if (!r) return;
+    cook.r = r; cook.idx = 0; cook.done = []; clearTimer();
+    modal.hidden = true;
+    document.body.classList.remove("lock");
+    cookEl.hidden = false;
+    document.body.classList.add("lock");
+    renderCook();
+    var exit = document.getElementById("cook-close");
+    if (exit) exit.focus();
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request("screen").then(function(lock){ wakeLock = lock; }, function(){});
+      }
+    } catch (e) {}
+  }
+  function closeCook(reopenDetail){
+    if (cookEl.hidden) return;
+    clearTimer();
+    cookEl.hidden = true;
+    try { if (wakeLock && wakeLock.release) wakeLock.release(); } catch (e) {}
+    wakeLock = null;
+    if (reopenDetail && currentDetail.id) {
+      modal.hidden = false;
+      document.body.classList.add("lock");
+      refreshDetail();
+      var btn = document.getElementById("cook-open");
+      if (btn) btn.focus();
+    } else {
+      document.body.classList.remove("lock");
+      currentDetail.id = null;
+      if (history.state && history.state.id) { try { history.back(); } catch (e) {} }
+    }
+  }
+  function cookNext(){
+    if (!cook.r) return;
+    cook.done[cook.idx] = true;
+    if (cook.idx >= cook.r.steps.length - 1) { closeCook(false); return; }
+    cook.idx++;
+    clearTimer();
+    renderCook();
+    var next = document.getElementById("cook-next");
+    if (next) next.focus();
+  }
+  function cookPrev(){
+    if (!cook.r || cook.idx <= 0) return;
+    cook.idx--;
+    clearTimer();
+    renderCook();
+  }
+
+  // ---------- 面板：周菜单 / 采购清单 / 分享卡 ----------
+  function openPanel(html, mode){
+    panelLastFocus = document.activeElement;
+    panelMode = mode || "";
+    panelBody.innerHTML = html;
+    panel.hidden = false;
+    document.body.classList.add("lock");
+    var c = document.getElementById("panel-close");
+    if (c) c.focus();
+  }
+  function closePanel(){
+    if (panel.hidden) return;
+    panel.hidden = true;
+    panelMode = "";
+    if (modal.hidden && cookEl.hidden) document.body.classList.remove("lock");
+    if (panelLastFocus && panelLastFocus.focus) { try { panelLastFocus.focus(); } catch (e) {} }
+  }
+
+  function ingCategory(name){
+    if (/排骨|鸡|蛋|鱼|虾|培根|火腿|香肠|腊肠|烤肠|肥牛|牛肉|牛柳|皮蛋|金枪鱼|牛奶|酸奶|芝士|黄油|猪肉|辣白菜|肉/.test(name)) return "肉蛋水产 / 奶";
+    if (/豆腐|豆皮|豆芽|面|米|粉|燕麦|吐司|馒头|饺|手抓饼|年糕|咖喱/.test(name)) return "主食 · 豆制品";
+    if (/菜|瓜|茄|椒|葱|蒜|姜|番茄|土豆|萝卜|菇|藕|笋|玉米|红薯|芋|西兰花|木耳|紫菜|海带|豆|南瓜|洋葱|花生|香蕉|蓝莓|牛油果|苹果|柠檬|圣女果|花生酱/.test(name)) return "蔬菜 · 菌菇 · 水果";
+    return "其他食材";
+  }
+  function buildShoppingList(ids){
+    var items = [], season = [];
+    ids.forEach(function(id){
+      var r = findRecipe(id);
+      if (!r) return;
+      r.ingredients.forEach(function(it){
+        items.push({ name: it.name, amount: it.amount, dish: r.name });
+      });
+      r.seasoning.forEach(function(s){
+        var f = season.filter(function(x){ return x.name === s; })[0];
+        if (f) f.n++; else season.push({ name: s, n: 1 });
+      });
+    });
+    if (!items.length) return null;
+    var groups = {};
+    items.forEach(function(it){
+      var g = ingCategory(it.name);
+      if (!groups[g]) groups[g] = {};
+      if (!groups[g][it.name]) groups[g][it.name] = [];
+      groups[g][it.name].push(it.amount + "（" + it.dish + "）");
+    });
+    var order = ["肉蛋水产 / 奶", "蔬菜 · 菌菇 · 水果", "主食 · 豆制品", "其他食材"];
+    var html = "";
+    order.forEach(function(g){
+      if (!groups[g]) return;
+      html += '<div class="shop-group"><h5>' + g + '</h5><ul>';
+      Object.keys(groups[g]).forEach(function(name){
+        var parts = groups[g][name];
+        var half = /半/.test(parts.join(" "));
+        html += '<li><b>' + esc(name) + '</b><span>' + esc(parts.join(" + ")) + '</span>' + (half ? '<span class="mini-tag">含半份，别买多</span>' : "") + '</li>';
+      });
+      html += '</ul></div>';
+    });
+    season.sort(function(a, b){ return b.n - a.n || (a.name < b.name ? -1 : 1); });
+    html += '<div class="shop-group"><h5>调味料（家里没有的话补上）</h5><ul><li><b>' + season.map(function(s){ return esc(s.name) + (s.n > 1 ? " ×" + s.n : ""); }).join("、") + '</b></li></ul></div>';
+    html += '<p class="shop-note">用量按各道菜相加列出，没有自动合并同种单位；标「含半份」的食材买最小份就够。调味不计入成本。</p>';
+    return { html: html, items: items, season: season };
+  }
+  function shoppingText(ids){
+    var s = buildShoppingList(ids);
+    if (!s) return "";
+    var lines = ["【一口锅 · 本周采购清单】", ""];
+    var seen = {};
+    var order = [];
+    s.items.forEach(function(it){
+      if (!seen[it.name]) { seen[it.name] = []; order.push(it.name); }
+      seen[it.name].push(it.amount + "（" + it.dish + "）");
+    });
+    order.forEach(function(n){ lines.push("□ " + n + "：" + seen[n].join(" + ")); });
+    lines.push("");
+    lines.push("调味：" + s.season.map(function(x){ return x.name; }).join("、"));
+    return lines.join("\n");
+  }
+  function renderMenuPanel(showList){
+    var itemsHtml = "";
+    if (!menu.length) {
+      itemsHtml = '<p class="menu-empty">还没有加菜。在任意菜谱详情里点「＋ 加入本周菜单」，或点下面「帮我配 3 道」自动搭配。</p>';
+    } else {
+      itemsHtml = menu.map(function(id){
+        var r = findRecipe(id);
+        if (!r) return "";
+        return '<div class="menu-item">' +
+          '<div class="mi-main"><div class="mi-name">' + esc(r.name) + '</div><div class="mi-meta">' + fmtTime(r.time) + ' · 动手 ' + r.active + ' 分钟 · ' + esc(r.tool) + ' · ' + levelName(r.level) + '</div></div>' +
+          '<button type="button" data-menu-open="' + r.id + '">看菜谱</button>' +
+          '<button type="button" data-menu-remove="' + r.id + '" aria-label="从本周菜单移除 ' + esc(r.name) + '">移除</button>' +
+        '</div>';
+      }).join("");
+    }
+    var listHtml = "";
+    if (showList && menu.length) {
+      var s = buildShoppingList(menu);
+      listHtml = '<div class="shop-title">采购清单（' + menu.length + ' 道菜）</div>' + (s ? s.html : "") +
+        '<div class="panel-actions"><button class="act primary" type="button" data-menu-copy="1">复制清单文字</button></div>';
+    }
+    openPanel(
+      '<div class="panel-inner">' +
+        '<h3>本周菜单</h3>' +
+        '<p class="panel-sub">选 3–5 道，一次买齐；菜单会存在浏览器里，也能随链接分享给室友。</p>' +
+        itemsHtml +
+        '<div class="panel-actions">' +
+          '<button class="act primary" type="button" data-menu-auto="1">帮我配 3 道</button>' +
+          '<button class="act" type="button" data-menu-list="1">生成采购清单</button>' +
+          (menu.length ? '<button class="act" type="button" data-menu-clear="1">清空</button>' : '') +
+        '</div>' +
+        listHtml +
+      '</div>', "menu");
+  }
+  function autoMenu(){
+    var pool = getList();
+    if (pool.length < 3) pool = RECIPES.slice();
+    var used = {};
+    var picks = [];
+    function pick(pred){
+      var cand = pool.filter(function(r){ return !used[r.id] && pred(r); });
+      if (!cand.length) return null;
+      var r = cand[Math.floor(Math.random() * cand.length)];
+      used[r.id] = 1;
+      picks.push(r.id);
+      return r;
+    }
+    pick(function(r){ return r.scene.indexOf("下饭") !== -1 && r.level <= 2; });
+    pick(function(r){ return r.vegan || r.scene.indexOf("配菜") !== -1 || r.scene.indexOf("早餐") !== -1; });
+    pick(function(r){ return r.active <= 10 || r.tool === "汤锅"; });
+    while (picks.length < 3 && pool.length > picks.length) {
+      var r = pool[Math.floor(Math.random() * pool.length)];
+      if (!used[r.id]) { used[r.id] = 1; picks.push(r.id); }
+    }
+    menu = picks;
+    saveMenu();
+    syncURL();
+    renderGrid();
+    renderMenuPanel(true);
+  }
+
+  // ---------- 分享卡 ----------
+  function openShare(){
+    var r = findRecipe(currentDetail.id);
+    if (!r) return;
+    var wrapHtml =
+      '<div class="panel-inner">' +
+        '<h3>分享卡</h3>' +
+        '<p class="panel-sub">保存图片发群里 / 发给室友，一起决定今晚吃什么。</p>' +
+        '<div class="share-wrap" id="share-wrap"></div>' +
+        '<div class="panel-actions"><button class="act primary" type="button" id="share-save" disabled>保存图片</button></div>' +
+        '<p class="shop-note">手机上也可以长按图片保存；图片只在本机生成，不会上传。</p>' +
+      '</div>';
+    openPanel(wrapHtml, "share");
+    drawShareCard(r, function(canvas){
+      var wrap = document.getElementById("share-wrap");
+      if (!wrap) return;
+      wrap.innerHTML = "";
+      wrap.appendChild(canvas);
+      var btn = document.getElementById("share-save");
+      if (btn) {
+        btn.disabled = false;
+        btn.addEventListener("click", function(){
+          try {
+            canvas.toBlob(function(blob){
+              if (!blob) return;
+              var a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = "一口锅-" + r.name + ".png";
+              document.body.appendChild(a);
+              a.click();
+              setTimeout(function(){ URL.revokeObjectURL(a.href); if (a.parentNode) a.parentNode.removeChild(a); }, 500);
+              btn.textContent = "已保存";
+              setTimeout(function(){ btn.textContent = "保存图片"; }, 1500);
+            }, "image/png");
+          } catch (e) {}
+        });
+      }
+    });
+  }
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function wrapText(ctx, text, x, y, maxW, lineH, maxLines){
+    var line = "";
+    var lines = 0;
+    for (var i = 0; i < text.length; i++) {
+      var test = line + text[i];
+      if (ctx.measureText(test).width > maxW && line) {
+        lines++;
+        if (lines >= maxLines) { ctx.fillText(line.slice(0, -1) + "…", x, y); return y + lineH * (maxLines - 1); }
+        ctx.fillText(line, x, y);
+        y += lineH;
+        line = text[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) { ctx.fillText(line, x, y); y += lineH; }
+    return y;
+  }
+  function drawShareCard(r, done){
+    var W = 720, H = 1080;
+    var canvas;
+    try { canvas = document.createElement("canvas"); } catch (e) { return; }
+    canvas.width = W; canvas.height = H;
+    var ctx = null;
+    try { ctx = canvas.getContext && canvas.getContext("2d"); } catch (e) {}
+    if (!ctx) return;
+    ctx.fillStyle = "#FAF6EE"; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "#C7402B"; ctx.fillRect(0, 0, W, 10);
+    ctx.fillStyle = "#3A332B";
+    ctx.font = '600 68px "Kaiti SC","STKaiti","KaiTi","楷体",serif';
+    ctx.textBaseline = "top";
+    ctx.fillText(r.name, 52, 54);
+    ctx.font = '26px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillStyle = "#7A6F5E";
+    var meta = fmtTime(r.time) + " · " + r.tool + " · " + r.servings + " · " + levelName(r.level) + " · " + spicyName(r.spicy);
+    ctx.fillText(meta, 54, 140);
+    ctx.font = '600 24px "PingFang SC","Microsoft YaHei",sans-serif';
+    ctx.fillStyle = "#C7402B";
+    ctx.fillText("约 " + r.kcal + " kcal · 蛋白 " + r.protein + " g · ≈ ¥" + r.cost + " / 人份", 54, 182);
+    var artW = W - 104, artH = Math.round(artW * 0.75), artY = 234;
+    function drawTexts(){
+      var y = artY + artH + 30;
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillStyle = "#3A332B";
+      ctx.font = '600 28px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText("食材（" + r.ingredients.length + " 种）", 54, y); y += 42;
+      ctx.font = '25px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillStyle = "#4A4038";
+      var ingLine = r.ingredients.map(function(i){ return i.name + " " + i.amount; }).join(" · ");
+      y = wrapText(ctx, ingLine, 54, y, W - 108, 36, 2);
+      y += 14;
+      ctx.fillStyle = "#FDF3EC";
+      var boxY = y, boxH = 124;
+      roundRect(ctx, 44, boxY, W - 88, boxH, 16); ctx.fill();
+      ctx.fillStyle = "#C7402B"; ctx.fillRect(44, boxY, 8, boxH);
+      ctx.font = '600 22px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText("易错点", 70, boxY + 16);
+      ctx.font = '25px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillStyle = "#3A332B";
+      wrapText(ctx, r.pitfall, 70, boxY + 52, W - 150, 36, 2);
+      ctx.fillStyle = "#7A6F5E";
+      ctx.font = '24px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText("一口锅 · easy-cook", 54, H - 62);
+      ctx.textAlign = "right";
+      ctx.fillText("gtx950l.github.io/easy-cook", W - 54, H - 62);
+      ctx.textAlign = "left";
+      done(canvas);
+    }
+    var svg = artFor(r.id);
+    var img = new Image();
+    var settled = false;
+    function fallback(){ if (settled) return; settled = true; drawTexts(); }
+    try {
+      img.onload = function(){
+        if (settled) return; settled = true;
+        roundRect(ctx, 52, artY, artW, artH, 20);
+        ctx.save(); ctx.clip();
+        ctx.drawImage(img, 52, artY, artW, artH);
+        ctx.restore();
+        drawTexts();
+      };
+      img.onerror = fallback;
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      setTimeout(fallback, 2200);
+    } catch (e) { fallback(); }
+  }
+
+  // ---------- 事件 ----------
   filtersEl.addEventListener("click", function(e){
+    if (e.target.closest("#more-filters-btn")) {
+      filtersEl.classList.toggle("show-more");
+      e.target.closest("#more-filters-btn").setAttribute("aria-expanded", filtersEl.classList.contains("show-more") ? "true" : "false");
+      return;
+    }
     var btn = e.target.closest(".chip");
     if (!btn) return;
     var d = btn.dataset;
@@ -777,12 +1470,23 @@
     else if (d.tool !== undefined) toggleArr(state.tools, d.tool);
     else if (d.scene !== undefined) toggleArr(state.scenes, d.scene);
     else if (d.time !== undefined) state.time = d.time;
+    else if (d.amax !== undefined) state.amax = d.amax;
+    else if (d.level !== undefined) state.level = d.level;
+    else if (d.spicy !== undefined) state.spicy = d.spicy;
+    else if (d.diet === "vegan") state.vegan = !state.vegan;
+    else if (d.diet === "lowcal") state.lowcal = !state.lowcal;
+    else if (d.diet === "highpro") state.highpro = !state.highpro;
     else if (d.fav !== undefined) state.favOnly = !state.favOnly;
-    limit = PAGE;
-    syncURL();
-    renderFilters();
-    renderGrid();
+    afterFilterChange();
   });
+  quickEl.addEventListener("click", function(e){
+    var b = e.target.closest(".qchip");
+    if (b) applyQuick(b.dataset.quick);
+  });
+  function toggleArr(arr, v){
+    var i = arr.indexOf(v);
+    if (i === -1) arr.push(v); else arr.splice(i, 1);
+  }
 
   var searchTimer = null;
   searchEl.addEventListener("input", function(){
@@ -792,15 +1496,22 @@
       limit = PAGE;
       syncURL();
       renderGrid();
+      renderNear();
+      renderQuick();
     }, 120);
   });
 
-  grid.addEventListener("click", function(e){
+  function onCardClick(e){
     var fb = e.target.closest(".fav");
     if (fb) { toggleFav(fb.dataset.favId); return; }
     var open = e.target.closest(".card-open");
-    if (open) openDetail(open.closest(".card").dataset.id);
-  });
+    if (open) {
+      var card = open.closest(".card");
+      openDetail(card.dataset.id);
+    }
+  }
+  grid.addEventListener("click", onCardClick);
+  nearWrap.addEventListener("click", onCardClick);
 
   var pantryEl = document.getElementById("pantry");
   if (pantryEl) {
@@ -810,24 +1521,43 @@
       var name = btn.dataset.pantry;
       var i = state.pantry.indexOf(name);
       if (i === -1) state.pantry.push(name); else state.pantry.splice(i, 1);
-      limit = PAGE;
-      syncURL();
+      afterFilterChange();
       renderPantry();
-      renderGrid();
     });
   }
+  var pantryInput = document.getElementById("pantry-input");
+  function addPantryFromInput(){
+    if (!pantryInput) return;
+    var v = pantryInput.value.trim();
+    if (!v) return;
+    var match = ALL_INGS.filter(function(n){ return n === v; })[0];
+    if (!match) match = ALL_INGS.filter(function(n){ return n.indexOf(v) !== -1 || v.indexOf(n) !== -1; })[0];
+    if (!match) {
+      pantryInput.value = "";
+      pantryInput.placeholder = "食材库里没有「" + v + "」，换个名字试试";
+      return;
+    }
+    if (state.pantry.indexOf(match) === -1) state.pantry.push(match);
+    pantryInput.value = "";
+    var box = document.getElementById("pantry-box");
+    if (box) box.open = true;
+    afterFilterChange();
+    renderPantry();
+  }
+  if (pantryInput) {
+    pantryInput.addEventListener("keydown", function(e){
+      if (e.key === "Enter") { e.preventDefault(); addPantryFromInput(); }
+    });
+    pantryInput.addEventListener("change", function(){ if (pantryInput.value) addPantryFromInput(); });
+  }
 
-  moreBtn.addEventListener("click", function(){
-    limit += PAGE;
-    renderGrid();
-  });
+  moreBtn.addEventListener("click", function(){ limit += PAGE; renderGrid(); });
   sortBtn.addEventListener("click", function(){
-    state.sort = state.sort === "time" ? "default" : "time";
-    limit = PAGE;
-    syncURL();
-    renderGrid();
+    state.sort = state.sort === "default" ? "time" : (state.sort === "time" ? "active" : "default");
+    afterFilterChange();
   });
   clearBtn.addEventListener("click", clearAll);
+  menuBtn.addEventListener("click", function(){ renderMenuPanel(false); });
 
   randomBtn.addEventListener("click", function(){
     if (rolling) return;
@@ -861,40 +1591,116 @@
   });
 
   modalBody.addEventListener("click", function(e){
-    if (e.target.id === "prev-dish") {
+    var t = e.target;
+    if (t.closest("#prev-dish")) {
       if (currentDetail.idx > 0) openDetail(currentDetail.list[currentDetail.idx - 1].id, "replace", "prev-dish");
       return;
     }
-    if (e.target.id === "next-dish") {
+    if (t.closest("#next-dish")) {
       if (currentDetail.idx >= 0 && currentDetail.idx < currentDetail.list.length - 1) openDetail(currentDetail.list[currentDetail.idx + 1].id, "replace", "next-dish");
       return;
     }
-    if (e.target.id === "copy-link") {
-      var btn = e.target;
+    var dishBtn = t.closest("[data-open-dish]");
+    if (dishBtn) { openDetail(dishBtn.dataset.openDish, "replace"); return; }
+    var helpBtn = t.closest("[data-open-help]");
+    if (helpBtn) { closeDetail(false); helpEl.open = true; if (helpEl.scrollIntoView) helpEl.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    var fbb = t.closest("[data-fb]");
+    if (fbb) {
+      var val = fbb.dataset.fb;
+      if (feedback[currentDetail.id] === val) delete feedback[currentDetail.id]; else feedback[currentDetail.id] = val;
+      saveFeedback();
+      refreshDetail();
+      return;
+    }
+    var act = t.closest("button");
+    if (!act) return;
+    if (act.id === "copy-link") {
       var url = location.href;
       function done(ok){
-        btn.textContent = ok ? "已复制" : "复制失败";
-        setTimeout(function(){ btn.textContent = "复制链接"; }, 1500);
+        act.textContent = ok ? "已复制" : "复制失败";
+        setTimeout(function(){ act.textContent = "复制链接"; }, 1500);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(function(){ done(true); }, function(){ done(false); });
-      } else {
-        done(false);
-      }
+      } else { done(false); }
+      return;
     }
-    if (e.target.id === "print-btn") window.print();
+    if (act.id === "print-btn") { window.print(); return; }
+    if (act.id === "cook-open") { openCook(); return; }
+    if (act.id === "menu-toggle") { toggleMenu(currentDetail.id); return; }
+    if (act.id === "share-btn") { openShare(); return; }
   });
 
   document.getElementById("close").addEventListener("click", function(){ closeDetail(false); });
-  modal.addEventListener("click", function(e){
-    if (e.target === modal) closeDetail(false);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeDetail(false); });
+  document.getElementById("panel-close").addEventListener("click", closePanel);
+  panel.addEventListener("click", function(e){ if (e.target === panel) closePanel(); });
+  panelBody.addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.menuRemove) {
+      var id = b.dataset.menuRemove;
+      menu = menu.filter(function(x){ return x !== id; });
+      saveMenu(); syncURL(); renderGrid();
+      renderMenuPanel(!!panelBody.querySelector(".shop-title"));
+      return;
+    }
+    if (b.dataset.menuOpen) { closePanel(); openDetail(b.dataset.menuOpen, "replace"); return; }
+    if (b.dataset.menuAuto) { autoMenu(); return; }
+    if (b.dataset.menuList) { renderMenuPanel(true); return; }
+    if (b.dataset.menuClear) { menu = []; saveMenu(); syncURL(); renderGrid(); renderMenuPanel(false); return; }
+    if (b.dataset.menuCopy) {
+      var txt = shoppingText(menu);
+      function done(ok){ b.textContent = ok ? "已复制到剪贴板" : "复制失败，请手动长按选择"; setTimeout(function(){ b.textContent = "复制清单文字"; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){ done(true); }, function(){ done(false); });
+      } else { done(false); }
+      return;
+    }
   });
+
+  // 开火模式事件
+  document.getElementById("cook-close").addEventListener("click", function(){ closeCook(true); });
+  document.getElementById("cook-next").addEventListener("click", cookNext);
+  document.getElementById("cook-prev").addEventListener("click", cookPrev);
+  document.getElementById("cook-dots").addEventListener("click", function(e){
+    var b = e.target.closest("[data-cook-jump]");
+    if (!b) return;
+    cook.idx = Number(b.dataset.cookJump);
+    clearTimer();
+    renderCook();
+  });
+  document.getElementById("cook-timers").addEventListener("click", function(e){
+    var b = e.target.closest("[data-timer]");
+    if (b) startTimer(Number(b.dataset.timer));
+  });
+  document.getElementById("timer-cancel").addEventListener("click", clearTimer);
+  cookEl.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    var f = $all('button:not(:disabled), [href], [tabindex]:not([tabindex="-1"])', cookEl).filter(function(el){ return el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !modal.hidden) closeDetail(false);
+    if (e.key !== "Escape") return;
+    if (!cookEl.hidden) { closeCook(true); return; }
+    if (!panel.hidden) { closePanel(); return; }
+    if (!modal.hidden) closeDetail(false);
   });
   modal.addEventListener("keydown", function(e){
     if (e.key !== "Tab") return;
     var f = modal.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  panel.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    var f = $all('button, [href], [tabindex]:not([tabindex="-1"])', panel);
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -907,13 +1713,36 @@
     else closeDetail(true);
   });
 
+  // 插画延后到达：补进已渲染的卡片与已打开的详情
+  function fillArt(){
+    if (!window.ART) return;
+    $all(".art[data-art]").forEach(function(el){
+      if (!el.firstChild) el.innerHTML = artFor(el.dataset.art);
+    });
+    if (!modal.hidden && currentDetail.id) {
+      var art = $(".detail-art", modalBody);
+      if (art && !art.firstChild) art.innerHTML = artFor(currentDetail.id).replace(/rough-/g, "rough-m-");
+    }
+  }
+  document.addEventListener("DOMContentLoaded", fillArt);
+  window.addEventListener("load", fillArt);
+
   readURL();
-  renderFilters();
+  renderDatalist();
   renderPantry();
+  renderFilters();
   renderGrid();
+  renderNear();
 
   if (location.hash.length > 1) {
     openDetail(decodeURIComponent(location.hash.slice(1)), "none");
+  }
+
+  // Service Worker：仅线上地址注册（file:// 下跳过）
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function(){
+      try { navigator.serviceWorker.register("sw.js").catch(function(){}); } catch (e) {}
+    });
   }
 })();
 </script>

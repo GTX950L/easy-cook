@@ -13,5 +13,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - run: npm ci
       - run: node scripts/check-recipes.js
       - run: node scripts/check-ui.js
+      - run: node scripts/check-render.js
+      - run: node scripts/gen-static.js --check
